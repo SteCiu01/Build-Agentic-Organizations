@@ -1,0 +1,68 @@
+{
+  "$comment": "Illustrative neutral data model, not a native configuration file or an executable installer.",
+  "revision": "example-1",
+  "roles": [
+    {
+      "id": "coordinator",
+      "class": "coordinator",
+      "artifacts": [],
+      "routes": [
+        "service-lead",
+        "api-worker",
+        "schema-worker",
+        "reviewer"
+      ],
+      "modelClass": "general"
+    },
+    {
+      "id": "service-lead",
+      "class": "lead",
+      "artifacts": [],
+      "routes": [
+        "api-worker",
+        "schema-worker"
+      ],
+      "modelClass": "general"
+    },
+    {
+      "id": "api-worker",
+      "class": "specialist",
+      "artifacts": [
+        "src/api/**"
+      ],
+      "routes": [],
+      "modelClass": "implementation"
+    },
+    {
+      "id": "schema-worker",
+      "class": "specialist",
+      "artifacts": [
+        "schema/**"
+      ],
+      "routes": [],
+      "modelClass": "implementation"
+    },
+    {
+      "id": "reviewer",
+      "class": "qa",
+      "artifacts": [],
+      "routes": [],
+      "modelClass": "assurance",
+      "access": "read-only"
+    }
+  ],
+  "policy": {
+    "maxConcurrentWorkers": 2,
+    "maxDelegationDepth": 2,
+    "singleWriter": true,
+    "independentReviewFor": [
+      "security-sensitive",
+      "release"
+    ],
+    "approvalRequiredFor": [
+      "deployment",
+      "destructive-action"
+    ]
+  },
+  "notes": "All paths, limits and roles are hypothetical. These declarations require actual runtime enforcement and validation."
+}
