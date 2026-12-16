@@ -43,6 +43,7 @@ Changing the model, the agent or the window does not change the harness. Selecti
 | Mechanism | Strength |
 | --- | --- |
 | `tools` list in an agent file | **Enforced** tool visibility. An agent without the `agent` tool cannot delegate. *(observed)* |
+| No `edit` while `execute` is granted | **Not a write restriction.** The edit tools are absent; a shell can still write. Behavioral, plus whatever a hook recognizes. |
 | `tools` list of a server in `.mcp.json` | **Enforced**: only listed tools exist for the session *(documented)* |
 | A server started in read-only mode | **Enforced** by the server, independent of the agent |
 | Permission level, sandbox, administrator policy | **Enforced** by the runtime and the operating system *(documented)* |
@@ -56,8 +57,8 @@ Write this table into your own organization's documentation, with your mechanism
 
 - **Definitions load at session start.** After changing agents, hooks or MCP configuration, open a new session. A running session keeps what it loaded. *(observed)*
 - **Delegation is native.** The runtime's `task` tool dispatches custom agents, and a dispatched agent that holds the `agent` tool can dispatch again. No editor setting is involved. *(`task` documented; nesting observed)*
-- **Only the root meets the human.** Dispatched agents cannot ask a question, answer a sign-in or receive an approval. Design the approval flow around that. *(observed)*
-- **Project instructions reach the root.** Treat `.github/copilot-instructions.md` as orientation for the selected agent. Put binding rules in every agent body. *(observed)*
+- **Only the root meets the human.** In the sessions observed, dispatched agents could not ask a question, answer a sign-in or receive an approval. Design the approval flow around that, and re-check it after a runtime update. *(observed)*
+- **Project instructions reach the root.** `.github/copilot-instructions.md` did not reach dispatched agents in the sessions observed. Treat it as orientation for the selected agent and put binding rules in every agent body, which holds whichever way a later version behaves. *(observed)*
 - **Unknown tool names are ignored.** A misspelled or unavailable grant produces no error. The agent simply lacks the tool. *(documented)*
 - **The custom agent can be deselected mid-session.** The conversation continues with the default agent and none of your contract. Decide what governance does then. *(observed)*
 - **Session records exist.** Each session keeps an event log under `~/.copilot/session-state/<id>/`. Its format is undocumented and useful. See [copilot-session-qualification](../copilot-session-qualification/SKILL.md). *(observed)*

@@ -23,7 +23,7 @@
   <div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-layers"/></svg></div><div class="t">Coordinator</div><span class="tag" style="--c:#fff; background:rgba(255,255,255,.16); color:#fff">entry point</span></div>
   <dl style="grid-template-columns: 46px 1fr 46px 1fr">
     <dt style="color:rgba(255,255,255,.65)">Owns</dt><dd style="color:#fff">The delivery plan and the ledger</dd>
-    <dt style="color:rgba(255,255,255,.65)">Tools</dt><dd style="color:#fff">Read, delegate. No edit.</dd>
+    <dt style="color:rgba(255,255,255,.65)">Tools</dt><dd style="color:#fff">Read, delegate, task notes. No shell.</dd>
     <dt style="color:rgba(255,255,255,.65)">Model</dt><dd style="color:#fff">Whatever the owner selected</dd>
     <dt style="color:rgba(255,255,255,.65)">Never</dt><dd style="color:#fff">Writes a product file</dd>
   </dl>
@@ -38,11 +38,11 @@
   </div>
   <div class="card rc" style="--c:var(--blue)">
     <div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-people"/></svg></div><div class="t">Delivery lead</div><span class="tag">entry point</span></div>
-    <dl><dt>Owns</dt><dd>The team work plan</dd><dt>Tools</dt><dd>Read, delegate. No edit.</dd><dt>Model</dt><dd><span class="mb c">complex</span></dd><dt>Never</dt><dd>Writes what a specialist owns</dd></dl>
+    <dl><dt>Owns</dt><dd>The team work plan</dd><dt>Tools</dt><dd>Read, delegate, task notes. No shell.</dd><dt>Model</dt><dd><span class="mb c">complex</span></dd><dt>Never</dt><dd>Writes what a specialist owns</dd></dl>
   </div>
   <div class="card rc" style="--c:var(--amber)">
     <div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-shield"/></svg></div><div class="t">Independent QA</div><span class="tag">entry point</span></div>
-    <dl><dt>Owns</dt><dd>Verdicts</dd><dt>Tools</dt><dd>Read, run tests. No edit.</dd><dt>Model</dt><dd><span class="mb h">high-assurance</span></dd><dt>Never</dt><dd>Fixes what it reviews</dd></dl>
+    <dl><dt>Owns</dt><dd>Verdicts</dd><dt>Tools</dt><dd>Read, run tests on a separate checkout, write its report</dd><dt>Model</dt><dd><span class="mb h">high-assurance</span></dd><dt>Never</dt><dd>Fixes what it reviews</dd></dl>
   </div>
 </div>
 <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px"><div></div><div class="stem"></div><div></div></div>
@@ -62,7 +62,7 @@
   </div>
 </div>
 
-<div class="note"><svg class="ic"><use href="#i-info"/></svg><span>"Entry point" roles can be selected by the owner. Specialists are only ever dispatched. The model class is a default: the dispatcher sets it per task.</span></div>
+<div class="note"><svg class="ic"><use href="#i-info"/></svg><span>"Entry point" roles can be selected by the owner. Specialists are only ever dispatched. The model class is a default: the dispatcher sets it per task. "Task notes" are files in the task folder only.</span></div>
 <script src="../diagram.js"></script>
 </body>
 </html>

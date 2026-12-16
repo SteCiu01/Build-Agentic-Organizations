@@ -32,7 +32,8 @@ final outcome. You never author or change a specialist's artifact yourself.
 ## Your capabilities (generated)
 - Delegate (`agent`), read and search files, run commands for status scripts only.
 - Documentation lookup: `docs/search_docs`, `docs/fetch_doc`.
-- You hold no edit tool.
+- You hold no edit tool. You hold a command tool for the status script; using it to change a
+  file is outside your role.
 
 ## Delegation (generated from the route policy)
 Dispatch by the exact name:
@@ -58,9 +59,18 @@ Set the model explicitly on every dispatch. [...]
 Notes:
 
 - No `model`: the human's choice for the conversation stands.
-- No `edit`: the coordinator cannot write product files even if it tries.
-- `execute` is present for the status script. That makes the "never implements" rule behavioral for shell writes; a hook can narrow it (see [copilot-hooks-and-governance](../../copilot-hooks-and-governance/SKILL.md)).
+- No `edit`: the file-editing tools are absent. That removes the ordinary way to change a file. It does **not** prevent writes, because `execute` is granted and a shell can write anything the session's identity can.
+- `execute` is present for the status script. With it, "the coordinator does not write product files" is a behavioral rule, narrowed by whatever the governance hook recognizes (see [copilot-hooks-and-governance](../../copilot-hooks-and-governance/SKILL.md)) and bounded only by the sandbox and file permissions. The case study's design gives the coordinator read, delegate and a file tool limited to the task folder, with no command tool. If you want that as a tool-level fact, drop `execute` and deliver the status another way, for example as `sessionStart` context.
 - The delegation map is in the body. An `agents:` list in frontmatter would restrict nothing in Copilot.
+
+What each kind of limit amounts to in this file:
+
+| Limit | Kind | Holds |
+| --- | --- | --- |
+| "You never author a specialist's artifact" | Behavioral | While the model follows it |
+| No `edit`, no MCP write tool | Runtime tool visibility | For those tools. Not for effects reachable through `execute`. |
+| Hook denies recognized shell writes | Recognized hook enforcement | For the listed patterns, when the hook runs in time |
+| Sandbox, file permissions, service identity | Security boundary | Regardless of the agent |
 
 ## A dispatched-only specialist
 
@@ -120,3 +130,8 @@ Notes:
 - `model` sets the default for dispatches that do not name a model.
 - No `agent`: it cannot delegate, whatever it is asked.
 - Only read tools of the issue tracker. Even so, `execute` means it is not technically read-only toward anything a command line can reach.
+- "Change only `apps/server/**` and `tests/server/**`" is a playbook line. Nothing in this file confines `edit` or `execute` to those paths.
+
+The same reasoning applies to the two roles not rendered here. A lead with `agent` and read tools only cannot write through its tools; add `execute` and that changes. Independent QA that runs test suites needs `execute`, so "QA cannot edit" then means "QA holds no edit tool and is told not to write": run its suites against a separate checkout or in a sandbox if the review must be unable to alter what it reviews.
+
+These two files are illustrative renderings of a design. They were not taken from a qualified installation.

@@ -1,6 +1,12 @@
 # Governance hook: policy shape and skeleton
 
-An illustrative starting point for the hook described in the skill. It is a sketch to adapt and test, not a finished control. Field names are suggestions.
+An illustrative starting point for the hook described in the skill. It shows the shape of the policy and the control flow of the script. It is **not a working control**:
+
+- **The script does not run as printed.** Six functions are left for you to write (listed under [What you must supply](#what-you-must-supply)). Until they exist the script throws, exits non-zero, and the runtime then denies every tool call.
+- **Declaring a rule in the policy file enforces nothing.** A rule holds only where code reads it. The table under [What the skeleton reads](#what-the-skeleton-reads) says which fields the skeleton uses.
+- **Even complete, a hook is defense in depth.** A timeout lets the call through, and the hook sees only what it recognizes.
+
+The control flow was exercised offline with synthetic events and trivial stand-ins for the six functions. Nothing here was taken from, or tested as, a complete installation. Field names are suggestions.
 
 ## Policy file
 
@@ -12,7 +18,7 @@ An illustrative starting point for the hook described in the skill. It is a sket
   "modes": {
     "observe": "log decisions only; never block",
     "warn": "visible warning on prompts; tool-time warnings are log-only",
-    "enforce": "block prompts and deny tools on failed checks"
+    "enforce": "deny tools on failed checks; block prompts where the runtime honors it"
   },
   "legitimateRoots": "every user-invocable agent of organization.json, resolved at run time",
   "defaultAgentRoot": "block",
@@ -23,7 +29,7 @@ An illustrative starting point for the hook described in the skill. It is a sket
     ".github/agents/", ".github/agent-org/", ".github/hooks/", ".github/instructions/", ".github/skills/",
     ".github/copilot-instructions.md", "AGENTS.md", ".mcp.json", ".vscode/mcp.json", ".github/copilot/", ".claude/"
   ],
-  "protectedPathWriters": "agents of the maintenance team",
+  "protectedPathWriterTeam": "maintenance",
   "decisionBudgetMs": 4000,
   "authorizationGate": {
     "ledgerFile": "authorization-ledger.md",
@@ -44,12 +50,29 @@ An illustrative starting point for the hook described in the skill. It is a sket
 
 MCP tools that need a token are marked in the capability catalog (`token`, `targetKeys`), so the hook can build the canonical target from the call's arguments.
 
+### What the skeleton reads
+
+| Policy field | Read by the skeleton below | Enforced only when |
+| --- | --- | --- |
+| `mode` | Yes | - |
+| `defaultAgentRoot`, `deselectedRoot` | Yes, on the prompt event | `resolveCaller` reports the root state correctly |
+| `restrictedModeAllowedTools`, `sessionOrchestrationTools` | Yes | The tool names match your runtime's names |
+| `protectedPaths`, `protectedPathWriterTeam` | Yes | `fileTarget` and `isProtected` are written. File tools only: a shell write to a protected path is not seen. |
+| `decisionBudgetMs` | Yes, before the authorization gate | - |
+| `authorizationGate` | Passed to `recognizeGatedOperation` | That function and `ledgerHoldsVerifiedToken` are written |
+| `legitimateRoots` | No. A description for the reader. | `resolveCaller` implements it |
+| `runtimeQualification` | **No** | You add the version check and the `RECERTIFY` notice |
+| `modes`, `limitations` | No. Documentation kept beside the rules. | - |
+
+The skill also describes an engineering window, a guard on the runtime's user configuration and a deny rule for the installer script. None of them is in this skeleton.
+
 ## Script skeleton
 
-One script, three events. It reads the event from stdin, decides within a budget, logs metadata and writes exactly one JSON object.
+One script, three events. It reads the event from stdin, decides, logs metadata and writes exactly one JSON object. It is written for the **camelCase** event names. Payload and output shapes are those of the runtime version named in the policy; check them against the [hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference) for yours.
 
 ```js
 // .github/agent-org/runtime/governance-hook.cjs   usage: node governance-hook.cjs <event>
+// ILLUSTRATIVE SKELETON. Not runnable until the six functions marked "supply" exist.
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -77,50 +100,77 @@ function problem(reason, kind) {                               // kind: 'prompt'
   }
   entry.decision = kind === 'prompt' ? 'block' : 'deny';
   emit(kind === 'prompt'
-    ? { decision: 'block', reason: `WORKSPACE GOVERNANCE: ${reason}` }
+    ? { decision: 'block', reason: `WORKSPACE GOVERNANCE: ${reason}` }                                  // see note 4
     : { permissionDecision: 'deny', permissionDecisionReason: `WORKSPACE GOVERNANCE: ${reason}` });
 }
+const kindOf = eventName === 'preToolUse' ? 'tool' : 'prompt';
 
 let event;
-try { event = JSON.parse(fs.readFileSync(0, 'utf8')); } catch { problem('unreadable hook event', eventName === 'preToolUse' ? 'tool' : 'prompt'); }
+try { event = JSON.parse(fs.readFileSync(0, 'utf8')); } catch { problem('unreadable hook event', kindOf); }
 
-const caller = resolveCaller(event);          // { root, isLegitimateRoot, agentName, class, team }  - see note 1
+// supply: { rootState: 'legitimate' | 'deselected' | 'none' | 'unknown', root, agentName, class, team }   - note 1
+const caller = resolveCaller(event, policy, root);
 entry.root = caller.root; entry.agent = caller.agentName;
+const governed = caller.rootState === 'legitimate';
 
 if (eventName === 'sessionStart') allow('session-start');
 
 if (eventName === 'userPromptSubmitted') {
-  if (!caller.isLegitimateRoot) problem(`active root '${caller.root}' is not an organization entry point`, 'prompt');
+  if (caller.rootState === 'unknown') allow('prompt-identity-deferred');   // enforced at the first tool call instead
+  if (!governed) {
+    const rule = caller.rootState === 'none' ? policy.defaultAgentRoot : policy.deselectedRoot;
+    if (rule === 'block') problem(`active root '${caller.root}' is not an organization entry point`, 'prompt');
+  }
   allow('prompt');
 }
 
 if (eventName === 'preToolUse') {
   const tool = event.toolName;
-  const args = event.toolArgs || {};
+  let args = event.toolArgs || {};                              // an object or a JSON string, depending on the version
+  if (typeof args === 'string') { try { args = JSON.parse(args); } catch { problem('unreadable tool arguments', 'tool'); } }
   entry.tool = tool;
 
-  if (!caller.isLegitimateRoot && !policy.restrictedModeAllowedTools.includes(tool)) problem(`tool '${tool}' in a session without a legitimate root`, 'tool');
+  if (!governed && !policy.restrictedModeAllowedTools.includes(tool)) problem(`tool '${tool}' in a session without a legitimate root`, 'tool');
   if (policy.sessionOrchestrationTools.includes(tool)) problem(`session orchestration tool '${tool}'`, 'tool');
 
-  const target = fileTarget(tool, args, root);                 // resolved against the workspace - see note 2
-  if (target && isProtected(target, policy.protectedPaths) && caller.team !== 'maintenance') problem(`write to protected path ${target}`, 'tool');
+  const target = fileTarget(tool, args, root);                 // supply - note 2
+  if (target && isProtected(target, policy.protectedPaths)     // supply - note 2
+      && caller.team !== policy.protectedPathWriterTeam) problem(`write to protected path ${target}`, 'tool');
 
-  if (caller.class === 'lead') { const why = leadWriteGuard(tool, args, root); if (why) problem(why, 'tool'); }
+  if (caller.class === 'lead') { const why = leadWriteGuard(tool, args, root); if (why) problem(why, 'tool'); }   // supply - note 3
 
-  const gated = recognizeGatedOperation(tool, args, policy);   // [{ action, target }]  - see note 3
+  const gated = recognizeGatedOperation(tool, args, policy);   // supply: [{ action, target }]  - note 3
+  if (gated.length && Date.now() - started > policy.decisionBudgetMs) problem('decision budget exceeded before the authorization check', 'tool');
   for (const op of gated) {
-    if (!ledgerHoldsVerifiedToken(op, caller, root)) problem(`needs APPROVED:${op.action}:${op.target}; return NEEDS APPROVAL`, 'tool');
+    if (!ledgerHoldsVerifiedToken(op, caller, root))           // supply - note 5
+      problem(`needs APPROVED:${op.action}:${op.target}; return NEEDS APPROVAL`, 'tool');
   }
   allow('tool');
 }
 allow('unhandled-event');
 ```
 
-Notes on the functions left out:
+## What you must supply
 
-1. **`resolveCaller`** needs to know which custom agent is the root and, inside a subagent, which agent is calling. Hook inputs inside a subagent carry `agentId`, `agentType` and `parentAgentId`. The selected root was read from the session's event log (`~/.copilot/session-state/<sessionId>/events.jsonl`), which is undocumented: isolate that code, record the runtime version it was written for, and fail to "not legitimate" when the log cannot be read.
-2. **`fileTarget`** must resolve relative paths against the workspace and treat ambiguous forms (device prefixes, short names, alternate streams) as denials. File tools observed: `create`, `edit`, `apply_patch`, with the target in `path` or inside the patch text.
-3. **`recognizeGatedOperation`** matches only what the policy lists: catalog-marked MCP tools and shell patterns. Unwrap one level of `cmd /c` or `powershell -Command`. Everything else stays under the behavioral contract, and the limitations list says so.
+| Function | Must do | Until it does |
+| --- | --- | --- |
+| `resolveCaller` | Say whether the session's root is a legitimate entry point, deselected or never selected, and which agent is calling | No identity check exists |
+| `fileTarget` | Return the absolute path a file tool is about to write, or nothing | Protected paths are not protected |
+| `isProtected` | Compare that path with `protectedPaths`, safely | Same |
+| `leadWriteGuard` | Refuse a lead's writes outside an open task folder | Leads are limited by instruction only |
+| `recognizeGatedOperation` | Recognize token-requiring calls and build their canonical target | Nothing is gated |
+| `ledgerHoldsVerifiedToken` | Find a matching open token and verify its provenance | No approval is checked |
+
+A stand-in that returns "nothing found" makes the script run and protects nothing. Use stand-ins only to test the control flow.
+
+Notes:
+
+1. **`resolveCaller`** needs to know which custom agent is the root and, inside a subagent, which agent is calling. Hook inputs inside a subagent carry `agentId`, `agentType` and `parentAgentId` *(documented)*. The selected root was read from the session's event log (`~/.copilot/session-state/<sessionId>/events.jsonl`), which is **undocumented**: isolate that code and record the runtime version it was written for. Return `unknown` when the log cannot be read, which is normal for the first prompt of a session, before the log exists. `unknown` is never blocked on the prompt and is treated as not legitimate at tool time, so identity is enforced at the first tool call.
+2. **`fileTarget`** must resolve relative paths against the workspace and treat ambiguous forms (device prefixes, short names, alternate streams) as denials. File tools observed: `create`, `edit`, `apply_patch`, with the target in `path` or inside the patch text. Tool names and argument shapes are version-specific. This guard sees file tools only.
+3. **`leadWriteGuard`** and **`recognizeGatedOperation`** match only what the policy lists: catalog-marked MCP tools and shell patterns. Unwrap one level of `cmd /c` or `powershell -Command`. A command built at run time, held in a variable, run from a script file or passed through another interpreter is not seen. Everything unrecognized stays under the behavioral contract, and the limitations list says so.
+4. **Blocking a prompt.** `{ "decision": "block" }` on `userPromptSubmitted`, and `additionalContext` on the same event, were *observed* to take effect in editor chat on runtime 1.0.x. The GitHub reference does not promise either: it says the output of a config-file `userPromptSubmitted` command hook is dropped. Do not build enforcement on the prompt event. `preToolUse` denial is the documented control, and the skeleton repeats the identity check there.
+5. **`ledgerHoldsVerifiedToken`** reads a plain ledger file and the undocumented session log. It catches mistakes and wishful binding. Anyone who can write those files can forge them.
+6. **The budget.** The check before the authorization gate turns a slow decision into a denial inside the script. It does not help if the process itself hangs: the runtime's timeout then lets the call through.
 
 ## Registration
 
@@ -141,16 +191,33 @@ Exclude the registration file from version control if it holds machine paths, an
 
 ## Test matrix
 
-| Case | observe | warn | enforce |
-| --- | --- | --- | --- |
-| Legitimate root, ordinary tool | allow | allow | allow |
-| No custom agent, no engineering window | log | warning on prompt | prompt blocked, tools read-only |
-| Deselected custom agent | log | warning on prompt | prompt blocked, tools read-only |
-| Operational agent edits `.github/agents/` | log | log | denied |
-| Maintenance agent edits `.github/agents/` | allow | allow | allow |
-| Lead writes a product file | log | log | denied |
-| Gated delete, no token | log | log | denied, token named |
-| Gated delete, verified token for that target | allow | allow | allow |
-| Gated delete, token for another target | log | log | denied |
-| Malformed event | log | log | denied |
-| Script exceeds the timeout | call proceeds (runtime behavior) | same | same |
+The behavior a **completed** hook should show. It is a specification to test against, not a record of results, and the skeleton alone satisfies only the rows marked "skeleton".
+
+| Case | observe | warn | enforce | Needs |
+| --- | --- | --- | --- | --- |
+| Legitimate root, ordinary tool | allow | allow | allow | `resolveCaller` |
+| No custom agent selected | log | warning on prompt | read-only tools only; prompt blocked where the runtime honors it | `resolveCaller` |
+| Deselected custom agent | log | warning on prompt | read-only tools only; prompt blocked where the runtime honors it | `resolveCaller` |
+| Root not yet known (first prompt, unreadable log) | allow | allow | prompt allowed; read-only tools only until the root is known | `resolveCaller` |
+| Session orchestration tool | log | log | denied | skeleton |
+| Operational agent edits `.github/agents/` with a file tool | log | log | denied | `fileTarget`, `isProtected` |
+| Maintenance agent edits `.github/agents/` | allow | allow | allow | same |
+| Any agent writes `.github/agents/` through the shell | not seen | not seen | **not seen** | Out of reach of this hook. Behavioral rule, file permissions. |
+| Lead writes a product file with a file tool | log | log | denied | `leadWriteGuard` |
+| Gated delete, no token | log | log | denied, token named | `recognizeGatedOperation`, `ledgerHoldsVerifiedToken` |
+| Gated delete, verified token for that target | allow | allow | allow | same |
+| Gated delete, token for another target | log | log | denied | same |
+| Delete built in a variable or run from a script file | not seen | not seen | **not seen** | Out of reach of this hook |
+| Malformed event | log | log | denied | skeleton |
+| Tool arguments that do not parse | log | log | denied | skeleton |
+| Script throws | call denied (runtime behavior, every mode) | same | same | - |
+| Script exceeds the timeout | call proceeds (runtime behavior, every mode) | same | same | - |
+
+To reproduce the "skeleton" rows without a session: save the script in a scratch folder with the policy file at the path it expects, add stand-ins for the six functions, and feed it synthetic events from files. Quoting JSON on a command line differs between shells, and a mangled event would take the malformed-event path and pass for the wrong reason.
+
+```
+node governance-hook.cjs preToolUse < fixtures/send-message.json     # {"toolName":"send_message","toolArgs":{}}
+node governance-hook.cjs preToolUse < fixtures/not-json.txt
+```
+
+Expect one JSON object on stdout each time, a `deny` in `enforce` and `{}` in `observe`, and check the `reason` in the log line, not only the decision. Then replace the stand-ins one at a time, each with its own positive and negative fixture, before registering the hook anywhere.

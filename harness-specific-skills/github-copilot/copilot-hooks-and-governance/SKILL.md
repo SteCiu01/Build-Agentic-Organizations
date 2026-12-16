@@ -46,7 +46,7 @@ Facts to design around, all documented:
 | Event | Fires | A governance hook uses it to |
 | --- | --- | --- |
 | `sessionStart` | New or resumed session | Log, add short context (`additionalContext`) |
-| `userPromptSubmitted` | Before a prompt reaches the model | Check that the active root is legitimate; block the turn if not |
+| `userPromptSubmitted` | Before a prompt reaches the model | Check that the active root is legitimate and log it. Blocking the turn from a command hook was observed to work but is not documented: see the note below. |
 | `preToolUse` | Before each tool call, including calls made inside subagents | Allow, deny or modify the call |
 | `postToolUse` | After a successful tool call | Add context, record. Cannot undo. |
 | `subagentStart` | A subagent is created | Prepend context to its first message. Cannot block. |
@@ -54,6 +54,10 @@ Facts to design around, all documented:
 | `preCompact`, `sessionEnd` | Before compaction; at termination | Save state, clean up |
 
 Hooks that fire inside a subagent carry `agentId`, `agentType` and `parentAgentId`.
+
+**Prompt blocking is version-dependent.** Returning `{ "decision": "block", "reason": "..." }` from a `userPromptSubmitted` command hook stopped the turn in editor chat on runtime 1.0.x, and `additionalContext` on the same event reached the model *(observed)*. The GitHub reference says the output of a config-file `userPromptSubmitted` command hook is dropped *(documented)*. Treat the prompt check as a convenience that may stop working after an update, and put every rule that matters on `preToolUse`, whose deny decision is documented.
+
+**Payload shapes move.** `toolArgs` is typed as unknown in the reference and has been seen both as an object and as a JSON string. Tool names (`create`, `edit`, `apply_patch`, the shell tool) are the runtime's and can change. Record the runtime version a hook was written for and re-run its offline tests after every update.
 
 ## Decisions and failure behavior
 
@@ -80,29 +84,29 @@ So a hook that is slow is a hook that is off. Keep a decision budget well inside
 
 ## A governance hook: what to check
 
-One script handles all three events and reads its policy from a JSON file, so behavior changes without editing code. A design that held up:
+One script handles all three events and reads its policy from a JSON file, so behavior changes without editing code. The design below is the one the observations come from; the reference skeleton is a simplified illustration of it. Each rule exists only where code implements it: a line in the policy file that no code reads protects nothing.
 
 **1. Identity.** The active root must be one of the organization's selectable agents.
 
 | Session state | Decision in enforce mode |
 | --- | --- |
 | A legitimate custom agent is selected | Governed, allowed |
-| The custom agent was deselected | Prompt blocked; tools limited to read-only ones |
-| No custom agent was ever selected | Blocked, unless an engineering window is open |
+| The custom agent was deselected | Tools limited to read-only ones; prompt blocked where the runtime honors it |
+| No custom agent was ever selected | Same, unless an engineering window is open |
 | A registered engineering session | Ungoverned, allowed until it expires |
 
 **2. Guard.**
 
-- **Protected paths.** Agent files, the organization's sources, hooks, instructions, skills, `AGENTS.md`, `.mcp.json`, `.vscode/mcp.json`, `.github/copilot/`, `.claude/` and the tool inventory are writable only by the maintenance team. Repository settings files are on the list because their hook entries take effect without a trust check.
+- **Protected paths.** Agent files, the organization's sources, hooks, instructions, skills, `AGENTS.md`, `.mcp.json`, `.vscode/mcp.json`, `.github/copilot/`, `.claude/` and the tool inventory are writable only by the maintenance team. Repository settings files are on the list because their hook entries take effect without a trust check. This guard sees file tools. Shell writes to these paths are recognized only if you add patterns for them, and then only in the forms the patterns cover, so pair it with file permissions or review of changes to those paths where it matters.
 - **Session orchestration.** Deny tools that create sessions or send cross-session messages from governed agents.
-- **Coordinator write guard.** A lead, selected or dispatched, may write with file tools only into an open task folder, and recognizable shell writes to product artifacts are denied.
+- **Coordinator write guard.** A lead, selected or dispatched, may write with file tools only into an open task folder, and recognizable shell writes to product artifacts are denied. Unrecognized shell writes are not: for a coordinator or lead that holds `execute`, "does not write product files" remains a behavioral rule with this guard as a net under it.
 - **Runtime state.** Deny writes to the runtime's user configuration and commands that set allow-all or trust options.
 
 **3. Authorization gate.** Operations the policy recognizes as token-requiring are denied unless the task folder's authorization ledger holds a matching token whose provenance verifies against the owner's own messages. See [copilot-approvals-and-authorization](../copilot-approvals-and-authorization/SKILL.md).
 
 **4. Runtime version.** If the runtime is not on the qualified list, add a visible `RECERTIFY` notice and keep every check running.
 
-Policy shape and a script skeleton are in [references/governance-hook.md](references/governance-hook.md).
+Policy shape and a script skeleton are in [references/governance-hook.md](references/governance-hook.md). The skeleton is illustrative and incomplete by design: it shows the control flow, names the six functions you have to write, and says which policy fields it reads and which it does not.
 
 ## Modes and recovery
 
@@ -110,7 +114,7 @@ Policy shape and a script skeleton are in [references/governance-hook.md](refere
 | --- | --- |
 | `observe` | Log decisions only. Never block. Start here. |
 | `warn` | Visible warning on prompts through `additionalContext`. Tool-time warnings are log-only. |
-| `enforce` | Block prompts and deny tools on failed checks |
+| `enforce` | Deny tools on failed checks; block prompts where the runtime honors it |
 
 - The owner switches mode or removes the hook from a terminal with an installer script. Agents other than maintenance are denied that script.
 - An **engineering window** (hours, expiring) permits sessions with no custom agent, for work on the organization itself. An **engineering session** exempts one session id.
@@ -123,6 +127,7 @@ Write these next to the hook, in the policy file itself. All observed.
 - The **first** `userPromptSubmitted` of a session can fire before the session log exists. Identity is then enforced at the first tool call.
 - A resumed session can skip the prompt hook. `preToolUse` still covers it.
 - **Shell inspection is best effort.** A command built at run time, held in a variable, run from a script file, sent through another interpreter, or nested more than one wrapper deep is not recognized. Encoded commands can be denied outright.
+- **Prompt blocking is undocumented** for command hooks, as noted above.
 - A dispatched agent's identity came from the session event log, whose format is undocumented.
 - The ledger and the session log are not cryptographic. An agent with a shell could forge them.
 - A worktree session lacks ignored files, including a machine-local hook registration.

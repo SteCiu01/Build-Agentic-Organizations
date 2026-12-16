@@ -107,9 +107,19 @@ Do not probe servers at startup. Make one cheap read on first use. An empty conn
 
 Some servers ask for confirmation through MCP elicitation before a write or a sensitive read. In an Autopilot root and in dispatched agents, such calls were cancelled automatically within a second, with no prompt shown. *(observed)*
 
-- A cancelled consent is **not** an unavailable transport. The agent does not retry and does not switch to a CLI or REST route by itself. It returns `NEEDS APPROVAL` (write, destructive or secret-flagged) or `NEEDS INPUT`, tagged `transport: mcp-elicitation-cancelled`.
-- The root may switch to a documented fallback for that exact action and target only when it holds the owner's token for it, or when the call is an ordinary read named in the work order, **and** the auto-cancel behavior is recorded for this client, version and mode. Otherwise the cancellation is a refusal.
+- A cancelled consent is **not** an unavailable transport, and it is **never** authorization. The agent does not retry and does not switch to a CLI or REST route by itself. It returns `NEEDS APPROVAL` (write, destructive or secret-flagged) or `NEEDS INPUT`, tagged `transport: mcp-elicitation-cancelled`.
+- The organization's token and the server's consent are different things. The token authorizes the organization's action on one target. It does not supply the server's consent, a permission on the service or an authorization of the runtime.
+- The root may use a documented fallback for that exact action and target only when **all** the conditions in the table below hold. If any is unmet or unclear, the cancellation is a refusal and the operation stays blocked: the root reports it and asks the owner to run the step interactively, where the prompt can be answered.
 - Agents never start or request a server with elicitation disabled.
+
+| Condition for a fallback | Meaning |
+| --- | --- |
+| Supported | The fallback is a documented route of the provider (its CLI or API), listed on the role's tool ladder |
+| Independently permitted | The identity is allowed to do this through that route, and the route's own confirmations and policies are met. Nothing is disabled to make it pass. |
+| Equivalent scope | Same action, same target, no wider effect than the call that was cancelled |
+| Organization authority | The root holds the owner's token for it, or it is an ordinary read named in the work order |
+| Not a bypass | The cancelled prompt was not answered "no" by a person, and the consent is not one the provider makes mandatory for that action |
+| Evidence on record | Automatic cancellation with no prompt is recorded for this client, version and mode |
 
 ## Managing the file
 
@@ -131,6 +141,7 @@ MCP configuration is read at session start. Open a new session after changing it
 4. A dispatched agent reuses the root's connection by name.
 5. In an untrusted folder, the status reports the servers as not loaded.
 6. Decline a consent prompt as the root. The agent stops and reports; it does not route around it.
+7. Trigger a consent-gated tool from a dispatched agent. Record whether a prompt appeared. Confirm the agent returned `NEEDS APPROVAL` or `NEEDS INPUT` with the transport tag and did not try another route.
 
 ## Sources
 

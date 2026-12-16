@@ -33,21 +33,23 @@ So design the roster so that the enforced control does most of the work: only co
 
 ## Writing the dispatch
 
-A subagent knows only what the dispatch says. Use the work order from [inter-agent-communication](../../../general-skills/inter-agent-communication/SKILL.md) as the entire prompt, and require the work result block as the final message.
+A subagent on this harness works from the dispatch prompt and its own definition, so write the dispatch as if nothing else were known. Use the work order from [inter-agent-communication](../../../general-skills/inter-agent-communication/SKILL.md) as the entire prompt, and require the work result block as the final message.
 
 Set the model on the dispatch call when the class requires it. The `task` call accepts a model and, where supported, a reasoning effort, and a model set at dispatch took precedence over the agent's `model` field. See [copilot-model-selection](../copilot-model-selection/SKILL.md). *(observed)*
 
 ## What a dispatched agent cannot do
 
+As seen on Copilot runtime 1.0.x in editor chat. These are properties of this harness and version, not of dispatched agents in general: re-run check 6 and the consent check below after an update.
+
 | Cannot | Design response |
 | --- | --- |
-| Ask the human a question | Return `NEEDS INPUT`. The root asks. |
-| Receive an approval | Return `NEEDS APPROVAL`. The root collects it and re-dispatches. |
-| Answer a sign-in or consent prompt | The root opens connections and signs in, then passes the connection name in `context`. |
+| Ask the human a question | Return `NEEDS INPUT`. The root asks. *(observed)* |
+| Receive an approval | Return `NEEDS APPROVAL`. The root collects it and re-dispatches. *(observed)* |
+| Answer a sign-in or consent prompt | The root opens connections and signs in, then passes the connection name in `context`. *(observed)* |
 | Offer a handoff | `request_agent_handoff` works in interactive top-level chats only *(documented)* |
 | Rely on `.github/copilot-instructions.md` | Embed binding rules in the agent body *(observed)* |
 
-Tools that prompt for confirmation through MCP elicitation were cancelled automatically, with no prompt shown, both in a dispatched agent and in an Autopilot root. Treat such a cancellation as a refusal unless you have recorded evidence for your client and version that no prompt can appear, and never switch transport to get around it. *(observed)*
+Tools that prompt for confirmation through MCP elicitation were cancelled automatically, with no prompt shown, both in a dispatched agent and in an Autopilot root. A cancellation is never authorization. Treat it as a refusal unless you have recorded evidence for your client, version and mode that no prompt can appear, and never switch transport to get around a consent that the action requires. The full rule is in [copilot-mcp-and-tool-grants](../copilot-mcp-and-tool-grants/SKILL.md). *(observed)*
 
 ## Parallel dispatch
 
@@ -72,7 +74,7 @@ All observed; write them into the coordinator and lead class contracts.
 | The child ends on a statement of intent | Treat as `FAILED`; same single re-dispatch |
 | The organization changed during the session | Agent definitions do not reload. Ask the human to open a new session. |
 
-A coordinator that fills a gap by doing the work itself hides the failure. Record who produced each piece of evidence.
+A coordinator that fills a gap by doing work that belongs to another owner hides the failure. Record who produced each piece of evidence. (An organization may be designed with a coordinator that implements artifacts it owns; this rule is about silently taking over someone else's.)
 
 ## Do not orchestrate through sessions
 

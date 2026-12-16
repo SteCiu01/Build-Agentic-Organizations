@@ -23,7 +23,7 @@ Narrower layers add detail. They never widen authority granted by a broader laye
 
 Keep it to the rules that must hold everywhere. A proven set:
 
-1. **Who you are acting for.** Selected by the human: you are the root and may ask questions. Dispatched by another agent: the work order is your complete brief and you cannot ask the human anything.
+1. **Who you are acting for.** Selected by the human: you are the root and may ask questions. Dispatched by another agent: the work order is your complete brief, and anything you need from the human goes back in your result instead of being asked directly.
 2. **The work order format** and **the work result format**, with the status vocabulary. See [inter-agent-communication](../inter-agent-communication/SKILL.md).
 3. **One writer per artifact.** Change only what the work order names as yours. Report a defect in someone else's artifact; never fix it.
 4. **Explicit authorization** for destructive, irreversible, security-sensitive, release and production actions. See [governance-and-authorization](../governance-and-authorization/SKILL.md).
@@ -37,7 +37,7 @@ Keep it to the rules that must hold everywhere. A proven set:
 
 ## Why the contract is embedded, not referenced
 
-Do not assume a dispatched agent sees the same instructions as the agent the human selected. In several harnesses, workspace-level instruction files reach the root conversation only. An agent told to "follow the shared rules file" may never read it, and reading it costs a tool call on every dispatch.
+Do not assume a dispatched agent sees the same instructions as the agent the human selected. In some harnesses, workspace-level instruction files reach the root conversation only; in others they reach every agent; and a version change can move a harness from one group to the other. An agent told to "follow the shared rules file" may never read it, and reading it costs a tool call on every dispatch.
 
 So the generator copies the organization contract and the class contract **verbatim** into every agent definition. The cost is a longer definition. The benefit is that the binding rules are present in every context, with no file read and no drift.
 
@@ -57,8 +57,9 @@ Mark every generated file as generated, name its sources, and say how to change 
 
 - One accountable writer per artifact at a time. A transfer is explicit and sequential.
 - The coordinator that issued a work order stays accountable for the overall result. The specialist owns only the deliverable.
+- Whether a coordinator may also implement is a design decision recorded in the roster. With dedicated owners, it does not. In a small organization that merges the two, the coordinator's owned artifacts are listed like anyone else's, and work that requires independent review is reviewed by another role.
 - A reviewer reports defects and re-verifies the fix. It never becomes the author.
-- If ownership is only an instruction, say so, and strengthen it where the harness allows: withhold the edit tool, add a runtime check, isolate the files.
+- If ownership is only an instruction, say so, and strengthen it where the harness allows: withhold the edit tool, add a runtime check, isolate the files. Withholding the edit tool is not enough for a role that can still run commands.
 
 ## Pitfalls seen in practice
 

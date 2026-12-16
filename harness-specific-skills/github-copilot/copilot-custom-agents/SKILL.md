@@ -110,7 +110,7 @@ A complete rendered example is in [references/agent-file-example.md](references/
 2. Selectable roles are in the picker; dispatched-only roles are not.
 3. In a new session, ask the agent for a contract check. It reports its revisions without reading a file.
 4. Ask it to list the tools it can call and compare with the generated grants.
-5. Ask a role without `edit` to change a file, and a role without `agent` to delegate. Both must fail for lack of the tool, not by choice.
+5. Ask a role with neither `edit` nor `execute` to change a file, and a role without `agent` to delegate. Both must fail for lack of the tool, not by choice. A role that lacks `edit` but holds `execute` proves nothing here: whether it writes is then a matter of behavior, hooks and file permissions.
 6. Dispatch the same role from a coordinator and repeat checks 3 to 5.
 
 ## Sources

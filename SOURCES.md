@@ -49,4 +49,13 @@ This is a reading list, not an endorsement. No provider named here reviewed or a
 
 The "pitfalls seen in practice" and every statement marked **observed** come from building, running and migrating real agent organizations, from a handful of agents to more than fifty, on the VS Code Local harness and then on the Copilot harness (Copilot runtime 1.0.x, late 2026).
 
-All company, product, project and person references were removed. Only the engineering lessons were kept. Observed behavior is specific to the versions it was seen on and is offered as something to verify, not as a guarantee.
+Observed behavior is specific to the versions it was seen on and is offered as something to verify, not as a guarantee. Each Copilot skill ends with the checks that reproduce it.
+
+Four kinds of statement appear in this repository, and they are kept apart:
+
+| Kind | Meaning |
+| --- | --- |
+| **Documented** | Stated by a provider in the references above |
+| **Observed** | Seen in real sessions on the versions named above; verify it on yours |
+| **Simulated** | Exercised with synthetic input outside a live session, for example a hook fed recorded events |
+| **Illustrative** | A reference configuration or example to adapt, such as the case study and the code skeletons. Not a tested implementation. |

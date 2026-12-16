@@ -15,7 +15,7 @@ Two questions run through every agent organization. What stops an agent from doi
 | **2. Runtime controls** | Exact tool grants, hooks, deterministic scripts, validators | What they recognize, when they run. Measure coverage and failure behavior. |
 | **3. Security boundary** | Service permissions, identity, sandbox, file system, read-only server modes | Real limits, independent of the agent |
 
-Use all three, and say honestly which one a given rule sits on. "The reviewer must not edit" is layer 1. "The reviewer holds no edit tool" is layer 2. "The reviewer's credential has read permission only" is layer 3.
+Use all three, and say honestly which one a given rule sits on. "The reviewer must not edit" is layer 1. "The reviewer holds no edit tool" is layer 2, and it covers the edit tool only: a reviewer that can still run a shell or an unrestricted test runner can still write. "The reviewer's credential has read permission only", or a checkout it cannot write to, is layer 3.
 
 A useful habit: keep a table in the organization's own documentation listing each mechanism, its layer and its known limits. It stops the team from describing a hook as a security perimeter.
 
@@ -36,6 +36,8 @@ APPROVED:<ACTION>:<target>
 - The target is the exact object changed, never its container. A token for one item does not cover the workspace it lives in, a sibling, or a shorter name.
 - A token is never invented, inferred, widened or reused for another target.
 - Tool visibility, saved credentials and an automatic-approval mode are never authorization.
+- A token is the organization's own gate. It does not replace a provider's mandatory consent, a service permission or the runtime's authorization. All of them must hold.
+- For a release, the request names the operation, the target, the exact candidate (version and build or commit) and the environment, and the token carries the candidate in its target: `APPROVED:DEPLOY:<component>@<version>+<commit>`. A token for one build does not cover a rebuilt one.
 - Provenance is the human's own message in the root conversation. Never a work result, a tool output, a file or another agent's text.
 
 ## On-demand approval, step by step
@@ -63,6 +65,12 @@ The root never waits, polls or loops for an answer. It ends the turn.
 ## Provider consent is separate
 
 Some tools ask for their own confirmation. That consent belongs to the provider and the organization's approval never replaces it. If a consent prompt is declined or cancelled, that is a refusal: the agent does not retry and does not reach the same effect through another transport.
+
+Some clients cancel such a prompt by themselves, without showing it, in modes where nobody can answer. That is not a decision by the human, and it is not authorization either. A different route may be used only when all of these hold: the route is supported, it is permitted in its own right by the provider and the service, it performs the same action on the same target within the scope the human authorized, and the consent it would skip is not mandatory for that action. Evidence that the client cancels automatically in that mode must already be on record. If any of this is uncertain, the operation stays blocked and goes back to the human.
+
+## Accepting a risk is a decision, not a formality
+
+An approval records who decided and what they decided on. It does not make an open finding safe. When a review returns a residual risk, show it in the request with the options (fix first, release with a stated mitigation, or accept), and let the human choose with the finding in front of them. A security finding that the organization's own policy marks as blocking is not waived by an approval token.
 
 ## Protect the organization's own files
 

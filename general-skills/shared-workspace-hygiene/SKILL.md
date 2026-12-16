@@ -38,7 +38,7 @@ Know your shell's quirks and write them into one skill instead of rediscovering 
 
 A connection opened in one agent's turn may be visible to all of them.
 
-- Only the root opens and closes connections, because only it can answer a sign-in.
+- Only the root opens and closes connections, because it is the one agent certain to be able to answer a sign-in.
 - Every call names the connection it uses. A call without a name may reach whichever connection was used last.
 - Close by name. An unnamed disconnect can close everyone's.
 - A connection holds a snapshot. Validate a written state only on a connection opened after the last write.

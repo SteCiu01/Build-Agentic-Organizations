@@ -35,11 +35,11 @@ Three skills carry reference files with larger examples: [source file shapes](co
 
 ## Ten facts that shape everything
 
-1. **The `tools` list is the control the runtime enforces.** No `agent` tool, no delegation.
+1. **The `tools` list is the control the runtime enforces.** No `agent` tool, no delegation. It controls which tools exist, not what a granted shell can do.
 2. **There is no enforced allowlist of destinations.** The `agents:` field belongs to Local.
 3. **Unknown tool names are ignored without an error.** Lint every grant.
 4. **Project instructions reach the selected agent.** Embed binding rules in every agent body.
-5. **Only the root meets the human.** Questions, sign-ins and approvals go through it.
+5. **Only the root meets the human**, in the sessions observed. Questions, sign-ins and approvals go through it.
 6. **Agents, hooks and MCP configuration load at session start.** Open a new session after a change.
 7. **A hook can deny a tool call, and a timed-out hook lets it through.** Defense in depth, not a boundary.
 8. **MCP servers belong in workspace-root `.mcp.json`**, each with an exact `tools` list.
@@ -47,6 +47,17 @@ Three skills carry reference files with larger examples: [source file shapes](co
 10. **Permission levels and Autopilot are not authorization.** The organization's approval is its own protocol.
 
 Each skill says which of its statements are **documented** by Microsoft or GitHub and which were **observed** while qualifying a large organization.
+
+## What the evidence is
+
+| Label | Basis | How to reproduce |
+| --- | --- | --- |
+| **Documented** | The provider pages listed under Sources in each skill | Read the current page |
+| **Observed** | Real editor sessions on the versions under Compatibility, during the qualification of an organization of more than fifty agents: native and nested delegation, routing and escalation, explicit model selection with effective-model verification, generated agent definitions with embedded contracts, exact tool grants, native MCP configuration and owner-controlled folder trust, governance hooks and root identity, approval requests with provenance checks, session readiness and recovery | The numbered **Checks** at the end of each skill, run in a disposable workspace with harmless fixtures |
+| **Simulated** | Offline runs with synthetic input: hook scripts fed recorded or hand-written events, generators and validators run against fixtures | The offline step in each skill's test section |
+| **Illustrative** | The reference files: source shapes, rendered agent files, the hook policy and skeleton, and everything about the Web App Studio | Not evidence. Adapt, then qualify. |
+
+Observations are stated as behavior to reproduce with the Checks in each skill. Where an observation contradicts or goes beyond the documentation, the skill says so next to it. Nothing here claims that a behavior holds on a version it was not seen on.
 
 ## Compatibility
 

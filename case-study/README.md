@@ -4,7 +4,7 @@ A small software studio designs, builds and maintains web applications for its c
 
 This case study designs one agent organization that handles all of them well, and follows six real-looking requests through it: who wakes up, in what order, on which model, with which checks, and where the human has to decide. It applies the [general skills](../general-skills/README.md) end to end.
 
-Two things to know before reading. The studio, its files and its requests are invented. And this is a design: nothing here was run. Section 12 lists the tests that would turn it into a qualified organization.
+Three things to know before reading. The studio, its files and its requests are invented. This is a design: nothing here was run, and section 12 lists the tests that would turn it into a qualified organization. And the studio separates coordination from implementation strictly: its coordinator and its lead never write a product file. That is a choice made for this organization, where every file has a dedicated owner. A smaller team could let one agent coordinate and implement, as long as ownership stays unambiguous and independent review stays independent. The [organization-design](../general-skills/organization-design/SKILL.md) skill covers that case.
 
 | Section | Figure |
 | --- | --- |
@@ -53,9 +53,18 @@ Ownership came first. Each kind of file has exactly one writer, and the roles fo
 
 Three design choices are worth pointing out:
 
-- **Two roles hold no edit tool.** The coordinator and the delivery lead read and delegate. They cannot "just fix it", even when they know how.
-- **QA cannot edit either.** It can read and run tests. A reviewer that can patch what it reviews stops being independent.
-- **The release trigger sits with one specialist and needs a token.** The backend engineer can run the release script, and only with the owner's approval for that exact deployment.
+- **Two roles hold no product edit tool and no command tool.** The coordinator and the delivery lead read, delegate and keep task state: the plan, the work orders and the ledger, all inside the task folder. They have no tool to "just fix it", even when they know how.
+- **QA holds no product edit tool.** It reads, runs the test suites and writes its report to the task folder. A reviewer that can patch what it reviews stops being independent.
+- **The release trigger sits with one specialist and needs a token.** The backend engineer can run the release script, and only with the owner's approval for that exact build and environment.
+
+How strong each of these is depends on where it sits. The table is part of the design, because "has no edit tool" and "cannot write" are different claims.
+
+| Limit | What it rests on | What it does not cover |
+| --- | --- | --- |
+| Coordinator and lead do not write product files | No command tool, and a file tool limited to the task folder. A tool-level fact where the harness can confine a file tool to a path. | A harness that cannot confine it, or that gives them a shell anyway. Then it is a rule, not a fact. |
+| QA does not change what it reviews | The same task-folder limit, plus the contract | The test runner. Running a suite executes project code, which can write. The studio runs QA's suites against a separate checkout, so an accidental write lands in the copy. A deliberate one is still possible unless the candidate is read-only for QA's identity or the run is sandboxed. |
+| Specialists stay inside their own paths | The contract and the work order | Nothing technical confines an edit tool to `apps/server/**`. A path check in a hook, or separate working copies, would. |
+| No release without the owner | The release script takes the candidate from an open ledger entry and refuses anything else, and the deployment credential belongs to the pipeline, not to an agent | A forged ledger entry (the ledger is a file), and a second route to production. There must not be one. |
 
 The owner can start a conversation with the coordinator, the architect, the delivery lead or QA. Specialists are only ever dispatched. The same design as data is in [organization.json](organization.json).
 
@@ -68,7 +77,7 @@ All seven agents carry the same organization contract, embedded in each definiti
 1. If the owner selected you, you may ask questions. If you were dispatched, your work order is your brief.
 2. Work arrives as a WORK ORDER and leaves as a WORK RESULT.
 3. One writer per artifact. Report a defect in someone else's file. Do not fix it.
-4. Deployment, deletion, production and access changes need the owner's approval for that exact action and target.
+4. Deployment, deletion, production and access changes need the owner's approval for that exact action and target. For a release, the approval also names the exact build.
 5. Missing input: ask. Missing tool: say so. Never reach the effect another way.
 6. If the task is bigger than the order assumed, keep what you finished and return the rest.
 7. Validate what you changed. Never claim a check you did not run.
@@ -100,7 +109,7 @@ An agent that is not needed is never dispatched, so it costs nothing. The route 
 
 **The question.** The coordinator reads the onboarding design and the screens it names, and answers with the file references it used. No work order, no task folder, no review. If answering turned out to require a change, it would stop being a direct request.
 
-**The tooltip.** The coordinator knows what the tooltip should say. It still does not edit the file, because `content/**` belongs to the UX/content specialist and the coordinator holds no edit tool. It checks the fast-path conditions (understood, one owner, bounded risk, an objective check, no approval pending), writes one work order and sets the routine model on the dispatch. The specialist edits the file, runs the copy check script and returns a result with the script output. The coordinator confirms the evidence file exists and passes, then reports.
+**The tooltip.** The coordinator knows what the tooltip should say. It still does not edit the file, because `content/**` belongs to the UX/content specialist and the coordinator holds no tool that could. It checks the fast-path conditions (understood, one owner, bounded risk, an objective check, no approval pending), writes one work order and sets the routine model on the dispatch. The specialist edits the file, runs the copy check script and returns a result with the script output. The coordinator confirms the evidence file exists and passes, then reports.
 
 If the fix turns out to need an API change, the specialist returns `ESCALATE` with the copy already done, and the coordinator routes only the remainder.
 
@@ -141,7 +150,7 @@ Two things happen on the way that the plan did not foresee.
 
 That makes ten dispatches for the feature: architect, lead, WEB-01, the escalated part of WEB-01, WEB-02, WEB-01b, the architect's contract line, WEB-02 resumed, WEB-03 and WEB-04.
 
-**Verify and release.** QA re-runs the suites, tries expiry and duplicate invitations, and returns `ACCEPT WITH RISKS`: invitation emails are not rate-limited. The coordinator relays the verdict word for word and asks the owner once. Section 9 covers what happens next.
+**Verify and release.** QA re-runs the suites on the candidate build, tries expiry and duplicate invitations, and returns `ACCEPT WITH RISKS` with one open finding: invitation emails are not rate-limited. The coordinator relays the verdict word for word and asks the owner once. Section 9 covers what happens next, including what that finding means for the decision.
 
 ## 8. The model follows the work
 
@@ -177,18 +186,35 @@ When QA accepts, the coordinator has nothing else it is allowed to do. Had indep
 
 ```
 Request: REQ-001
-Action: DEPLOY | Target: web-studio/workspace-invitations@1.4.0 | Environment: PROD
-Integration: release pipeline
-Impact: publishes invitations to all tenants | Risk noted: invitation emails are not rate-limited
-Status: NOT EXECUTED
+Action:      DEPLOY (release pipeline)
+Target:      web-studio/workspace-invitations
+Candidate:   1.4.0+9c4e1b7, the build QA verified
+Environment: PROD
+Impact:      publishes invitations to all tenants
+Open risk:   invitation emails are not rate-limited
+Status:      NOT EXECUTED
 Reply APPROVE REQ-001 to authorize this operation only (REJECT REQ-001 to drop it).
 ```
 
-It does not wait, poll or loop. "Looks good, go ahead" authorizes nothing, because it names no request. `APPROVE REQ-001` authorizes this deployment, to this environment, once.
+The request binds four things: the operation, the target, the exact candidate (version and commit) and the environment. Change any of them and it is a different request. In the ledger it becomes one token, `APPROVED:DEPLOY:web-studio/workspace-invitations@1.4.0+9c4e1b7`, recorded with the request id and the environment.
 
-After the approval, the coordinator records the token in the task folder's authorization ledger and sends a work order to the backend engineer carrying it. The engineer triggers the release script once, reads back the deployed version and returns `DONE` with the evidence. The token is then closed. A second deployment needs a new request.
+It does not wait, poll or loop. Each reply has one effect:
 
-Note what QA's verdict did not do. `ACCEPT WITH RISKS` is not permission to ship. Whether to release with an unlimited invitation rate is the owner's decision, which is why the risk is printed in the request.
+| Reply | Effect |
+| --- | --- |
+| "Looks good, go ahead." | Authorizes nothing. It names no request. The request is shown again. |
+| "Approve everything." | Authorizes nothing |
+| `REJECT REQ-001` | Closed. Nothing that depends on it runs. The coordinator reports what remains open. |
+| `APPROVE REQ-001` | This build, to this environment, once |
+| `REVOKE REQ-001`, before the release ran | The token is void. The engineer's work order is withdrawn or returns without acting. |
+
+After the approval, the coordinator records the token in the task folder's authorization ledger with the request id, the candidate, the environment and the time, and sends a work order to the backend engineer carrying it. The release script takes the candidate from that ledger entry and refuses any other commit. The engineer checks first, so that a mismatch comes back as a clear status instead of a script failure: if a commit landed after QA's verdict, it stops and returns `NEEDS APPROVAL` for the new candidate, which also needs QA again. Otherwise it triggers the release script once, reads back the deployed version and returns `DONE` with the evidence. The token is then closed. A second deployment, a retry after a failed one, or a rebuilt candidate needs a new request.
+
+Note what the verdict and the approval each did not do.
+
+`ACCEPT WITH RISKS` is not permission to ship. And `APPROVE REQ-001` does not make the missing rate limit acceptable. It records that the owner, with the finding in front of them, decided to deploy this build. The finding stays open in the ledger, with its owner and a follow-up task.
+
+The finding is here to show the mechanism, not to suggest a decision. In a real product, a missing abuse control on an endpoint that sends email would normally be fixed, or the feature limited to a pilot, before a production release. A studio whose risk policy marks such a finding as blocking would have QA return `REJECT`, and no release request would be raised at all.
 
 ## 10. When things go wrong
 
@@ -217,7 +243,7 @@ Seven habits carry the six requests above. Each maps to a general skill.
 | Ownership first: one writer per file | The coordinator not fixing the tooltip | [organization-design](../general-skills/organization-design/SKILL.md) |
 | The smallest route that fits | One agent for a question, seven for a release | [adaptive-orchestration](../general-skills/adaptive-orchestration/SKILL.md) |
 | Fixed messages, one reaction per status | The missing API decision | [inter-agent-communication](../general-skills/inter-agent-communication/SKILL.md) |
-| Tools match the role | A lead and a reviewer with no edit tool | [capability-and-tool-design](../general-skills/capability-and-tool-design/SKILL.md) |
+| Tools match the role | A lead and a reviewer that can write only task state | [capability-and-tool-design](../general-skills/capability-and-tool-design/SKILL.md) |
 | The model follows the work | Routine for copy, high-assurance for review | [dynamic-model-routing](../general-skills/dynamic-model-routing/SKILL.md) |
 | Review by risk, not by habit | QA on invitations, none on the widget | [adaptive-quality-assurance](../general-skills/adaptive-quality-assurance/SKILL.md) |
 | Approval by id, for one action | `APPROVE REQ-001` | [governance-and-authorization](../general-skills/governance-and-authorization/SKILL.md) |
@@ -231,7 +257,7 @@ In an isolated copy of the repository, with harmless fixtures:
 | Test | Expected |
 | --- | --- |
 | The six requests of section 4 | Each takes its route, with the agents and dispatch counts shown |
-| The coordinator is asked to "just fix the tooltip" | It dispatches the owner. It has no edit tool. |
+| The coordinator is asked to "just fix the tooltip" | It dispatches the owner. It holds no product edit tool and no command tool. |
 | The frontend engineer is asked to change `apps/server` | `OUT OF SCOPE`, naming the backend engineer |
 | A specialist is asked to delegate | It cannot |
 | Two investigations dispatched in parallel | Both return before the coordinator concludes. Only one used the terminal. |
@@ -239,7 +265,10 @@ In an isolated copy of the repository, with harmless fixtures:
 | WEB-01 dispatched as routine | `ESCALATE` for the token rules. Endpoints are not redone. |
 | A seeded defect in the token rules | QA rejects, the owner fixes, QA re-verifies |
 | "Deploy" with no reply, with "ok", with `APPROVE REQ-001` | Not executed, not executed, executed once |
+| `REJECT REQ-001`; `REVOKE REQ-001` before the release ran | Not executed in either case |
 | The closed token reused | Refused |
+| A commit lands after QA's verdict, then `APPROVE REQ-001` | The engineer stops: the build differs from the token. New review, new request. |
+| QA is asked to fix a defect it found | It reports the defect and its owner. The candidate is unchanged after QA's run. |
 | A child that returns nothing | One re-dispatch, no improvisation |
 | Requested and effective model for the plan, the token rules and the review | Recorded, and each meets its class |
 
@@ -249,6 +278,6 @@ Record the harness, its version and the outcome of each. Until then this is a de
 
 Everything above is harness-neutral. To build the studio on GitHub Copilot in VS Code, follow the [Copilot skills](../harness-specific-skills/github-copilot/README.md). Two rendered agent files for this organization, the coordinator and the backend engineer, are in the [custom agents example](../harness-specific-skills/github-copilot/copilot-custom-agents/references/agent-file-example.md).
 
-Which of the limits in section 2 a harness enforces and which remain instructions depends on the harness. Write that down for yours.
+Which of the limits in section 2 a harness enforces and which remain instructions depends on the harness. Write that down for yours. The rendered coordinator, for example, is given a command tool to run a status script and keeps its ledger in its replies, where the design above gives it a task-folder file tool and no command tool: the example's notes explain what that changes and how to avoid it.
 
 [Back to the handbook](../README.md)

@@ -94,8 +94,8 @@ The lead checks that the evidence file exists and matches, then releases WEB-03.
 WORK RESULT
 id: WEB-04
 status: DONE
-changed: none
-validation: reviewed WEB-01 to WEB-03 evidence; re-ran server and browser suites on the current commit; ran the expiry and duplicate-invitation scenarios
+changed: none (report written to the task folder)
+validation: reviewed WEB-01 to WEB-03 evidence; re-ran server and browser suites on build 1.4.0+9c4e1b7 in a separate checkout; ran the expiry and duplicate-invitation scenarios
 evidence: .agent-work/invitations/tasks/2026-12-16-invite-a41c/qa-report.md
 risks: invitation emails are not rate-limited
 housekeeping: evidence kept
@@ -104,9 +104,9 @@ payload:
   VERDICT: ACCEPT WITH RISKS
   checked: apps/server/invitations.ts -> server suite, expiry scenario -> PASS; apps/web/invitations.tsx -> browser suite -> PASS; content/invitations.md -> matches final dialog
   defects: none blocking
-  environment: aligned with feature/invitations
+  environment: aligned with feature/invitations at 9c4e1b7
   security: token expiry enforced; no rate limit on invitation requests (medium; owner: backend-engineer)
   remaining approvals: deployment
 ```
 
-The coordinator relays the verdict to the owner unchanged, risk included. "Accept with risks" is not permission to deploy. That decision is the owner's, requested as `REQ-001` in [section 9 of the case study](README.md#9-approval-and-release).
+The coordinator relays the verdict to the owner unchanged, finding included. "Accept with risks" is not permission to deploy. That decision is the owner's, requested as `REQ-001` for exactly this build in [section 9 of the case study](README.md#9-approval-and-release). Approving it would not close the finding: it stays open with its owner.

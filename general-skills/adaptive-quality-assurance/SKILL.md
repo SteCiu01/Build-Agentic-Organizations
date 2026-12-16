@@ -34,7 +34,7 @@ Use models for what scripts cannot judge: semantic errors, missing scenarios, ad
 
 ## The independent reviewer
 
-- Holds no edit tool. It reports defects and re-verifies fixes. It never becomes the author.
+- Holds no edit tool. It reports defects and re-verifies fixes. It never becomes the author. If it runs tests, remember that a test runner executes code and can write: run its checks against a copy, a read-only checkout or a sandbox when its independence must be more than a rule.
 - Works from the artifact and the evidence. A confident summary is not evidence.
 - Does not repeat a deterministic check whose evidence is supplied and still valid. Re-runs it when the artifact changed.
 - Different review roles answer different questions. Keep them apart: *does it work* (tester), *can it be abused* (security reviewer), *is it right and on plan* (reviewer). One role told to do all three does none well.

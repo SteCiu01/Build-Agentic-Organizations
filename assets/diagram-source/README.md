@@ -48,13 +48,15 @@ From the repository root, in Windows PowerShell 5.1 or PowerShell 7:
 
 ```powershell
 # every figure
-powershell -NoProfile -ExecutionPolicy Bypass -File assets/diagram-source/Render-Diagrams.ps1
+powershell -NoProfile -File assets/diagram-source/Render-Diagrams.ps1
 
 # one figure, as a preview that leaves the published image alone
-powershell -NoProfile -ExecutionPolicy Bypass -File assets/diagram-source/Render-Diagrams.ps1 -Name routing -OutDir $env:TEMP
+powershell -NoProfile -File assets/diagram-source/Render-Diagrams.ps1 -Name routing -OutDir $env:TEMP
 ```
 
 Each image is 2000 pixels wide (a 1000-pixel page at 2x). The height follows the content.
+
+The script runs under the PowerShell execution policy your machine already has. Where that policy does not allow local scripts, PowerShell refuses to start it, and whether to allow it is a decision for whoever administers the machine. The script itself changes no policy, trust setting or other configuration.
 
 **Requirements.** Windows with Microsoft Edge or Google Chrome. Pass `-Browser <path>` for another location. Nothing is installed or downloaded: the script starts the browser headless with a throw-away profile in the temporary folder and deletes it afterwards. The design uses the Segoe UI fonts of Windows. On another system the pages fall back to a system font and line breaks can differ slightly.
 

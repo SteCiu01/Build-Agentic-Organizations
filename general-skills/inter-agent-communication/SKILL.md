@@ -5,7 +5,9 @@ description: Define the messages agents exchange - work order, work result, stat
 
 # Inter-agent communication
 
-A dispatched agent starts with an empty context. It knows what its own definition says and what the dispatch message says. Nothing else. And the only thing its parent receives is its final message. Two fixed blocks make that narrow channel reliable.
+What a dispatched agent starts with varies. Depending on the provider, the harness, the session type and the configuration, a child may begin with a fresh context or inherit part of the conversation, may or may not receive workspace instructions, may or may not be able to ask the human something, and may return one message or a stream its parent can read.
+
+The protocol below is a deliberate design that does not depend on any of that. It assumes the narrowest case: the child has its own definition and the dispatch message, and the parent receives one result. Two fixed blocks make that channel reliable, and they stay correct on a harness that passes more context or allows more interaction. Record what your harness actually does in its harness-specific skills, with the version it was seen on.
 
 ## Work order (parent to child)
 
@@ -40,7 +42,7 @@ request: <exact approval, missing input, capability, escalation target or correc
 payload: <a plan or a verdict, verbatim, when the role produces one>
 ```
 
-The result block is the child's **final message**. A turn that ends without it, or on a statement of intent, counts as `FAILED`.
+By contract, the result block is the child's **final message**, whatever else the harness lets a parent see. A turn that ends without it, or on a statement of intent, counts as `FAILED`.
 
 ## One status, one reaction
 
@@ -84,7 +86,7 @@ remaining approvals: <or none>
 
 ## Requests go up, answers come down
 
-A child cannot ask the human. It writes the exact need in `request`. Each parent relays `request` upward unchanged. Only the root talks to the human, and it asks once, with everything that is pending.
+By contract, a dispatched child does not ask the human, even on a harness where it technically could. It writes the exact need in `request`. Each parent relays `request` upward unchanged. Only the root talks to the human, and it asks once, with everything that is pending. One voice keeps the human from answering the same question from three agents, and it keeps the design working on harnesses where a child cannot be reached at all.
 
 For an approval, the request line carries enough to decide without a follow-up:
 
@@ -118,4 +120,4 @@ See the [worked example](../../case-study/work-order-result.md).
 ## Sources
 
 - Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system): each subagent needs an objective, an output format, tool guidance and clear boundaries.
-- Microsoft, [Use subagents in VS Code](https://code.visualstudio.com/docs/agents/run/subagents): a subagent receives the delegated task, not the conversation.
+- Microsoft, [Use subagents in VS Code](https://code.visualstudio.com/docs/agents/run/subagents): one harness's description of what a subagent receives and returns. Other harnesses differ.

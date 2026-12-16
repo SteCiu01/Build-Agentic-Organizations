@@ -1,13 +1,13 @@
 {
   "$comment": "Reference design for the Web App Studio case study. It describes a target organization; enforcement must be built and tested in the chosen harness.",
-  "revision": "web-studio-design-3",
+  "revision": "web-studio-design-4",
   "roles": [
     {
       "id": "coordinator",
       "class": "coordinator",
       "userSelectable": true,
-      "owns": [],
-      "capabilities": ["read", "delegate"],
+      "owns": ["task folder: delivery plan, ledger"],
+      "capabilities": ["read", "delegate", "task-state"],
       "modelClass": "owner-selected",
       "routes": {
         "fastPath": ["backend-engineer", "frontend-engineer", "ux-content-specialist"],
@@ -29,8 +29,8 @@
       "id": "delivery-lead",
       "class": "lead",
       "userSelectable": true,
-      "owns": [],
-      "capabilities": ["read", "delegate"],
+      "owns": ["task folder: team work plan, work orders"],
+      "capabilities": ["read", "delegate", "task-state"],
       "modelClass": "complex",
       "routes": {
         "team": ["backend-engineer", "frontend-engineer", "ux-content-specialist"],
@@ -72,12 +72,18 @@
       "id": "reviewer",
       "class": "qa",
       "userSelectable": true,
-      "owns": [],
-      "capabilities": ["read", "run-tests"],
+      "owns": ["task folder: verdicts and review reports"],
+      "capabilities": ["read", "run-tests", "task-state"],
+      "runsTestsIn": "a separate checkout of the candidate",
       "modelClass": "high-assurance",
       "routes": {}
     }
   ],
+  "capabilities": {
+    "task-state": "write files inside the open task folder only; never a product file",
+    "edit-owned": "edit files under the role's owned paths",
+    "release-trigger": "run the release script, which requires a matching open token"
+  },
   "modelClasses": ["routine", "complex", "architecture", "high-assurance"],
   "policy": {
     "singleWriterPerArtifact": true,
@@ -92,6 +98,16 @@
       "the coordinator or the lead edits a product file"
     ],
     "independentReviewFor": ["security-sensitive", "user-management", "release"],
-    "approvalRequiredFor": ["deployment", "destructive-action", "production-change", "access-change"]
+    "approvalRequiredFor": ["deployment", "destructive-action", "production-change", "access-change"],
+    "releaseApprovalBinds": ["operation", "exact candidate (version and commit)", "environment", "target"],
+    "approvalIs": "single-use; void on REJECT, REVOKE or a changed candidate; closed after the operation",
+    "openFindings": "an approval records the owner's decision; it does not close or waive a finding"
+  },
+  "assurance": {
+    "$comment": "What each limit rests on. A missing edit tool is not a write restriction for a role that can run commands.",
+    "coordinator and lead do not write product files": "no command capability and a file tool limited to the task folder (tool level where the harness can confine a file tool to a path, otherwise behavioral)",
+    "reviewer does not change what it reviews": "task-folder file tool only, and the contract (behavioral for the test runner); suites run in a separate checkout, which stops accidental writes, not deliberate ones",
+    "specialists stay inside owned paths": "contract and work order (behavioral) unless a path check or separate working copies are added",
+    "no release without the owner": "the release script takes the candidate from an open ledger entry and refuses any other; the deployment credential belongs to the pipeline; the ledger is a file and not tamper-proof"
   }
 }

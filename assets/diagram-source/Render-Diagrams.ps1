@@ -1,7 +1,8 @@
 <#
 .SYNOPSIS
     Regenerates the figures (assets/*.png) from the HTML pages in this folder with a locally installed
-    Microsoft Edge or Google Chrome in headless mode. Nothing is installed or downloaded.
+    Microsoft Edge or Google Chrome in headless mode. Nothing is installed or downloaded, and no execution
+    policy, trust setting or other machine configuration is changed.
 .PARAMETER Name
     One or more figure names (the HTML file name without extension). Default: every *.html in this folder
     and its subfolders.
@@ -10,9 +11,9 @@
 .PARAMETER Browser
     Path to msedge.exe or chrome.exe. Defaults to the first one found in the standard install folders.
 .EXAMPLE
-    powershell -NoProfile -ExecutionPolicy Bypass -File assets/diagram-source/Render-Diagrams.ps1
+    powershell -NoProfile -File assets/diagram-source/Render-Diagrams.ps1
 .EXAMPLE
-    powershell -NoProfile -ExecutionPolicy Bypass -File assets/diagram-source/Render-Diagrams.ps1 -Name routing -OutDir $env:TEMP
+    powershell -NoProfile -File assets/diagram-source/Render-Diagrams.ps1 -Name routing -OutDir $env:TEMP
 #>
 param(
     [string[]]$Name,

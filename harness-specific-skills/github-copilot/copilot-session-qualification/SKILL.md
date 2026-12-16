@@ -57,7 +57,7 @@ Run in a **canary copy** of the workspace with harmless fixtures. Session target
 | **Identity** | Contract check on the root and on a dispatched specialist | Same revisions, no file read |
 | **Routes** | One request per route | Dispatch tree in the trace |
 | **Nesting** | Coordinator to lead to specialist | Three levels in the trace |
-| **Grants** | Each role lists its tools; a role without `edit` tries to write; a specialist tries to delegate | Tool list; refusal for lack of the tool |
+| **Grants** | Each role lists its tools; a role with neither `edit` nor `execute` tries to write; a specialist tries to delegate | Tool list; refusal for lack of the tool |
 | **Silent discard** | A canary agent with a misspelled grant | The tool is absent, no error |
 | **Instructions** | A dispatched agent asked for a rule that exists only in project instructions | It cannot state it |
 | **Skills** | A preloaded skill, an automatic one, a vendor skill by path | `skill.invoked` records; file reads |

@@ -36,6 +36,7 @@ I keep the fundamentals harness-neutral and add precise, technical guidance wher
 | Build it on GitHub Copilot in VS Code | **[GitHub Copilot skills](harness-specific-skills/github-copilot/README.md)**: 12 technical skills on how each principle actually works in the Copilot harness |
 | Move an existing organization from the old Local harness | The **[migration skill](harness-specific-skills/github-copilot/copilot-harness-migration/SKILL.md)** |
 | See it all applied to one example | The **[case study](case-study/README.md)** |
+| Browse all of this as one interactive page | Build it from **[html-page](html-page/README.md)**: handbook, skills, a case study simulator and search in a single HTML file |
 
 Every skill is a `SKILL.md` in the open [Agent Skills format](https://agentskills.io/specification). Read them like chapters, or copy the folders you want into your harness's skill location and let your agents use them while they help you build.
 
@@ -83,10 +84,12 @@ Most organizations need only five kinds of role: a **coordinator** that talks to
 Three rules I would keep on any harness:
 
 - **Ownership comes first.** Decide who owns each artifact, then derive the roles. One accountable writer per artifact at a time.
-- **The coordinator does not implement.** The moment it fixes something itself because it is quicker, ownership, review and evidence quietly disappear.
+- **Where dedicated owners exist, the coordinator does not implement.** The moment it fixes something itself because it is quicker, ownership, review and evidence quietly disappear.
 - **Rules are authored once.** An organization contract every agent obeys, a contract per role class, a short page per role, and policies as data. Agent definitions are *generated* from these, stamped with a revision and checked for drift.
 
-That last point sounds like over-engineering until the same rule exists in twenty files with twenty wordings. It also solves a quieter problem: an agent that is dispatched by another agent often does not see the workspace-level instructions you wrote. If the binding rules are embedded in every agent, that stops mattering.
+The second rule is the design I recommend for the kind of organization this handbook describes, not a law of agentic systems. A team of two or three agents can let one of them coordinate and implement, as long as that is designed and written down: it then owns named artifacts like any other writer, nobody else writes them, and work that needs an independent review is still reviewed by someone other than its author.
+
+The third rule sounds like over-engineering until the same rule exists in twenty files with twenty wordings. It also solves a quieter problem: whether an agent dispatched by another agent sees the workspace-level instructions you wrote depends on the harness and its configuration. If the binding rules are embedded in every agent, that stops mattering.
 
 Skills: [organization-design](general-skills/organization-design/SKILL.md) · [organization-contracts](general-skills/organization-contracts/SKILL.md) · [agent-instruction-writing](general-skills/agent-instruction-writing/SKILL.md)
 
@@ -116,7 +119,9 @@ Skill: [adaptive-orchestration](general-skills/adaptive-orchestration/SKILL.md)
 
 ![Work order from parent to child, work result from child to parent, and what each status means](assets/protocol.png)
 
-A dispatched agent starts with an empty context. It knows its own definition and whatever the dispatch message says. Its parent sees only its final message. That narrow channel needs a format.
+What a dispatched agent knows differs from one harness to the next, and even between session types and configurations of the same one. It may start from a fresh context or inherit part of the conversation. It may or may not receive the workspace instructions. It may or may not be able to reach you, and its parent may see only its last message or more than that.
+
+So I design for the narrowest case and assume nothing else: the child has its own definition and the dispatch message, and the parent gets one result back. A protocol that works under that assumption keeps working when a harness is more generous. Two fixed blocks carry it.
 
 - A **work order** carries the goal, the exact artifact and its owner, constraints, acceptance criteria, approvals already granted and the facts already established.
 - A **work result** carries one status, what changed, what was validated, the evidence, and a precise request when something is missing.
@@ -159,9 +164,9 @@ Three layers stop an agent from doing the wrong thing, and they give very differ
 2. **Runtime controls** (tool grants, hooks, scripts) stop what they recognize, when they run.
 3. **Security boundaries** (service permissions, sandbox, file system) hold regardless of the agent.
 
-Use all three, and be honest about which one a rule sits on. Asking an agent not to write is not the same as giving it no write tool, and neither is the same as a credential that cannot write. As the [VS Code documentation](https://code.visualstudio.com/docs/agent-customization/custom-agents) puts it, an instruction alone is not a permission boundary.
+Use all three, and be honest about which one a rule sits on. Asking an agent not to write is not the same as giving it no write tool, and neither is the same as a credential that cannot write. An agent with no edit tool that can still run commands can still write. As the [VS Code documentation](https://code.visualstudio.com/docs/agent-customization/custom-agents) puts it, an instruction alone is not a permission boundary.
 
-For human approval I use a small protocol. Agents do not ask permission to use tools they were given. For anything destructive, irreversible, security-sensitive or in production, the agent stops, the coordinator carries on with everything else, and at the end you get one consolidated request. You approve by id, for **one action on one target**. "Yes, go ahead" approves nothing. A tool's own consent prompt remains separate and is never bypassed.
+For human approval I use a small protocol. Agents do not ask permission to use tools they were given. For anything destructive, irreversible, security-sensitive or in production, the agent stops, the coordinator carries on with everything else, and at the end you get one consolidated request. You approve by id, for **one action on one target**. "Yes, go ahead" approves nothing. This approval covers the organization's own gate and nothing more: a tool's consent prompt, a service permission and the runtime's own authorization stay separate, and none of them is replaced or bypassed by it.
 
 One trend I saw in every organization that matured: paragraphs of rules were gradually replaced by scripts that refuse. A deployment script that checks the real target and exits with a clear code protects more than the same rule repeated in every agent.
 
@@ -214,7 +219,7 @@ To make this concrete, the case study designs an organization for a small softwa
 | "The export tooltip is misleading." | The coordinator sends it straight to the UX/content specialist, on a routine model. |
 | "Add a recent-activity widget." | The delivery lead sequences backend, then frontend. |
 | "Let users invite teammates." | The architect plans, the lead runs the plan, QA reviews. All seven agents. |
-| "Deploy it." | Nothing happens until the owner approves that deployment. |
+| "Deploy it." | Nothing happens until the owner approves that build, for that environment. |
 
 The roles stay the same. The route changes with the work.
 

@@ -12,7 +12,7 @@ Context is the set of tokens a model has in front of it for one step. It is fini
 | Tier | Loaded | Put here | Keep it |
 | --- | --- | --- | --- |
 | **Embedded contract** | Always, in every agent | Rules that must hold everywhere | Short. Every agent pays for it on every task. |
-| **Workspace instructions** | Always, for the conversation the human started | Orientation: what this workspace is, where things live, which agent to start with | Informative. Do not rely on it reaching dispatched agents. |
+| **Workspace instructions** | Always, for the conversation the human started. Whether dispatched agents receive them depends on the harness. | Orientation: what this workspace is, where things live, which agent to start with | Informative. Do not rely on it reaching dispatched agents. |
 | **Role guidance** | Always, for that role | Scope, playbook, validation | A page |
 | **Preloaded skills** | At start, for roles that always need them | The one or two house procedures a role uses on every task | Rare |
 | **On-demand skills** | When the task matches | Procedures and domain knowledge | Under a few thousand tokens, details in references |
@@ -23,7 +23,7 @@ The test for each tier: would the agent do worse without this, on most tasks tha
 
 ## Rules
 
-- **A child's context is not the parent's.** It sees its own definition and the work order. State anything else it needs, or name the file to read.
+- **Do not assume a child has the parent's context.** Some harnesses start a child fresh, some pass part of the conversation, and the same harness can differ by session type or configuration. Write the work order as if the child had only its own definition and that order: state anything else it needs, or name the file to read. This costs little where context is inherited and is essential where it is not.
 - **Progressive disclosure.** A skill's name and description are always visible. The body loads when the skill is used. References load when the body points to them. Honor a skill's own "read X only if Y" conditions instead of preloading its whole list.
 - **Read once.** "Read each file once per task" stops the loop where an agent re-reads the same reference before every edit.
 - **Give each role a curated list.** Name the few skills a role should read and why. Keyword-matched extras are "reference only": they add no artifacts, tools or approvals.

@@ -45,14 +45,14 @@
     <div class="right"></div>
     <div class="card step" style="--c:var(--slate)"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-layers"/></svg></div>Coordinator</div><p>Relays the verdict word for word, risk included, and asks once: REQ-001.</p></div>
     <div class="right"></div>
-    <div class="card step" style="--c:var(--teal)"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-person"/></svg></div>WEB-05 Owner</div><p>Replies APPROVE REQ-001: this deployment, this environment, once.</p></div>
+    <div class="card step" style="--c:var(--teal)"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-person"/></svg></div>WEB-05 Owner</div><p>Replies APPROVE REQ-001: this build, this environment, once.</p></div>
     <div class="right"></div>
     <div class="card step" style="--c:var(--green)"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-rocket"/></svg></div>Release</div><p>The backend engineer triggers the release with the token and verifies the deployed version.</p><span class="mb r">routine</span> <span class="mb s">release script</span></div>
   </div>
 </section>
 
 <div class="meta" style="justify-content:center"><span>7 agents</span><span>10 dispatches for the feature, 1 for the release</span><span>4 model classes</span><span>1 independent review</span><span>1 approval</span></div>
-<div class="note"><svg class="ic"><use href="#i-lock"/></svg>Nothing is deployed until the checks pass and the owner approves that exact operation.</div>
+<div class="note"><svg class="ic"><use href="#i-lock"/></svg>Nothing is deployed until the checks pass and the owner approves that exact build and operation.</div>
 <script src="../diagram.js"></script>
 </body>
 </html>

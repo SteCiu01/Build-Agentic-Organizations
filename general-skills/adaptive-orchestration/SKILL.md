@@ -25,7 +25,7 @@ State the chosen route in one line and put it in every work order. Re-evaluate w
 ## Rules that keep routing honest
 
 - A shorter route skips coordination. It never skips an approval, a required review or a validation.
-- Direct is for answers. It is never a way for the coordinator to do specialist work.
+- Direct is for answers. It is never a way for the coordinator to do work that has another owner. Where the design lets a coordinator implement artifacts it owns itself, that is a fast path with the coordinator as owner, and the same acceptance check applies.
 - QA is added by risk. Mandatory for significant security, governance, release and data-integrity risk. Not added to routine changes whose acceptance is objective and already checked by a script.
 - Specialists do not dispatch. They return `ESCALATE`, `BLOCKED` or `OUT OF SCOPE` and the dispatcher decides.
 - A lead does not dispatch another lead. Cross-domain coordination goes through the coordinator or a designed plan. This rule prevents dispatch loops.

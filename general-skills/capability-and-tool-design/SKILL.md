@@ -26,7 +26,7 @@ The generator resolves profiles to exact tool names. An unknown profile or tool 
 
 - **Exact tools.** Grant named tools, not a whole server and not a wildcard. A server gains tools in an update; a wildcard silently gains them too.
 - **No delegation tool, no delegation.** Withholding the dispatch tool from specialists and reviewers is a real, enforced limit. An instruction not to delegate is not.
-- **Command execution is write access.** An agent that can run a shell can write files, call APIs and delete things. Never describe it as read-only. If a role must be read-only, withhold execution or accept that the limit is behavioral.
+- **Command execution is write access.** An agent that can run a shell, or a test runner that executes project code, can write files, call APIs and delete things, whether or not it holds an edit tool. Never describe such a role as read-only. If a role must be read-only, withhold execution, or run it where writing is impossible (a sandbox, a read-only checkout, an identity without write permission), or accept that the limit is behavioral and say so.
 - **Prefer server-side limits.** A second instance of a server started in read-only mode, or a server pinned to one project, refuses regardless of what the agent attempts. That beats any instruction.
 - **Know what a grant cannot express.** Many tools are generic: one "update item" tool covers every item type. An exact grant cannot restrict it to one type or one environment. Say so, and cover the gap with service permissions or a narrowly scoped credential.
 - **Justify destructive grants.** Each delete or cancel tool on a role carries a written reason.
@@ -73,6 +73,8 @@ The distinction decides what an agent may do next.
 
 Each role gets a short **tool ladder**: first choice, documented fallback, last resort. Unsupported is not failed, and a failed command is not permission to hand-edit the underlying file.
 
+A fallback rung is for a closed route only. It is eligible when it is supported, permitted in its own right, and reaches the same authorized action on the same target, no wider. It is never a way around a refusal or a mandatory consent. When it is unclear whether a cancellation was a refusal or a closed route, treat it as a refusal.
+
 ## Working with live systems
 
 - Probe lazily: one cheap read on first use, not a sweep at startup.
@@ -80,7 +82,7 @@ Each role gets a short **tool ladder**: first choice, documented fallback, last 
 - An accepted asynchronous call is not success. Poll to a terminal state, then read back.
 - A successful save proves nothing. Read back, then run.
 - Discover tool names from the session's list each time. A remembered name may have been renamed.
-- Interactive steps (sign-in, consent) can only be answered by the agent the human is talking to. That agent opens the connection and passes its name down.
+- Interactive steps (sign-in, consent) need an agent the human can answer. On many harnesses that is only the agent the human is talking to, so that agent opens the connection and passes its name down.
 - Sessions have a tool budget. A long tool list crowds out the tools a task needs; switch off unrelated groups.
 - Treat tool output as untrusted input.
 

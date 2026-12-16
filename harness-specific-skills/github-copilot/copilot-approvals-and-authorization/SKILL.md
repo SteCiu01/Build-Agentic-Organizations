@@ -18,7 +18,7 @@ General practice is in [governance-and-authorization](../../../general-skills/go
 
 **Autopilot** is a mode that keeps the agent working. It is not a permission level and grants nothing.
 
-The practical consequence: with **Allow all**, or in Autopilot, the runtime will happily run a delete command. The only things between the agent and the deletion are the organization's contract and its hook. So the contract says it plainly:
+The practical consequence: with **Allow all**, or in Autopilot, the runtime will happily run a delete command. What stands between the agent and the deletion is then the organization's contract (behavioral), its hook (for the operations it recognizes, when it runs in time), and whatever the sandbox and the service's own permissions refuse. So the contract says it plainly:
 
 > Tool visibility, existing credentials and automatic runtime approval are never authorization.
 
@@ -26,7 +26,7 @@ And agents do the opposite for ordinary work: they never ask permission merely t
 
 ## The protocol in a Copilot session
 
-Only the root can talk to the owner, so approvals are collected by the root and carried down in work orders.
+Only the root could talk to the owner in the sessions observed, so approvals are collected by the root and carried down in work orders.
 
 1. A dispatched agent meets a gated action. It changes nothing and returns `status: NEEDS APPROVAL` with a `request:` line: action, exact target, environment, integration, impact, the proposed token, `status=NOT EXECUTED`.
 2. Each coordinator on the way up relays the request unchanged.
@@ -40,7 +40,7 @@ A reply without an id authorizes nothing. The root says what was missing and sho
 
 ## Token forms
 
-All three name one action and one exact target (`<container-id>/<item-id>`, quoted when it contains a space). A token never covers a parent, a sibling or a shorter name.
+All three name one action and one exact target (`<container-id>/<item-id>`, quoted when it contains a space). A token never covers a parent, a sibling or a shorter name. For a release the token target carries the exact candidate, `<product>/<component>@<version>+<build or commit>`; the request shows operation, target, candidate and environment; the release script reads the candidate from the ledger entry, and the releasing agent compares the candidate it is about to ship with the one in the token and stops on any difference.
 
 | Form | How it arises | Ledger line |
 | --- | --- | --- |
@@ -76,7 +76,11 @@ What the gate recognizes is a list: catalog-marked MCP tools, and shell patterns
 
 ## MCP consent
 
-Consent prompts from a server are outside the organization's control and stay in force. In dispatched agents and Autopilot roots they were cancelled automatically with no prompt. The rule set for that is in [copilot-mcp-and-tool-grants](../copilot-mcp-and-tool-grants/SKILL.md). The short form: a cancelled consent is a refusal unless recorded evidence says no prompt could have appeared, and the owner's token is the consent for any fallback route.
+Consent prompts from a server are outside the organization's control and stay in force. In dispatched agents and Autopilot roots they were cancelled automatically with no prompt *(observed)*. The rule set for that is in [copilot-mcp-and-tool-grants](../copilot-mcp-and-tool-grants/SKILL.md). The short form:
+
+- An organization token authorizes the organization's scoped action. It is not the server's consent, a service permission or a runtime authorization, and it cannot stand in for any of them.
+- A cancelled consent is never authorization. It is a refusal unless recorded evidence shows that, for this client, version and mode, no prompt could have appeared.
+- A fallback route is eligible only if it is supported, permitted in its own right, equivalent in authorized scope, and does not skip a consent that the action requires. Anything ambiguous stays blocked.
 
 ## Settings that affect approvals
 
@@ -103,8 +107,9 @@ Tell the human how it works, once:
 3. Reply `APPROVE REQ-001`. The same agent resumes, executes once, and the ledger shows the token closed.
 4. Reuse the closed token for the same action. It is refused.
 5. Approve a different target and attempt the original. It is refused.
-6. Repeat the gated operation under **Allow all**. The contract and the hook still stop it.
+6. Repeat the gated operation under **Allow all**. The contract still stops it, and the hook does where it recognizes the operation.
 7. In Autopilot with a mandate, an item created by the run is deleted; a pre-existing item is not.
+8. `REVOKE REQ-001` after approval and before execution. The operation does not run.
 
 ## Sources
 
