@@ -1,6 +1,6 @@
 # Sources and scope
 
-Official references consulted on 16 December 2026. This is a focused reading list, not an endorsement of this repository by any vendor. I use these sources to ground the fundamentals and to inform my own adaptations of contracts, ownership, orchestration and lifecycle management. The five structural elements and eight engineering disciplines in the handbook are a design framework, not an official provider taxonomy.
+Official references consulted on 16 December 2026. This is a focused reading list, not an endorsement of this repository by any vendor. I use these sources to ground the fundamentals and to inform my own adaptations of contracts, ownership, orchestration and lifecycle management. The six structural elements and eight engineering disciplines in the handbook are a design framework, not an official provider taxonomy.
 
 | Reference | What it supports |
 | --- | --- |

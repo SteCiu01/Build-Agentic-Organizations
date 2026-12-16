@@ -1,4 +1,4 @@
-![Build Agentic Organizations — model, harness, knowledge, skills and tools](assets/cover.svg)
+![Build Agentic Organizations — model, harness, instructions, knowledge, skills and tools](assets/cover.svg)
 
 # Build Agentic Organizations
 
@@ -59,34 +59,35 @@ The distinction matters: an architectural pattern can be useful without being a 
 
 ## 4. Core pillars of an agentic organization
 
-![Five structural elements and eight engineering disciplines](assets/pillars.svg)
+![Six structural elements and eight engineering disciplines](assets/pillars.svg)
 
 I find it helpful to separate the components an agentic system is built from and the engineering disciplines that make it maintainable. The following is my design framework, informed by [OpenAI's practical guide](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/), [Anthropic's engineering patterns](https://www.anthropic.com/engineering/building-effective-agents), [Microsoft's harness concepts](https://code.visualstudio.com/docs/agents/concepts/agent-harnesses) and the [Agent Skills specification](https://agentskills.io/specification).
 
-### Five structural elements
+### Six structural elements
 
 | Element | Responsibility | Example |
 | --- | --- | --- |
 | **Model** | Reasoning, language understanding and task decisions. | Choose a model suited to implementation or review. |
 | **Harness** | Run loop, sessions, execution environment, tool integration and permission flow. | VS Code Copilot or Claude Code. |
+| **Instructions** | Objectives, behavioral constraints and role responsibilities. | A role contract or task-specific mandate. |
 | **Knowledge** | Domain facts, project documentation, specifications and trusted references. | API contracts and architecture decisions. |
 | **Skills** | Reusable procedures that explain how to perform a recurring task. | A frontend testing or release-review skill. |
 | **Tools** | Interfaces to read, execute or change artifacts and external systems. | File search, terminal, browser or scoped MCP tools. |
 
-These are five design dimensions, not a requirement that every simple agent have a separate knowledge store or installed skill library. Knowledge describes what the agent needs to know; skills describe how to work; tools provide actions. The harness makes those components available to the model within its supported runtime.
+These are six design dimensions, not a requirement that every simple agent have a separate knowledge store or installed skill library. Instructions define expected behavior and scope; knowledge describes what the agent needs to know; skills describe how to work; tools provide actions. The harness makes those components available to the model within its supported runtime.
 
 ### Eight engineering disciplines
 
 | Discipline | Purpose |
 | --- | --- |
-| **Objectives and instructions** | Define the desired outcome, constraints and acceptance criteria. |
-| **Contracts and ownership** | Establish responsibility, authority, role boundaries and artifact ownership. |
-| **Orchestration and communication** | Route work, manage dependencies and exchange structured results. |
-| **Context and memory** | Decide what each agent sees, what persists and what must be retrieved or refreshed. |
+| **Organization design** | Define objectives, acceptance criteria, roles, contracts, authority and ownership. |
+| **Adaptive orchestration** | Choose direct or delegated routes, manage dependencies and parallelize independent tasks. |
+| **Context engineering** | Decide what each agent sees, what persists and what must be retrieved or refreshed. |
+| **Communication** | Exchange scoped work orders, results, approvals and handoffs. |
 | **Governance and security** | Control capabilities, permissions, isolation, consent and human approval. |
-| **Evaluation and assurance** | Test outputs, use independent review when needed and reconcile evidence. |
+| **Quality and evaluation** | Test outputs, use independent review when needed and reconcile evidence. |
 | **Observability and efficiency** | Trace execution, failures, latency and cost per accepted result. |
-| **Lifecycle and evolution** | Version, qualify, migrate, recover and maintain the organization. |
+| **Lifecycle management** | Version, qualify, migrate, recover and maintain the organization. |
 
 These disciplines reinforce one another. A powerful model cannot compensate for missing acceptance criteria, inappropriate privileges or unclear ownership. A sophisticated harness cannot guarantee correctness without evidence. Start with the controls your task actually needs, then add complexity as the organization grows.
 
