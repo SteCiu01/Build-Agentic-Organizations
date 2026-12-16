@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- Source of assets/governance.png (README section 10). Mirrors general-skills/governance-and-authorization. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three layers of control</title>
+<link rel="stylesheet" href="diagram.css">
+</head>
+<body>
+<header class="band"><div class="eyebrow">Governance</div><div class="btitle">Three layers of control</div><div class="fig"></div></header>
+<p class="lede">Different layers give different guarantees. Know which one you are relying on.</p>
+
+<div class="stack">
+  <div class="card row" style="--c:var(--blue)">
+    <div class="num">1</div><div class="tile"><svg class="ic"><use href="#i-book"/></svg></div><div class="bar"></div>
+    <div style="flex:1"><div class="t">Instructions</div><div class="s">Contracts, role boundaries, approval rules, message formats</div></div><div class="bar"></div>
+    <div class="kv"><i>Behavior</i><b>Guidance. Holds only while the model follows it.</b></div>
+  </div>
+  <div class="card row" style="--c:var(--purple)">
+    <div class="num">2</div><div class="tile"><svg class="ic"><use href="#i-gear"/></svg></div><div class="bar"></div>
+    <div style="flex:1"><div class="t">Runtime controls</div><div class="s">Exact tool grants, hooks, deterministic scripts and validators</div></div><div class="bar"></div>
+    <div class="kv"><i>Coverage</i><b>Stops what it recognizes. Test how it fails.</b></div>
+  </div>
+  <div class="card row" style="--c:var(--amber)">
+    <div class="num">3</div><div class="tile"><svg class="ic"><use href="#i-shield"/></svg></div><div class="bar"></div>
+    <div style="flex:1"><div class="t">Security boundary</div><div class="s">Identity and service permissions, sandbox, file system, read-only servers</div></div><div class="bar"></div>
+    <div class="kv"><i>Enforcement</i><b>Real access limits, independent of the agent.</b></div>
+  </div>
+</div>
+
+<div class="sec"><b>Human authorization</b><span>The same four steps on every harness</span></div>
+<div style="display:flex; align-items:stretch; gap:8px">
+  <div class="card cell" style="--c:var(--rose); flex:1"><div class="tile sm"><svg class="ic"><use href="#i-lock"/></svg></div><b>Stop</b><span>The agent changes nothing and names the exact action and target</span></div>
+  <div class="right"></div>
+  <div class="card cell" style="--c:var(--blue); flex:1"><div class="tile sm"><svg class="ic"><use href="#i-layers"/></svg></div><b>Continue</b><span>Independent work goes on. Dependent work is held.</span></div>
+  <div class="right"></div>
+  <div class="card cell" style="--c:var(--amber); flex:1"><div class="tile sm"><svg class="ic"><use href="#i-person"/></svg></div><b>Ask once</b><span>One consolidated request. The owner approves by id.</span></div>
+  <div class="right"></div>
+  <div class="card cell" style="--c:var(--green); flex:1"><div class="tile sm"><svg class="ic"><use href="#i-check"/></svg></div><b>Resume and close</b><span>Same agent, same action, then the approval is closed</span></div>
+</div>
+
+<div class="note plain">An approval covers one action on one target. Tool visibility, saved credentials and automatic approval modes are not authorization. A provider's own consent prompt stays separate.</div>
+<script src="diagram.js"></script>
+</body>
+</html>

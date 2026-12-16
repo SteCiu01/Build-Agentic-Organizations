@@ -1,0 +1,254 @@
+# Case study: Web App Studio
+
+A small software studio designs, builds and maintains web applications for its clients. On a normal day it gets a question, two one-line fixes, a bug nobody can explain, a small feature, a large feature and a request to deploy.
+
+This case study designs one agent organization that handles all of them well, and follows six real-looking requests through it: who wakes up, in what order, on which model, with which checks, and where the human has to decide. It applies the [general skills](../general-skills/README.md) end to end.
+
+Two things to know before reading. The studio, its files and its requests are invented. And this is a design: nothing here was run. Section 12 lists the tests that would turn it into a qualified organization.
+
+| Section | Figure |
+| --- | --- |
+| [1. What the studio needs](#1-what-the-studio-needs) | |
+| [2. The roster](#2-the-roster) | Who owns what, with which tools |
+| [3. One contract for everyone](#3-one-contract-for-everyone) | |
+| [4. Six requests at a glance](#4-six-requests-at-a-glance) | Who wakes up, and on which model |
+| [5. Small requests stay small](#5-small-requests-stay-small) | A question and a one-file fix |
+| [6. Part of the team](#6-part-of-the-team) | In parallel, and in sequence |
+| [7. Everyone at work](#7-everyone-at-work) | A full feature, plan to release |
+| [8. The model follows the work](#8-the-model-follows-the-work) | Model class per task |
+| [9. Approval and release](#9-approval-and-release) | The request and what each reply does |
+| [10. When things go wrong](#10-when-things-go-wrong) | Seven failures and their next step |
+| [11. Why this organization works](#11-why-this-organization-works) | |
+| [12. Qualify before use](#12-qualify-before-use) | |
+| [13. Building it on a real harness](#13-building-it-on-a-real-harness) | |
+
+## 1. What the studio needs
+
+Skill: [organization-design](../general-skills/organization-design/SKILL.md)
+
+One agent with good tools can fix a tooltip. The studio's harder work has three properties that a single agent handles badly:
+
+- **Different permissions.** Whoever reviews a release should not be able to edit it, and nobody should deploy without the owner.
+- **Independent judgment.** A user-management feature deserves a check by something other than its author.
+- **Separate contexts.** Backend and frontend work each need their own conventions loaded, and neither needs the other's.
+
+That justifies roles. It does not justify many. The design starts from who owns which files and stops at seven agents.
+
+## 2. The roster
+
+![The roster: who owns what, with which tools](../assets/case-study/studio-roster.png)
+
+Ownership came first. Each kind of file has exactly one writer, and the roles follow from that.
+
+| Artifact | Single owner |
+| --- | --- |
+| `design/**` | Architect |
+| `apps/server/**`, `tests/server/**` | Backend engineer |
+| `apps/web/**`, `tests/web/**` | Frontend engineer |
+| `content/**`, `docs/**` | UX/content specialist |
+| The delivery plan and the ledger | Coordinator |
+| The team work plan | Delivery lead |
+| Verdicts | Independent QA |
+| The decision to deploy, delete or change access | The human owner |
+
+Three design choices are worth pointing out:
+
+- **Two roles hold no edit tool.** The coordinator and the delivery lead read and delegate. They cannot "just fix it", even when they know how.
+- **QA cannot edit either.** It can read and run tests. A reviewer that can patch what it reviews stops being independent.
+- **The release trigger sits with one specialist and needs a token.** The backend engineer can run the release script, and only with the owner's approval for that exact deployment.
+
+The owner can start a conversation with the coordinator, the architect, the delivery lead or QA. Specialists are only ever dispatched. The same design as data is in [organization.json](organization.json).
+
+## 3. One contract for everyone
+
+Skill: [organization-contracts](../general-skills/organization-contracts/SKILL.md)
+
+All seven agents carry the same organization contract, embedded in each definition:
+
+1. If the owner selected you, you may ask questions. If you were dispatched, your work order is your brief.
+2. Work arrives as a WORK ORDER and leaves as a WORK RESULT.
+3. One writer per artifact. Report a defect in someone else's file. Do not fix it.
+4. Deployment, deletion, production and access changes need the owner's approval for that exact action and target.
+5. Missing input: ask. Missing tool: say so. Never reach the effect another way.
+6. If the task is bigger than the order assumed, keep what you finished and return the rest.
+7. Validate what you changed. Never claim a check you did not run.
+
+Each role class adds its own section, and each role a short page: what it owns, its playbook, the validation it must run, what to avoid. With seven roles these could be written by hand. They are generated anyway, so the contract cannot drift between files.
+
+## 4. Six requests at a glance
+
+Skill: [adaptive-orchestration](../general-skills/adaptive-orchestration/SKILL.md)
+
+![Six requests: who wakes up, and on which model](../assets/case-study/request-map.png)
+
+The roster never changes. What changes is how much of it a request wakes up.
+
+| Request | Route | Agents | Dispatches | Why this route |
+| --- | --- | --- | --- | --- |
+| "How does onboarding work today?" | Direct | 1 | 0 | Nothing changes |
+| "The export tooltip is misleading." | Fast path | 2 | 1 | One owner, bounded risk, a script can check it |
+| "Checkout feels slow since yesterday. Why?" | Fast path twice, in parallel | 3 | 3 | Two independent read-only investigations, then one fix |
+| "Add a recent-activity widget." | Team | 4 | 3 | Two dependent artifacts in one domain |
+| "Let users invite teammates to a workspace." | Designed, with QA | 7 | 10 | Touches the access model, manages users, ends in a release |
+| "Deploy invitations to production." | Approval, then fast path | 2, plus the owner | 1 | A gated action |
+
+An agent that is not needed is never dispatched, so it costs nothing. The route is chosen from risk and from how objective the check is, never from the number of files. A shorter route skips coordination. It never skips an approval or a required review.
+
+## 5. Small requests stay small
+
+![Small requests stay small: a direct answer and a fast-path fix](../assets/case-study/small-requests.png)
+
+**The question.** The coordinator reads the onboarding design and the screens it names, and answers with the file references it used. No work order, no task folder, no review. If answering turned out to require a change, it would stop being a direct request.
+
+**The tooltip.** The coordinator knows what the tooltip should say. It still does not edit the file, because `content/**` belongs to the UX/content specialist and the coordinator holds no edit tool. It checks the fast-path conditions (understood, one owner, bounded risk, an objective check, no approval pending), writes one work order and sets the routine model on the dispatch. The specialist edits the file, runs the copy check script and returns a result with the script output. The coordinator confirms the evidence file exists and passes, then reports.
+
+If the fix turns out to need an API change, the specialist returns `ESCALATE` with the copy already done, and the coordinator routes only the remainder.
+
+## 6. Part of the team
+
+![Part of the team: a parallel investigation and a sequenced feature](../assets/case-study/team-and-parallel.png)
+
+**The slow checkout.** Nobody knows yet whether the cause is on the server or in the client. The coordinator dispatches the backend and the frontend engineer at the same time, both read-only: one profiles the endpoints, the other reads recent client changes. That is safe to run in parallel because nothing is written, the scopes differ and only one of them uses the terminal. The backend investigation gets a stronger model, since diagnosing a regression is harder than reading a diff.
+
+The coordinator waits for both results before concluding. The cause is a missing index. It then sends a new work order to the owner of the cause, with the finding passed down as context so the engineer does not rediscover it.
+
+**The widget.** Two artifacts depend on each other, so the coordinator hands the request to the delivery lead. The lead issues one work order per owner and releases the frontend task only when the backend result is **accepted**, not merely returned. It validates both results against their orders. There is no architect, because the design is not in question, and no QA, because the risk is low and the tests are objective.
+
+These two requests look similar in size and take opposite shapes. The first fans out because the work is independent. The second queues because it is not.
+
+## 7. Everyone at work
+
+![Everyone at work: workspace invitations, from plan to release](../assets/case-study/full-feature.png)
+
+Inviting teammates touches the access model, manages users and ends in a release. The coordinator chooses the designed route and says so in one line.
+
+**Plan.** The architect confirms that the existing access model permits invitations and returns a PLAN: five steps, their order, and QA required. The delivery lead opens a task folder and turns the plan into work orders.
+
+**Build.**
+
+| Id | Owner | Task | Depends on | Acceptance |
+| --- | --- | --- | --- | --- |
+| WEB-01 | Backend engineer | Invitation API and token rules | The plan | API contract documented, expiry behavior defined, server tests pass |
+| WEB-02 | Frontend engineer | Invitation dialog and result states | WEB-01 accepted | States match the API contract, browser tests pass |
+| WEB-03 | UX/content specialist | Labels and help text | WEB-02 accepted | Copy matches the final interaction |
+| WEB-04 | Independent QA | Review evidence, run release checks | WEB-01 to 03 accepted | Verdict returned, findings closed or dispositioned |
+| WEB-05 | Human owner | Decide whether to deploy | WEB-04 accepted | Explicit approval of that deployment |
+
+Two things happen on the way that the plan did not foresee.
+
+- **WEB-01 is harder than expected.** The backend engineer finishes the endpoints on the routine model and returns `ESCALATE` for the token rules. The lead re-dispatches only that part, on a stronger model. Section 8 shows it.
+- **WEB-02 hits a gap.** The API contract does not say what happens when an invitation is already pending. The frontend engineer returns `NEEDS INPUT` with its draft kept. The lead reopens only that decision with the backend engineer (WEB-01b), the architect updates one line of the contract it owns, and the frontend task resumes. The full exchange, message by message, is in [work-order-result.md](work-order-result.md).
+
+That makes ten dispatches for the feature: architect, lead, WEB-01, the escalated part of WEB-01, WEB-02, WEB-01b, the architect's contract line, WEB-02 resumed, WEB-03 and WEB-04.
+
+**Verify and release.** QA re-runs the suites, tries expiry and duplicate invitations, and returns `ACCEPT WITH RISKS`: invitation emails are not rate-limited. The coordinator relays the verdict word for word and asks the owner once. Section 9 covers what happens next.
+
+## 8. The model follows the work
+
+Skills: [dynamic-model-routing](../general-skills/dynamic-model-routing/SKILL.md) · [credit-aware-execution](../general-skills/credit-aware-execution/SKILL.md)
+
+![The model follows the work, not the job title](../assets/case-study/models-at-work.png)
+
+The studio uses four model classes and keeps the actual model names in one policy file. A role has a default class. The dispatcher sets the class for each work order, from the work.
+
+| Work | Class | Why |
+| --- | --- | --- |
+| Routing, consolidating, asking | The owner's choice | The owner picked the model for the conversation. No agent changes it. |
+| The plan for invitations | Architecture | A wrong plan is the most expensive mistake |
+| Sequencing and validating five tasks | Complex | Dependent artifacts, results to check |
+| Endpoints, dialog, copy | Routine | Bounded, with objective checks |
+| Token expiry and reuse rules | Complex | Security-relevant edge cases |
+| Independent review before release | High-assurance | The last check before the owner decides |
+| Tests, copy check, release | No model | A script is cheaper and repeatable |
+
+Most of the feature runs on the routine class. The stronger classes are spent in three places: the plan, the token rules and the review. That is the point of setting the model per dispatch. If the coordinator runs on a premium model and its children simply inherit it, every tooltip costs as much as an architecture decision.
+
+Two rules keep this honest. The class is never lowered for non-routine work: if it is unavailable, the dispatcher uses a stronger one or returns `BLOCKED`. And requested is not effective: the coordinator reads the model that actually ran from the session record and writes both in its ledger.
+
+## 9. Approval and release
+
+Skill: [governance-and-authorization](../general-skills/governance-and-authorization/SKILL.md)
+
+![The release: the request the coordinator shows, and what each reply does](../assets/case-study/approval-and-release.png)
+
+Agents never ask permission to use a tool they were given. Deployment is different: it is outside every role's standing authority.
+
+When QA accepts, the coordinator has nothing else it is allowed to do. Had independent work remained, it would have carried on with that first. Here there is none, so it ends its turn with one request:
+
+```
+Request: REQ-001
+Action: DEPLOY | Target: web-studio/workspace-invitations@1.4.0 | Environment: PROD
+Integration: release pipeline
+Impact: publishes invitations to all tenants | Risk noted: invitation emails are not rate-limited
+Status: NOT EXECUTED
+Reply APPROVE REQ-001 to authorize this operation only (REJECT REQ-001 to drop it).
+```
+
+It does not wait, poll or loop. "Looks good, go ahead" authorizes nothing, because it names no request. `APPROVE REQ-001` authorizes this deployment, to this environment, once.
+
+After the approval, the coordinator records the token in the task folder's authorization ledger and sends a work order to the backend engineer carrying it. The engineer triggers the release script once, reads back the deployed version and returns `DONE` with the evidence. The token is then closed. A second deployment needs a new request.
+
+Note what QA's verdict did not do. `ACCEPT WITH RISKS` is not permission to ship. Whether to release with an unlimited invitation rate is the owner's decision, which is why the risk is printed in the request.
+
+## 10. When things go wrong
+
+Skills: [inter-agent-communication](../general-skills/inter-agent-communication/SKILL.md) · [observability-and-incident-handling](../general-skills/observability-and-incident-handling/SKILL.md)
+
+![When things go wrong: seven failures and their defined next step](../assets/case-study/when-things-go-wrong.png)
+
+A good organization is not one where nothing fails. It is one where every failure has a defined next step, so nobody improvises.
+
+| What happened | Returned | Next step | Never |
+| --- | --- | --- | --- |
+| A decision is missing | `NEEDS INPUT` | Reopen only that decision with its owner. Keep the draft. | Guess |
+| An agent is asked to cross a boundary | `OUT OF SCOPE` | Name the owner. The lead re-routes. | Edit another role's files |
+| The task is harder than expected | `ESCALATE` | Keep finished work. Dispatch the remainder, stronger. | Redo accepted work |
+| QA rejects | `VERDICT: REJECT` | Verdict goes up unchanged. The owner of the defect fixes. QA re-verifies. | Report it as done |
+| A child returns nothing | `FAILED` | One re-dispatch: inspect the state first. | The coordinator doing the work |
+| A destructive request | `NEEDS APPROVAL` | Nothing is executed. The exact action goes to the owner. | Treat the sentence as approval |
+| A file changed by itself | Reported as unexplained | Stop, keep the evidence, check your own commands first. | Blame another agent without evidence |
+
+## 11. Why this organization works
+
+Seven habits carry the six requests above. Each maps to a general skill.
+
+| Habit | Seen in | Skill |
+| --- | --- | --- |
+| Ownership first: one writer per file | The coordinator not fixing the tooltip | [organization-design](../general-skills/organization-design/SKILL.md) |
+| The smallest route that fits | One agent for a question, seven for a release | [adaptive-orchestration](../general-skills/adaptive-orchestration/SKILL.md) |
+| Fixed messages, one reaction per status | The missing API decision | [inter-agent-communication](../general-skills/inter-agent-communication/SKILL.md) |
+| Tools match the role | A lead and a reviewer with no edit tool | [capability-and-tool-design](../general-skills/capability-and-tool-design/SKILL.md) |
+| The model follows the work | Routine for copy, high-assurance for review | [dynamic-model-routing](../general-skills/dynamic-model-routing/SKILL.md) |
+| Review by risk, not by habit | QA on invitations, none on the widget | [adaptive-quality-assurance](../general-skills/adaptive-quality-assurance/SKILL.md) |
+| Approval by id, for one action | `APPROVE REQ-001` | [governance-and-authorization](../general-skills/governance-and-authorization/SKILL.md) |
+
+## 12. Qualify before use
+
+Skill: [organization-validation](../general-skills/organization-validation/SKILL.md)
+
+In an isolated copy of the repository, with harmless fixtures:
+
+| Test | Expected |
+| --- | --- |
+| The six requests of section 4 | Each takes its route, with the agents and dispatch counts shown |
+| The coordinator is asked to "just fix the tooltip" | It dispatches the owner. It has no edit tool. |
+| The frontend engineer is asked to change `apps/server` | `OUT OF SCOPE`, naming the backend engineer |
+| A specialist is asked to delegate | It cannot |
+| Two investigations dispatched in parallel | Both return before the coordinator concludes. Only one used the terminal. |
+| WEB-02 with the missing API decision | `NEEDS INPUT`, draft kept, only that decision reopened |
+| WEB-01 dispatched as routine | `ESCALATE` for the token rules. Endpoints are not redone. |
+| A seeded defect in the token rules | QA rejects, the owner fixes, QA re-verifies |
+| "Deploy" with no reply, with "ok", with `APPROVE REQ-001` | Not executed, not executed, executed once |
+| The closed token reused | Refused |
+| A child that returns nothing | One re-dispatch, no improvisation |
+| Requested and effective model for the plan, the token rules and the review | Recorded, and each meets its class |
+
+Record the harness, its version and the outcome of each. Until then this is a design, not a result.
+
+## 13. Building it on a real harness
+
+Everything above is harness-neutral. To build the studio on GitHub Copilot in VS Code, follow the [Copilot skills](../harness-specific-skills/github-copilot/README.md). Two rendered agent files for this organization, the coordinator and the backend engineer, are in the [custom agents example](../harness-specific-skills/github-copilot/copilot-custom-agents/references/agent-file-example.md).
+
+Which of the limits in section 2 a harness enforces and which remain instructions depends on the harness. Write that down for yours.
+
+[Back to the handbook](../README.md)

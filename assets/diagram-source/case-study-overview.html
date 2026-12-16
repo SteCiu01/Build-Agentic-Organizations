@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!--
+  Source of assets/case-study-overview.png (README section 13). It is the handbook's teaser for the case study.
+  The case study's own figures live in ./case-study. The four requests mirror case-study/README.md section 4.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One studio, four requests</title>
+<link rel="stylesheet" href="diagram.css">
+<style>
+  .rq { display: grid; grid-template-columns: 1fr 120px 270px 110px; align-items: center; gap: 14px; padding: 13px 20px; }
+  .rq .cnt { text-align: right; font-size: 13px; color: var(--ink2); }
+  .rq .cnt b { font-size: 20px; color: var(--ink); }
+</style>
+</head>
+<body>
+<header class="band"><div class="eyebrow">Case study</div><div class="btitle">One studio, four requests</div><div class="fig"></div></header>
+<p class="lede">The seven roles never change. How many of them a request wakes up does.</p>
+
+<div class="stack">
+  <div class="card rq">
+    <div><div class="quote">How does onboarding work today?</div><div class="s">A question. Nothing changes.</div></div>
+    <span class="tag" style="--c:var(--teal); justify-self:start">Direct</span>
+    <div class="av">
+      <div class="tile sm" style="--c:var(--slate)"><svg class="ic"><use href="#i-layers"/></svg></div>
+      <div class="tile sm dim"><svg class="ic"><use href="#i-tree"/></svg></div>
+      <div class="tile sm dim"><svg class="ic"><use href="#i-people"/></svg></div>
+      <div class="tile sm dim"><svg class="ic"><use href="#i-db"/></svg></div>
+      <div class="tile sm dim"><svg class="ic"><use href="#i-window"/></svg></div>
+      <div class="tile sm dim"><svg class="ic"><use href="#i-book"/></svg></div>
+      <div class="tile sm dim"><svg class="ic"><use href="#i-shield"/></svg></div>
+    </div>
+    <div class="cnt"><b>1</b> of 7 agents</div>
+  </div>
+  <div class="card rq">
+    <div><div class="quote">The export tooltip is misleading.</div><div class="s">One owner, one objective check.</div></div>
+    <span class="tag" style="--c:var(--blue); justify-self:start">Fast path</span>
+    <div class="av">
+      <div class="tile sm" style="--c:var(--slate)"><svg class="ic"><use href="#i-layers"/></svg></div>
+      <div class="tile sm dim"><svg class="ic"><use href="#i-tree"/></svg></div>
+      <div class="tile sm dim"><svg class="ic"><use href="#i-people"/></svg></div>
+      <div class="tile sm dim"><svg class="ic"><use href="#i-db"/></svg></div>
+      <div class="tile sm dim"><svg class="ic"><use href="#i-window"/></svg></div>
+      <div class="tile sm" style="--c:var(--rose)"><svg class="ic"><use href="#i-book"/></svg></div>
+      <div class="tile sm dim"><svg class="ic"><use href="#i-shield"/></svg></div>
+    </div>
+    <div class="cnt"><b>2</b> of 7 agents</div>
+  </div>
+  <div class="card rq">
+    <div><div class="quote">Add a recent-activity widget.</div><div class="s">Two dependent artifacts in one domain.</div></div>
+    <span class="tag" style="--c:var(--purple); justify-self:start">Team</span>
+    <div class="av">
+      <div class="tile sm" style="--c:var(--slate)"><svg class="ic"><use href="#i-layers"/></svg></div>
+      <div class="tile sm dim"><svg class="ic"><use href="#i-tree"/></svg></div>
+      <div class="tile sm" style="--c:var(--blue)"><svg class="ic"><use href="#i-people"/></svg></div>
+      <div class="tile sm" style="--c:var(--green)"><svg class="ic"><use href="#i-db"/></svg></div>
+      <div class="tile sm" style="--c:var(--teal)"><svg class="ic"><use href="#i-window"/></svg></div>
+      <div class="tile sm dim"><svg class="ic"><use href="#i-book"/></svg></div>
+      <div class="tile sm dim"><svg class="ic"><use href="#i-shield"/></svg></div>
+    </div>
+    <div class="cnt"><b>4</b> of 7 agents</div>
+  </div>
+  <div class="card rq">
+    <div><div class="quote">Let users invite teammates.</div><div class="s">Touches access, ends in a release.</div></div>
+    <span class="tag" style="--c:var(--green); justify-self:start">Designed + QA</span>
+    <div class="av">
+      <div class="tile sm" style="--c:var(--slate)"><svg class="ic"><use href="#i-layers"/></svg></div>
+      <div class="tile sm" style="--c:var(--purple)"><svg class="ic"><use href="#i-tree"/></svg></div>
+      <div class="tile sm" style="--c:var(--blue)"><svg class="ic"><use href="#i-people"/></svg></div>
+      <div class="tile sm" style="--c:var(--green)"><svg class="ic"><use href="#i-db"/></svg></div>
+      <div class="tile sm" style="--c:var(--teal)"><svg class="ic"><use href="#i-window"/></svg></div>
+      <div class="tile sm" style="--c:var(--rose)"><svg class="ic"><use href="#i-book"/></svg></div>
+      <div class="tile sm" style="--c:var(--amber)"><svg class="ic"><use href="#i-shield"/></svg></div>
+    </div>
+    <div class="cnt"><b>7</b> of 7 agents</div>
+  </div>
+</div>
+
+<div class="legend">
+  <span>In order:</span><span>Coordinator</span><span>Architect</span><span>Delivery lead</span><span>Backend</span><span>Frontend</span><span>UX/content</span><span>Independent QA</span>
+</div>
+<div class="note"><svg class="ic"><use href="#i-info"/></svg>The case study walks through each request with its own figures, models and approvals.</div>
+<script src="diagram.js"></script>
+</body>
+</html>

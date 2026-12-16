@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+  Case study figure 2: assets/case-study/request-map.png.
+  The six requests, who takes part, dispatch counts and model classes mirror case-study/README.md sections 4 to 10.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Six requests, six shapes</title>
+<link rel="stylesheet" href="../diagram.css">
+</head>
+<body>
+<header class="band cs"><div class="eyebrow">Web App Studio</div><div class="btitle">Six requests: who wakes up, and on which model</div><div class="fig"></div></header>
+<p class="lede">The same organization answers a question with one agent and ships a feature with all seven</p>
+
+<table class="mx">
+  <tr>
+    <th class="l">Request and route</th>
+    <th><div class="tile sm" style="--c:var(--teal)"><svg class="ic"><use href="#i-person"/></svg></div>Owner</th>
+    <th><div class="tile sm" style="--c:var(--slate)"><svg class="ic"><use href="#i-layers"/></svg></div>Coord.</th>
+    <th><div class="tile sm" style="--c:var(--purple)"><svg class="ic"><use href="#i-tree"/></svg></div>Architect</th>
+    <th><div class="tile sm" style="--c:var(--blue)"><svg class="ic"><use href="#i-people"/></svg></div>Lead</th>
+    <th><div class="tile sm" style="--c:var(--green)"><svg class="ic"><use href="#i-db"/></svg></div>Backend</th>
+    <th><div class="tile sm" style="--c:var(--teal)"><svg class="ic"><use href="#i-window"/></svg></div>Frontend</th>
+    <th><div class="tile sm" style="--c:var(--rose)"><svg class="ic"><use href="#i-book"/></svg></div>UX</th>
+    <th><div class="tile sm" style="--c:var(--amber)"><svg class="ic"><use href="#i-shield"/></svg></div>QA</th>
+    <th>Dis-<br>patches</th>
+    <th class="l" style="padding-left:8px">Models used</th>
+  </tr>
+  <tr>
+    <td><span class="quote">How does onboarding work today?</span><span class="sub"><span class="tag" style="--c:var(--teal)">Direct</span></span></td>
+    <td><span class="off"></span></td><td><span class="on" style="--c:var(--slate)"></span></td><td><span class="off"></span></td><td><span class="off"></span></td><td><span class="off"></span></td><td><span class="off"></span></td><td><span class="off"></span></td><td><span class="off"></span></td>
+    <td><span class="n">0</span></td>
+    <td><span class="mb y">owner's choice</span></td>
+  </tr>
+  <tr>
+    <td><span class="quote">The export tooltip is misleading.</span><span class="sub"><span class="tag" style="--c:var(--blue)">Fast path</span></span></td>
+    <td><span class="off"></span></td><td><span class="on" style="--c:var(--slate)"></span></td><td><span class="off"></span></td><td><span class="off"></span></td><td><span class="off"></span></td><td><span class="off"></span></td><td><span class="on" style="--c:var(--rose)"></span></td><td><span class="off"></span></td>
+    <td><span class="n">1</span></td>
+    <td><span class="mb r">routine</span> <span class="mb s">script check</span></td>
+  </tr>
+  <tr>
+    <td><span class="quote">Checkout feels slow since yesterday. Why?</span><span class="sub"><span class="tag" style="--c:var(--blue)">Fast path x 2, in parallel</span></span></td>
+    <td><span class="off"></span></td><td><span class="on" style="--c:var(--slate)"></span></td><td><span class="off"></span></td><td><span class="off"></span></td><td><span class="on" style="--c:var(--green)"></span></td><td><span class="on" style="--c:var(--teal)"></span></td><td><span class="off"></span></td><td><span class="off"></span></td>
+    <td><span class="n">3</span></td>
+    <td><span class="mb c">complex</span> <span class="mb r">routine</span></td>
+  </tr>
+  <tr>
+    <td><span class="quote">Add a recent-activity widget.</span><span class="sub"><span class="tag" style="--c:var(--purple)">Team</span></span></td>
+    <td><span class="off"></span></td><td><span class="on" style="--c:var(--slate)"></span></td><td><span class="off"></span></td><td><span class="on" style="--c:var(--blue)"></span></td><td><span class="on" style="--c:var(--green)"></span></td><td><span class="on" style="--c:var(--teal)"></span></td><td><span class="off"></span></td><td><span class="off"></span></td>
+    <td><span class="n">3</span></td>
+    <td><span class="mb c">complex</span> <span class="mb r">routine</span></td>
+  </tr>
+  <tr>
+    <td><span class="quote">Let users invite teammates to a workspace.</span><span class="sub"><span class="tag" style="--c:var(--green)">Designed + QA</span></span></td>
+    <td><span class="off"></span></td><td><span class="on" style="--c:var(--slate)"></span></td><td><span class="on" style="--c:var(--purple)"></span></td><td><span class="on" style="--c:var(--blue)"></span></td><td><span class="on" style="--c:var(--green)"></span></td><td><span class="on" style="--c:var(--teal)"></span></td><td><span class="on" style="--c:var(--rose)"></span></td><td><span class="on" style="--c:var(--amber)"></span></td>
+    <td><span class="n">10</span></td>
+    <td><span class="mb a">architecture</span> <span class="mb c">complex</span><br><span class="mb r" style="margin-top:4px">routine</span> <span class="mb h" style="margin-top:4px">high-assurance</span></td>
+  </tr>
+  <tr>
+    <td><span class="quote">Deploy invitations to production.</span><span class="sub"><span class="tag" style="--c:var(--amber)">Approval, then fast path</span></span></td>
+    <td><span class="on" style="--c:var(--teal)"></span></td><td><span class="on" style="--c:var(--slate)"></span></td><td><span class="off"></span></td><td><span class="off"></span></td><td><span class="on" style="--c:var(--green)"></span></td><td><span class="off"></span></td><td><span class="off"></span></td><td><span class="off"></span></td>
+    <td><span class="n">1</span></td>
+    <td><span class="mb r">routine</span> <span class="mb s">release script</span></td>
+  </tr>
+</table>
+
+<div class="legend">
+  <span><span class="on" style="--c:var(--slate); width:11px; height:11px; box-shadow:none"></span>&nbsp; takes part</span>
+  <span><span class="off" style="width:11px; height:11px"></span>&nbsp; stays asleep, costs nothing</span>
+  <span><span class="mb s">script</span>&nbsp; a deterministic check instead of a model</span>
+</div>
+<div class="note"><svg class="ic"><use href="#i-info"/></svg>The owner is always the one asking. The Owner column marks the one request that also needs their approval.</div>
+<script src="../diagram.js"></script>
+</body>
+</html>

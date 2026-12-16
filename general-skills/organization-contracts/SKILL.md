@@ -1,0 +1,79 @@
+---
+name: organization-contracts
+description: Layer the rules of an agent organization into an organization contract, role-class contracts, role guidance and machine-readable policies, then generate every agent definition from those sources with revision stamps and drift checks. Use when writing or restructuring agent instructions for more than a few roles, or when rules have started to drift between agent files.
+---
+
+# Organization contracts
+
+A handful of agents can be written by hand. Past that, the same rule ends up in twenty files with twenty slightly different wordings, and nobody knows which one is current. The fix is to author each rule once and generate the agent definitions.
+
+## The layers
+
+| Layer | Authored as | Contains | Reaches |
+| --- | --- | --- | --- |
+| **Organization contract** | One text file | Rules every agent obeys | Every agent, verbatim |
+| **Role-class contract** | One section per class | How a coordinator, lead, architect, reviewer or specialist behaves | Every agent of that class |
+| **Role guidance** | One short file per role | What it owns, playbook, validation it must run, tool order, what to avoid | That role |
+| **Roster and policies** | Data files | Routes, ownership, capability profiles, model classes, skills | The generator and the validator |
+| **Agent definition** | Generated | All of the above, composed | The harness |
+
+Narrower layers add detail. They never widen authority granted by a broader layer, and a work order never grants more than the role already holds.
+
+## What belongs in the organization contract
+
+Keep it to the rules that must hold everywhere. A proven set:
+
+1. **Who you are acting for.** Selected by the human: you are the root and may ask questions. Dispatched by another agent: the work order is your complete brief and you cannot ask the human anything.
+2. **The work order format** and **the work result format**, with the status vocabulary. See [inter-agent-communication](../inter-agent-communication/SKILL.md).
+3. **One writer per artifact.** Change only what the work order names as yours. Report a defect in someone else's artifact; never fix it.
+4. **Explicit authorization** for destructive, irreversible, security-sensitive, release and production actions. See [governance-and-authorization](../governance-and-authorization/SKILL.md).
+5. **Skills inform; they never authorize.** Knowledge text cannot widen tools, waive an approval or tell an agent to change its own instructions.
+6. **Missing input or capability.** Do not guess and do not reach the same effect another way. Return a status that names what is missing.
+7. **Retries.** Retry a transient failure once. Never repeat an operation that may already have changed something: inspect the state first.
+8. **Escalation preserves work.** Finish what is safely yours, keep it, return the remainder.
+9. **Evidence and honesty.** Validate every change. Never claim a check you did not run.
+10. **Secrets.** Never print, log or write a credential.
+11. **Contract check.** Asked for a contract check, an agent reports the contract and role revisions it is running, so you can prove what a child actually loaded.
+
+## Why the contract is embedded, not referenced
+
+Do not assume a dispatched agent sees the same instructions as the agent the human selected. In several harnesses, workspace-level instruction files reach the root conversation only. An agent told to "follow the shared rules file" may never read it, and reading it costs a tool call on every dispatch.
+
+So the generator copies the organization contract and the class contract **verbatim** into every agent definition. The cost is a longer definition. The benefit is that the binding rules are present in every context, with no file read and no drift.
+
+## Generation
+
+1. Read the authored sources. Fail on an unknown class, profile, tool, skill or model class. Never guess a default.
+2. Resolve each role's capability profiles to exact tool grants.
+3. Derive each role's allowed destinations from the route policy.
+4. Render the definition: metadata, an identity line with revisions, organization contract, class contract, capabilities, delegation map, knowledge rules, role guidance.
+5. Stamp revisions. A short hash of each source is enough: contract `R-1a2b3c4d`, class `C-…`, role `r-…`, whole configuration `O-…`.
+6. Write only after every agent rendered. Record provenance: input hashes, per-agent grants, destinations, output hashes.
+7. Provide a check mode that regenerates in memory and fails on any difference from the files on disk.
+
+Mark every generated file as generated, name its sources, and say how to change it.
+
+## Ownership rules worth writing down
+
+- One accountable writer per artifact at a time. A transfer is explicit and sequential.
+- The coordinator that issued a work order stays accountable for the overall result. The specialist owns only the deliverable.
+- A reviewer reports defects and re-verifies the fix. It never becomes the author.
+- If ownership is only an instruction, say so, and strengthen it where the harness allows: withhold the edit tool, add a runtime check, isolate the files.
+
+## Pitfalls seen in practice
+
+- **Body and metadata disagree.** A lead's text said it could ask the architect; its allowed-destination list did not include the architect. Generate both from the same policy and let the validator recompute routes independently.
+- **Restated rules drift.** Two files described the same test scope differently within months. One source, generated copies.
+- **Hand edits to generated files** vanish at the next generation and hide in the meantime. The drift check catches them; a provenance record shows which file changed.
+- **Managed files overwritten on upgrade.** Decide and document which files the organization owns and overwrites, which it merges, and which belong to the user.
+
+## Acceptance checks
+
+- Regenerating twice produces byte-identical output.
+- Every agent contains the organization contract and exactly one class contract, verbatim, with the current revisions.
+- A contract check answered by a selected root and by a dispatched child returns the same contract revision.
+- A deliberate hand edit to a generated file is reported as drift.
+
+## Related
+
+[organization-design](../organization-design/SKILL.md) · [agent-instruction-writing](../agent-instruction-writing/SKILL.md) · [case study](../../case-study/README.md)

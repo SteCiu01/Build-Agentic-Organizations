@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- Source of assets/routing.png (README section 6). Mirrors general-skills/adaptive-orchestration. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adaptive execution routes</title>
+<link rel="stylesheet" href="diagram.css">
+</head>
+<body>
+<header class="band"><div class="eyebrow">Orchestration</div><div class="btitle">Adaptive execution routes</div><div class="fig"></div></header>
+<p class="lede">The hierarchy says who is responsible. The route says who is needed this time.</p>
+
+<div class="stack">
+  <div class="card row" style="--c:var(--teal)">
+    <div class="tile"><svg class="ic"><use href="#i-chat"/></svg></div><div class="bar"></div>
+    <div style="flex:1"><div class="t">Direct</div><div class="s">A question that changes nothing. The coordinator answers.</div></div><div class="bar"></div>
+    <div class="sketch"><div class="bx">Coord.</div><div class="right"></div><div class="ok"><svg class="ic"><use href="#i-check"/></svg></div></div>
+  </div>
+  <div class="card row" style="--c:var(--blue)">
+    <div class="tile"><svg class="ic"><use href="#i-bolt"/></svg></div><div class="bar"></div>
+    <div style="flex:1"><div class="t">Fast path</div><div class="s">One clear owner, bounded risk, an objective check.</div></div><div class="bar"></div>
+    <div class="sketch"><div class="bx">Coord.</div><div class="right"></div><div class="bx">Owner</div><div class="right"></div><div class="ok"><svg class="ic"><use href="#i-check"/></svg></div></div>
+  </div>
+  <div class="card row" style="--c:var(--purple)">
+    <div class="tile"><svg class="ic"><use href="#i-people"/></svg></div><div class="bar"></div>
+    <div style="flex:1"><div class="t">Team</div><div class="s">Several dependent tasks inside one domain.</div></div><div class="bar"></div>
+    <div class="sketch"><div class="bx">Coord.</div><div class="right"></div><div class="bx">Lead</div><div class="right"></div><div class="par"><div class="bx">Owner</div><div class="bx">Owner</div></div><div class="right"></div><div class="ok"><svg class="ic"><use href="#i-check"/></svg></div></div>
+  </div>
+  <div class="card row" style="--c:var(--amber)">
+    <div class="tile"><svg class="ic"><use href="#i-link"/></svg></div><div class="bar"></div>
+    <div style="flex:1"><div class="t">Cross-team assistance</div><div class="s">One bounded deliverable from another team. The asking lead stays accountable.</div></div><div class="bar"></div>
+    <div class="sketch" style="width:250px"><div class="bx">Lead</div><div class="right"></div><div class="bx dash">Other</div><div class="right"></div><div class="ok"><svg class="ic"><use href="#i-check"/></svg></div></div>
+  </div>
+  <div class="card row" style="--c:var(--green)">
+    <div class="tile"><svg class="ic"><use href="#i-layers"/></svg></div><div class="bar"></div>
+    <div style="flex:1"><div class="t">Designed</div><div class="s">Ambiguous, cross-domain or high-risk work. Plan first, then run the plan.</div></div><div class="bar"></div>
+    <div class="sketch" style="width:250px"><div class="bx">Plan</div><div class="right"></div><div class="bx">Steps</div><div class="right"></div><div class="bx">QA</div><div class="right"></div><div class="ok"><svg class="ic"><use href="#i-check"/></svg></div></div>
+  </div>
+</div>
+
+<div class="grid g3" style="margin-top:14px">
+  <div class="card row compact" style="--c:var(--purple)"><div class="tile sm"><svg class="ic"><use href="#i-shield"/></svg></div><div><div class="t">QA is added by risk</div><div class="s">Not by the number of files</div></div></div>
+  <div class="card row compact" style="--c:var(--rose)"><div class="tile sm"><svg class="ic"><use href="#i-cycle"/></svg></div><div><div class="t">Escalate the remainder</div><div class="s">Keep the work already accepted</div></div></div>
+  <div class="card row compact" style="--c:var(--slate)"><div class="tile sm"><svg class="ic"><use href="#i-lock"/></svg></div><div><div class="t">A shorter route skips no gate</div><div class="s">Approvals and reviews still apply</div></div></div>
+</div>
+
+<div class="note"><svg class="ic"><use href="#i-layers"/></svg>Parallelize only independent tasks with different writers. Cap depth, concurrency and retries.</div>
+<script src="diagram.js"></script>
+</body>
+</html>

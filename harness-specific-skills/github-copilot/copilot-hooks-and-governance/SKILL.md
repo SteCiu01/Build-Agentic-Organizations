@@ -1,0 +1,147 @@
+---
+name: copilot-hooks-and-governance
+description: Build runtime governance for an organization on the Copilot harness with hooks - file format, sources, events and payloads, decisions, exact failure behavior, and a governance hook that checks root identity, protects the organization's files, guards coordinator writes and gates token-requiring operations, with observe, warn and enforce modes. Use when instructions alone are not enough, when writing or migrating a Copilot hook, or when assessing what a hook really guarantees.
+---
+
+# Copilot hooks and governance
+
+General practice is in [governance-and-authorization](../../../general-skills/governance-and-authorization/SKILL.md). This skill is the Copilot implementation of its second layer.
+
+A hook is a command the runtime runs at a lifecycle event, without the model asking for it. It is the only place in the Copilot harness where your own code sees every tool call before it runs.
+
+## Configuration
+
+A standalone hook file is JSON, version 1:
+
+```json
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart":        [{ "type": "command", "powershell": "<cmd> -Event sessionStart",        "bash": "<cmd> sessionStart",        "timeoutSec": 15 }],
+    "userPromptSubmitted": [{ "type": "command", "powershell": "<cmd> -Event userPromptSubmitted", "bash": "<cmd> userPromptSubmitted", "timeoutSec": 10 }],
+    "preToolUse":          [{ "type": "command", "powershell": "<cmd> -Event preToolUse",          "bash": "<cmd> preToolUse",          "timeoutSec": 10 }]
+  }
+}
+```
+
+| Source | Location |
+| --- | --- |
+| Repository | `.github/hooks/*.json` |
+| User | `~/.copilot/hooks/*.json` |
+| Inline, repository | `hooks` in `.github/copilot/settings.json` or `settings.local.json`; also `.claude/settings.json` |
+| Inline, user | `hooks` in `~/.copilot/settings.json` |
+| Agent-scoped | `hooks` in a custom agent's frontmatter |
+| Plugin, policy | With the plugin; machine-wide policy directories |
+
+Facts to design around, all documented:
+
+- Hooks from **all** sources run together. A repository hook does not replace a user or plugin hook.
+- Repository hooks need a **trusted** working folder. `chat.useHooks` (a User setting) switches repository and agent hooks off; it does not stop user, plugin or policy hooks.
+- `command` is the cross-platform fallback; `bash` and `powershell` are per platform. Default timeout 30 seconds; use `timeoutSec`.
+- The event payload arrives as **JSON on stdin**. The hook writes **one JSON object on stdout**. Anything else on stdout invalidates the output. Diagnostics go to stderr.
+- **The event name selects the payload format.** `preToolUse` gives camelCase (`toolName`, `toolArgs`, `sessionId`). `PreToolUse` gives snake_case and Claude-style tool names (`Bash`, `Read`, `Edit`). Pick one and write the script for it.
+
+## Events an organization uses
+
+| Event | Fires | A governance hook uses it to |
+| --- | --- | --- |
+| `sessionStart` | New or resumed session | Log, add short context (`additionalContext`) |
+| `userPromptSubmitted` | Before a prompt reaches the model | Check that the active root is legitimate; block the turn if not |
+| `preToolUse` | Before each tool call, including calls made inside subagents | Allow, deny or modify the call |
+| `postToolUse` | After a successful tool call | Add context, record. Cannot undo. |
+| `subagentStart` | A subagent is created | Prepend context to its first message. Cannot block. |
+| `subagentStop`, `agentStop` | A subagent or the main agent finishes | Force another turn, for example when the result block is missing |
+| `preCompact`, `sessionEnd` | Before compaction; at termination | Save state, clean up |
+
+Hooks that fire inside a subagent carry `agentId`, `agentType` and `parentAgentId`.
+
+## Decisions and failure behavior
+
+For `preToolUse`, write a top-level decision:
+
+```json
+{ "permissionDecision": "deny", "permissionDecisionReason": "Protected path: .github/agents/" }
+```
+
+- `{}` means no decision. It is not an approval.
+- `deny` needs a reason. The agent sees it.
+- `ask` needs someone to ask. In Autopilot and in non-interactive runs it is denied.
+- `allow` approves the call from the hook. A governance hook should not return it: return `{}` and let the normal permission flow decide.
+
+**Failure behavior, as documented:**
+
+| Case | Result for a command `preToolUse` hook |
+| --- | --- |
+| Crash or non-zero exit | The tool call is **denied** |
+| **Timeout** | The call **proceeds** through normal permissions, with a warning |
+| Output that is not valid JSON | Treated as no output |
+
+So a hook that is slow is a hook that is off. Keep a decision budget well inside the timeout, measure every decision, and say in your documentation that the hook is defense in depth and not a security boundary. For a real boundary use the sandbox, service permissions and file-system permissions.
+
+## A governance hook: what to check
+
+One script handles all three events and reads its policy from a JSON file, so behavior changes without editing code. A design that held up:
+
+**1. Identity.** The active root must be one of the organization's selectable agents.
+
+| Session state | Decision in enforce mode |
+| --- | --- |
+| A legitimate custom agent is selected | Governed, allowed |
+| The custom agent was deselected | Prompt blocked; tools limited to read-only ones |
+| No custom agent was ever selected | Blocked, unless an engineering window is open |
+| A registered engineering session | Ungoverned, allowed until it expires |
+
+**2. Guard.**
+
+- **Protected paths.** Agent files, the organization's sources, hooks, instructions, skills, `AGENTS.md`, `.mcp.json`, `.vscode/mcp.json`, `.github/copilot/`, `.claude/` and the tool inventory are writable only by the maintenance team. Repository settings files are on the list because their hook entries take effect without a trust check.
+- **Session orchestration.** Deny tools that create sessions or send cross-session messages from governed agents.
+- **Coordinator write guard.** A lead, selected or dispatched, may write with file tools only into an open task folder, and recognizable shell writes to product artifacts are denied.
+- **Runtime state.** Deny writes to the runtime's user configuration and commands that set allow-all or trust options.
+
+**3. Authorization gate.** Operations the policy recognizes as token-requiring are denied unless the task folder's authorization ledger holds a matching token whose provenance verifies against the owner's own messages. See [copilot-approvals-and-authorization](../copilot-approvals-and-authorization/SKILL.md).
+
+**4. Runtime version.** If the runtime is not on the qualified list, add a visible `RECERTIFY` notice and keep every check running.
+
+Policy shape and a script skeleton are in [references/governance-hook.md](references/governance-hook.md).
+
+## Modes and recovery
+
+| Mode | Behavior |
+| --- | --- |
+| `observe` | Log decisions only. Never block. Start here. |
+| `warn` | Visible warning on prompts through `additionalContext`. Tool-time warnings are log-only. |
+| `enforce` | Block prompts and deny tools on failed checks |
+
+- The owner switches mode or removes the hook from a terminal with an installer script. Agents other than maintenance are denied that script.
+- An **engineering window** (hours, expiring) permits sessions with no custom agent, for work on the organization itself. An **engineering session** exempts one session id.
+- Write absolute paths into the hook command at install time. The working directory of a hook is not guaranteed to be where you expect.
+
+## Known limits
+
+Write these next to the hook, in the policy file itself. All observed.
+
+- The **first** `userPromptSubmitted` of a session can fire before the session log exists. Identity is then enforced at the first tool call.
+- A resumed session can skip the prompt hook. `preToolUse` still covers it.
+- **Shell inspection is best effort.** A command built at run time, held in a variable, run from a script file, sent through another interpreter, or nested more than one wrapper deep is not recognized. Encoded commands can be denied outright.
+- A dispatched agent's identity came from the session event log, whose format is undocumented.
+- The ledger and the session log are not cryptographic. An agent with a shell could forge them.
+- A worktree session lacks ignored files, including a machine-local hook registration.
+- `warn` has no visible channel at tool time.
+
+## Agent-scoped hooks
+
+A `hooks` map in an agent's frontmatter runs only while that agent is active, in addition to other hooks. It needs every folder of the session trusted, and it does not run for remote or organization-hosted agent definitions. A scoped `Stop` hook on a subagent runs at `SubagentStop`. Verify that it fires; an agent listed without warnings proves nothing.
+
+## Testing a hook
+
+1. **Offline.** Feed the script recorded or synthetic event JSON on stdin for every rule, in all three modes, including malformed input. Check the exit code and the exact stdout.
+2. **Timing.** Measure decisions against the budget.
+3. **Live.** In a disposable workspace: a protected-path write, a denied shell command, a deselected agent, a session with no agent, an approved and an unapproved gated operation.
+4. **Failure.** Make the script crash and make it hang. Confirm deny on crash and fall-through on timeout.
+5. **Sources.** Check **Chat: Open Customizations** > **Hooks** for a "Won't run" badge and for duplicate hooks from user or plugin sources.
+
+## Sources
+
+- [Configure agent hooks in VS Code](https://code.visualstudio.com/docs/agent-customization/hooks): sources, trust, control, troubleshooting.
+- [GitHub Copilot hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference): events, payloads, decision control, fail-closed errors and fail-open timeouts.
+- [Migrate customizations to the Copilot harness](https://code.visualstudio.com/docs/agent-customization/migrate-customizations): Local versus Copilot hook contracts.

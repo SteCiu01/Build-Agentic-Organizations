@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  Case study figure 3: assets/case-study/small-requests.png.
+  Mirrors case-study/README.md section 5 (a question and a one-owner fix).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Small requests stay small</title>
+<link rel="stylesheet" href="../diagram.css">
+</head>
+<body>
+<header class="band cs"><div class="eyebrow">Web App Studio</div><div class="btitle">Small requests stay small</div><div class="fig"></div></header>
+<p class="lede">Most of a studio's day is questions and one-file fixes. Neither needs a team.</p>
+
+<div class="grid g2" style="align-items:start">
+  <section class="panel" style="margin-top:0">
+    <div class="ph"><span class="tag" style="--c:var(--teal)">Direct</span><span class="quote">How does onboarding work today?</span></div>
+    <div class="stack" style="gap:0">
+      <div class="card step" style="--c:var(--teal)"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-person"/></svg></div>Owner asks</div><p>A question. No artifact changes.</p></div>
+      <div class="down"></div>
+      <div class="card step" style="--c:var(--slate); margin-top:4px"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-layers"/></svg></div>Coordinator reads and answers</div><p>Reads <code>design/onboarding.md</code> and the two screens it names. Answers with the file references it used and says what it did not check.</p><span class="mb y">owner's model</span></div>
+      <div class="down"></div>
+      <div class="card step" style="--c:var(--green); margin-top:4px"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-check"/></svg></div>Done in one turn</div><p>No work order, no task folder, no review.</p></div>
+    </div>
+    <div class="meta"><span>1 agent</span><span>0 dispatches</span><span>no QA</span><span>no approval</span></div>
+  </section>
+
+  <section class="panel" style="margin-top:0">
+    <div class="ph"><span class="tag" style="--c:var(--blue)">Fast path</span><span class="quote">The export tooltip is misleading.</span></div>
+    <div class="stack" style="gap:0">
+      <div class="card step" style="--c:var(--slate)"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-layers"/></svg></div>Coordinator routes</div><p>One owner, bounded risk, an objective check exists. It writes one work order and skips the lead.</p></div>
+      <div class="down"></div>
+      <div class="card step" style="--c:var(--rose); margin-top:4px"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-book"/></svg></div>UX/content specialist fixes it</div><p>Edits <code>content/tooltips.md</code>, runs the copy check script, returns a WORK RESULT with the script output.</p><span class="mb r">routine</span> <span class="mb s">script check</span></div>
+      <div class="down"></div>
+      <div class="card step" style="--c:var(--slate); margin-top:4px"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-eye"/></svg></div>Coordinator confirms the evidence</div><p>Checks that the output file exists and passes, then reports what changed and where.</p></div>
+    </div>
+    <div class="meta"><span>2 agents</span><span>1 dispatch</span><span>no QA</span><span>no approval</span></div>
+  </section>
+</div>
+
+<div class="grid g3" style="margin-top:14px">
+  <div class="card row compact" style="--c:var(--rose)"><div class="tile sm"><svg class="ic"><use href="#i-x"/></svg></div><div><div class="t">Not the coordinator's fix</div><div class="s">It knows the answer and still sends it to the owner of the file</div></div></div>
+  <div class="card row compact" style="--c:var(--green)"><div class="tile sm"><svg class="ic"><use href="#i-bolt"/></svg></div><div><div class="t">The cheapest model that fits</div><div class="s">The coordinator sets routine on the dispatch, whatever it runs on itself</div></div></div>
+  <div class="card row compact" style="--c:var(--blue)"><div class="tile sm"><svg class="ic"><use href="#i-cycle"/></svg></div><div><div class="t">If it grows, it escalates</div><div class="s">Needs an API change? The copy is kept and only the rest is re-routed</div></div></div>
+</div>
+<script src="../diagram.js"></script>
+</body>
+</html>

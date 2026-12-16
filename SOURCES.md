@@ -1,18 +1,52 @@
 # Sources and scope
 
-Official references consulted on 16 December 2026. This is a focused reading list, not an endorsement of this repository by any vendor. I use these sources to ground the fundamentals and to inform my own adaptations of contracts, ownership, orchestration and lifecycle management. The six structural elements and eight engineering disciplines in the handbook are a design framework, not an official provider taxonomy.
+These are the public references behind this repository, read on 16 December 2026. Documentation is living material: check the current page and your running version before relying on a mechanism.
 
-| Reference | What it supports |
+This is a reading list, not an endorsement. No provider named here reviewed or approved this repository. The sources ground the fundamentals. The six building blocks, the eight disciplines, the contract layers, the routes, the work order and result protocol and the approval tokens are my own engineering approach.
+
+## Agent design and multi-agent systems
+
+| Reference | What it supports here |
 | --- | --- |
-| [Anthropic — Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) | Simplicity, routing, parallel work, orchestrator-worker and evaluator patterns |
-| [OpenAI — A practical guide to building AI agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) | Agent design foundations, model choice, tools, instructions, orchestration, guardrails and human intervention |
-| [OpenAI — Multi-agent](https://developers.openai.com/api/docs/guides/agents-api/multi-agent) | Independent bounded tasks, coordination and shared-file conflicts |
-| [OpenAI — Deployment checklist](https://developers.openai.com/api/docs/guides/deployment-checklist) | Evaluation, cost and latency comparisons, readiness |
-| [Agent Skills — Specification](https://agentskills.io/specification) | Portable skill structure and progressive disclosure |
-| [Microsoft — Understand agent harnesses](https://code.visualstudio.com/docs/agents/concepts/agent-harnesses) | Runtime role, model, tools, context, sessions and approvals |
-| [Microsoft — Custom agents](https://code.visualstudio.com/docs/agent-customization/custom-agents) and [Subagents](https://code.visualstudio.com/docs/agents/run/subagents) | Native roles, model/tool configuration, visibility vs invocation and harness differences |
-| [Microsoft — Hooks](https://code.visualstudio.com/docs/agent-customization/hooks) | Supported lifecycle hooks and version-dependent behavior |
-| [Microsoft — Agent skills](https://code.visualstudio.com/docs/agent-customization/agent-skills) | Discovery and use in VS Code |
-| [Microsoft — Migration](https://code.visualstudio.com/docs/agent-customization/migrate-customizations) and [MCP configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) | Local-to-Copilot conversion, native/forwarded configuration, secret limitations |
+| Anthropic, [Building effective agents](https://www.anthropic.com/research/building-effective-agents) | Start simple. Workflows versus agents. Routing, parallelization, orchestrator-worker and evaluator-optimizer patterns. |
+| Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) | When multiple agents help, what they cost in tokens, how to brief a subagent, scaling effort to the task |
+| Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) | Context as a finite resource, the right altitude for instructions, the smallest high-signal set |
+| Anthropic, [Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents) | Tools as an interface designed for a model |
+| OpenAI, [A practical guide to building AI agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) | Model, tools and instructions as foundations. Single versus multi-agent. Layered guardrails and human intervention. |
+| OpenAI, [Multi-agent](https://developers.openai.com/api/docs/guides/agents-api/multi-agent) | Independent bounded tasks, separate contexts, coordination by a main agent |
+| OpenAI, [API deployment checklist](https://developers.openai.com/api/docs/guides/deployment-checklist) | Evaluation, cost and latency before deployment |
 
-Documentation is living material. Check the latest provider reference and your actual running version before using a mechanism.
+## Open formats
+
+| Reference | What it supports here |
+| --- | --- |
+| [Agent Skills specification](https://agentskills.io/specification) | The format of every skill in this repository. Progressive disclosure. |
+| [AGENTS.md](https://agents.md/) | The cross-agent project instruction file |
+| [Model Context Protocol](https://modelcontextprotocol.io/) | The standard behind tool integrations |
+
+## The Copilot harness in VS Code
+
+| Reference | What it supports here |
+| --- | --- |
+| Microsoft, [Understand agent harnesses](https://code.visualstudio.com/docs/agents/concepts/agent-harnesses) | What a harness is, and how it differs from model, role and execution environment |
+| Microsoft, [Choose an agent harness](https://code.visualstudio.com/docs/agents/run/agent-harnesses) | Copilot, Local, Claude, Codex and the Cloud target. Local deprecation. |
+| Microsoft, [Move from the Local to the Copilot harness](https://code.visualstudio.com/docs/agents/run/move-to-copilot) | Why and how to move. Compatibility checklist. |
+| Microsoft, [Migrate customizations to the Copilot harness](https://code.visualstudio.com/docs/agent-customization/migrate-customizations) | Item-by-item migration: MCP, prompt files, user agents, configured locations, hooks |
+| Microsoft, [Custom agents in VS Code](https://code.visualstudio.com/docs/agent-customization/custom-agents) | Creating and verifying agents. Handoffs. Instructions are not a permission boundary. |
+| Microsoft, [Custom agent file reference](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference) | Frontmatter fields, the tools list, harness compatibility, fields not forwarded to the runtime |
+| Microsoft, [Use subagents in VS Code](https://code.visualstudio.com/docs/agents/run/subagents) | Delegation, custom agents as subagents, Local compatibility |
+| Microsoft, [Custom instructions reference](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference) | Instruction files and locations per harness |
+| Microsoft, [Use Agent Skills in VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills) and [Agent Skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | Skill locations, frontmatter, invocation, forked context |
+| Microsoft, [MCP configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) | Native `.mcp.json`, the portable format, environment references, editor forwarding |
+| Microsoft, [Configure agent hooks in VS Code](https://code.visualstudio.com/docs/agent-customization/hooks) | Hook sources, trust, events, decisions, troubleshooting |
+| Microsoft, [Manage approvals and permissions](https://code.visualstudio.com/docs/agents/run/approvals) | Permission levels, tool approvals, terminal rules, Autopilot |
+| Microsoft, [Work with agents in worktrees](https://code.visualstudio.com/docs/agents/run/worktrees) | Folder versus worktree isolation |
+| GitHub, [Copilot hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference) | Hook locations, configuration, payloads, decision control, failure behavior |
+| GitHub, [Custom agents configuration](https://docs.github.com/en/copilot/reference/custom-agents-configuration) | Frontmatter properties, tool aliases, unrecognized tool names ignored |
+| GitHub, [Copilot customization cheat sheet](https://docs.github.com/en/copilot/reference/customization-cheat-sheet) | Where each customization type lives |
+
+## Field experience
+
+The "pitfalls seen in practice" and every statement marked **observed** come from building, running and migrating real agent organizations, from a handful of agents to more than fifty, on the VS Code Local harness and then on the Copilot harness (Copilot runtime 1.0.x, late 2026).
+
+All company, product, project and person references were removed. Only the engineering lessons were kept. Observed behavior is specific to the versions it was seen on and is offered as something to verify, not as a guarantee.

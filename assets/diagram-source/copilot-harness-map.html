@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  Source of assets/copilot-harness-map.png (harness-specific-skills/github-copilot/README.md).
+  Locations follow the VS Code and GitHub Copilot documentation listed in SOURCES.md.
+  The "what holds" column separates documented behavior from field observations; keep that distinction.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>An organization in the Copilot harness</title>
+<link rel="stylesheet" href="diagram.css">
+</head>
+<body>
+<header class="band"><div class="eyebrow">GitHub Copilot</div><div class="btitle">Where an organization lives in the Copilot harness</div><div class="fig"></div></header>
+<p class="lede">Native files the runtime reads by itself, and how strongly each one holds</p>
+
+<div class="stack" style="gap:10px">
+  <div class="card row" style="--c:var(--blue)">
+    <div class="tile"><svg class="ic"><use href="#i-person"/></svg></div><div class="bar"></div>
+    <div style="flex:1"><div class="t">Roles</div><div class="s"><code>.github/agents/*.agent.md</code> · user: <code>~/.copilot/agents</code></div></div><div class="bar"></div>
+    <div class="kv" style="width:330px"><i>Enforced</i><b>The <code>tools</code> list. No <code>agent</code> tool means no delegation.</b></div>
+  </div>
+  <div class="card row" style="--c:var(--purple)">
+    <div class="tile"><svg class="ic"><use href="#i-doc"/></svg></div><div class="bar"></div>
+    <div style="flex:1"><div class="t">Instructions</div><div class="s"><code>.github/copilot-instructions.md</code> · <code>AGENTS.md</code> · <code>.github/instructions</code></div></div><div class="bar"></div>
+    <div class="kv" style="width:330px"><i>Behavior</i><b>Guidance for the selected agent. Embed binding rules in every agent body.</b></div>
+  </div>
+  <div class="card row" style="--c:var(--amber)">
+    <div class="tile"><svg class="ic"><use href="#i-grid"/></svg></div><div class="bar"></div>
+    <div style="flex:1"><div class="t">Skills</div><div class="s"><code>.github/skills/&lt;name&gt;/SKILL.md</code> · user: <code>~/.copilot/skills</code></div></div><div class="bar"></div>
+    <div class="kv" style="width:330px"><i>Knowledge</i><b>Loaded on demand, or preloaded with <code>skills:</code>. Never authorizes.</b></div>
+  </div>
+  <div class="card row" style="--c:var(--teal)">
+    <div class="tile"><svg class="ic"><use href="#i-plug"/></svg></div><div class="bar"></div>
+    <div style="flex:1"><div class="t">MCP servers</div><div class="s"><code>.mcp.json</code> at the workspace root · user: <code>~/.copilot/mcp-config.json</code></div></div><div class="bar"></div>
+    <div class="kv" style="width:330px"><i>Enforced</i><b>The per-server <code>tools</code> list and any server-side read-only mode.</b></div>
+  </div>
+  <div class="card row" style="--c:var(--rose)">
+    <div class="tile"><svg class="ic"><use href="#i-hook"/></svg></div><div class="bar"></div>
+    <div style="flex:1"><div class="t">Hooks</div><div class="s"><code>.github/hooks/*.json</code> · user: <code>~/.copilot/hooks</code></div></div><div class="bar"></div>
+    <div class="kv" style="width:330px"><i>Defense in depth</i><b>Can deny a tool call. A timeout falls through to normal permissions.</b></div>
+  </div>
+  <div class="card row" style="--c:var(--slate)">
+    <div class="tile"><svg class="ic"><use href="#i-shield"/></svg></div><div class="bar"></div>
+    <div style="flex:1"><div class="t">Permissions and sandbox</div><div class="s">Permission level per session · sandbox and policy from settings or the administrator</div></div><div class="bar"></div>
+    <div class="kv" style="width:330px"><i>Enforced</i><b>By the runtime and the operating system, not by the model.</b></div>
+  </div>
+</div>
+
+<div class="grid g3" style="margin-top:14px">
+  <div class="card row compact" style="--c:var(--blue)"><div class="tile sm"><svg class="ic"><use href="#i-cycle"/></svg></div><div><div class="t">Loaded at session start</div><div class="s">Agents, hooks and MCP: open a new session after a change</div></div></div>
+  <div class="card row compact" style="--c:var(--teal)"><div class="tile sm"><svg class="ic"><use href="#i-bolt"/></svg></div><div><div class="t">Delegation is native</div><div class="s">The <code>task</code> tool, nested without an editor setting</div></div></div>
+  <div class="card row compact" style="--c:var(--amber)"><div class="tile sm"><svg class="ic"><use href="#i-person"/></svg></div><div><div class="t">Only the root meets the user</div><div class="s">Dispatched agents cannot ask, sign in or approve</div></div></div>
+</div>
+
+<div class="note"><svg class="ic"><use href="#i-info"/></svg><span>Editor-only locations such as <code>.vscode/mcp.json</code> are forwarded at best. Other Copilot clients do not read them.</span></div>
+<script src="diagram.js"></script>
+</body>
+</html>
