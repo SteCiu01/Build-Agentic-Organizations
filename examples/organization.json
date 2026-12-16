@@ -1,6 +1,6 @@
 {
-  "$comment": "Illustrative neutral data model, not a native configuration file or an executable installer.",
-  "revision": "example-1",
+  "$comment": "Reference design for the product catalog engineering case study; adapt to your harness before execution.",
+  "revision": "catalog-design-1",
   "roles": [
     {
       "id": "coordinator",
@@ -10,9 +10,20 @@
         "service-lead",
         "api-worker",
         "schema-worker",
+        "docs-worker",
+        "architect",
         "reviewer"
       ],
       "modelClass": "general"
+    },
+    {
+      "id": "architect",
+      "class": "architect",
+      "artifacts": [
+        "design/**"
+      ],
+      "routes": [],
+      "modelClass": "complex"
     },
     {
       "id": "service-lead",
@@ -20,7 +31,8 @@
       "artifacts": [],
       "routes": [
         "api-worker",
-        "schema-worker"
+        "schema-worker",
+        "docs-worker"
       ],
       "modelClass": "general"
     },
@@ -28,7 +40,8 @@
       "id": "api-worker",
       "class": "specialist",
       "artifacts": [
-        "src/api/**"
+        "src/api/**",
+        "tests/api/**"
       ],
       "routes": [],
       "modelClass": "implementation"
@@ -37,10 +50,20 @@
       "id": "schema-worker",
       "class": "specialist",
       "artifacts": [
-        "schema/**"
+        "schema/**",
+        "tests/schema/**"
       ],
       "routes": [],
       "modelClass": "implementation"
+    },
+    {
+      "id": "docs-worker",
+      "class": "specialist",
+      "artifacts": [
+        "docs/**"
+      ],
+      "routes": [],
+      "modelClass": "economical"
     },
     {
       "id": "reviewer",
@@ -57,6 +80,7 @@
     "singleWriter": true,
     "independentReviewFor": [
       "security-sensitive",
+      "breaking-interface",
       "release"
     ],
     "approvalRequiredFor": [
@@ -64,5 +88,5 @@
       "destructive-action"
     ]
   },
-  "notes": "All paths, limits and roles are hypothetical. These declarations require actual runtime enforcement and validation."
+  "notes": "Illustrative design configuration; routes, ownership, model classes, and approval rules require harness-specific enforcement and validation."
 }

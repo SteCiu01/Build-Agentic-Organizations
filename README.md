@@ -8,8 +8,6 @@ I've spent quite a bit of time building agentic infrastructures, both as part of
 
 This repository is where I want to share what I've learned, together with useful patterns from the official documentation of the main agent providers. The idea is to keep the principles generic and provide more specific guidance when a harness requires it. My initial focus is the GitHub Copilot harness in VS Code. If you have experience with another harness and would like to contribute, you are very welcome!
 
-Everything here uses hypothetical examples. The skills are evolving engineering guidance, not a production-ready agent framework or a claim that every pattern works identically on every harness.
-
 ## Index
 
 1. [Where to start](#1-where-to-start)
@@ -22,19 +20,21 @@ Everything here uses hypothetical examples. The skills are evolving engineering 
 8. [Governance and human authorization](#8-governance-and-human-authorization)
 9. [Quality assurance](#9-quality-assurance)
 10. [Lifecycle and migration](#10-lifecycle-and-migration)
-11. [A hypothetical example](#11-a-hypothetical-example)
+11. [Case study: a product catalog platform](#11-case-study-a-product-catalog-platform)
 12. [References and contributions](#12-references-and-contributions)
 
 ## 1. Where to start
 
-There are two collections. You can use them independently, but I suggest starting with the general principles.
+Start with the general principles, then use the collection for your chosen harness. If you prefer to see the architecture in action first, jump to the [product catalog case study](#11-case-study-a-product-catalog-platform).
 
 | Collection | What you will find |
 | --- | --- |
 | **[Cross-harness skills](skills/README.md)** | 11 portable skills covering organization design, contracts, routing, cost, tools, governance and validation. |
-| **[GitHub Copilot harness](harnesses/github-copilot/README.md)** | 6 skills focused on VS Code Copilot customizations, migration, delegation, MCP, hooks and runtime qualification. |
+| **[GitHub Copilot harness](harnesses/github-copilot/README.md)** | 6 skills for VS Code Copilot, including migration from the older Local harness. |
 
-Each skill has a `SKILL.md` file with practical instructions and checks. Read them directly or adapt selected skills to your harness's supported discovery locations. The repository is a library, not an automatic installation.
+Each `SKILL.md` contains procedures and acceptance checks. Read it directly or place selected skills in a supported discovery location for your harness.
+
+**Moving from Local to Copilot?** Start with the [migration skill](harnesses/github-copilot/skills/copilot-harness-migration/SKILL.md), then use the remaining Copilot skills to validate the migrated organization. If you are starting a new Copilot organization, you can skip the conversion steps.
 
 ## 2. What is an agentic organization?
 
@@ -158,20 +158,34 @@ The same architecture can be adapted to a different harness, but the implementat
 
 See the [lifecycle skill](skills/organization-lifecycle/SKILL.md) and [migration checklist](examples/migration-checklist.md).
 
-## 11. A hypothetical example
+## 11. Case study: a product catalog platform
 
-Imagine a small product-catalog service with an API specialist, a schema specialist, a domain lead, a coordinator and a reviewer.
+How would these principles work together in an actual organization? Consider a team responsible for a product catalog API, its data schema and its documentation. The architecture below is a design walkthrough for seven agent roles.
 
-A question about the schema can be answered directly. A small isolated API fix can go to the API specialist. A change to both schema and API may need a lead, with the schema task completed before the dependent API task. A security-sensitive release adds independent review and a human decision.
+![Product Catalog Engineering — seven agents, distinct responsibilities and adaptive delegation](assets/case-study-organization.svg)
 
-The roles do not change between these tasks; the **execution route** does. That is the point of an adaptive organization.
+The coordinator owns the delivery plan. The engineering lead manages dependencies between specialists; the architect advises on complex decisions, and the independent reviewer evaluates higher-risk changes. API, schema and documentation specialists each own their own artifacts.
 
-The [illustrative manifest](examples/organization.json), [work order and result](examples/work-order-result.md) and [migration checklist](examples/migration-checklist.md) are neutral design examples, not executable configuration.
+The same organization handles several very different requests without forcing every request through the entire hierarchy.
+
+| Request | Execution route |
+| --- | --- |
+| Explain the current response schema | Coordinator answers directly after reading the relevant contract. |
+| Correct a documentation example | Coordinator delegates directly to the documentation specialist. |
+| Add an availability field | Engineering lead coordinates schema and API changes, with documentation updated after the interface is accepted. |
+| Design a breaking interface change | Architect proposes a design; coordinator schedules owned implementation tasks and independent QA. |
+| Deploy an accepted change | Hold the deployment until the human owner authorizes that exact operation. |
+
+The roles remain stable; the execution route adapts to the work. The organization does not need to be rebuilt every time the task changes.
+
+![Availability feature — schema first, dependent API, documentation, independent QA and human deployment gate](assets/case-study-workflow.svg)
+
+**Explore the [complete case study](examples/README.md)** for the role contracts, ownership map, routing decisions, work orders and results, model selection, dependency handling and acceptance gates. The accompanying [organization manifest](examples/organization.json) provides a concrete starting point for your own design.
 
 ## 12. References and contributions
 
 The main sources are the engineering and developer documentation of Anthropic, OpenAI and Microsoft, plus the Agent Skills specification. See the [focused source list](SOURCES.md) for what each reference supports. These sources inform the principles; the contract layout, route selection and ownership rules are my proposed engineering approach, not an official provider standard.
 
-I would like to keep extending both collections as the harnesses evolve. Contributions for other harnesses, corrections, useful test scenarios and practical improvements are welcome. See [Contributing](CONTRIBUTING.md) for the structure and evidence expectations.
+I will keep extending both collections as the harnesses evolve, with more implementation patterns, practical examples and validation techniques. Contributions for other harnesses, corrections, useful test scenarios and practical improvements are welcome. See [Contributing](CONTRIBUTING.md) for the structure and evidence expectations.
 
 [License](LICENSE)

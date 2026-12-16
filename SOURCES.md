@@ -15,4 +15,4 @@ Official references consulted on 16 December 2026. This is a focused reading lis
 | [Microsoft — Agent skills](https://code.visualstudio.com/docs/agent-customization/agent-skills) | Discovery and use in VS Code |
 | [Microsoft — Migration](https://code.visualstudio.com/docs/agent-customization/migrate-customizations) and [MCP configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) | Local-to-Copilot conversion, native/forwarded configuration, secret limitations |
 
-Documentation is living material. Check the latest provider reference and your actual running version before using a mechanism. No private benchmark results or proprietary implementation are reproduced here.
+Documentation is living material. Check the latest provider reference and your actual running version before using a mechanism.

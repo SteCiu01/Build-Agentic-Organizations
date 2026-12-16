@@ -1,6 +1,6 @@
 # Migration checklist
 
-Use this checklist for a hypothetical existing organization. It is not a command sequence.
+Use this checklist before migrating an existing agentic organization. For a Local-to-Copilot transition, pair it with the [Copilot migration skill](../harnesses/github-copilot/skills/copilot-harness-migration/SKILL.md).
 
 | Gate | Required output |
 | --- | --- |
