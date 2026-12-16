@@ -1,16 +1,16 @@
 {
-  "$comment": "Reference design for the product catalog engineering case study; adapt to your harness before execution.",
-  "revision": "catalog-design-1",
+  "$comment": "Reference design for the Web App Studio case study; adapt to your harness before execution.",
+  "revision": "web-studio-design-1",
   "roles": [
     {
       "id": "coordinator",
       "class": "coordinator",
       "artifacts": [],
       "routes": [
-        "service-lead",
-        "api-worker",
-        "schema-worker",
-        "docs-worker",
+        "delivery-lead",
+        "backend-engineer",
+        "frontend-engineer",
+        "ux-content-specialist",
         "architect",
         "reviewer"
       ],
@@ -26,41 +26,42 @@
       "modelClass": "complex"
     },
     {
-      "id": "service-lead",
+      "id": "delivery-lead",
       "class": "lead",
       "artifacts": [],
       "routes": [
-        "api-worker",
-        "schema-worker",
-        "docs-worker"
+        "backend-engineer",
+        "frontend-engineer",
+        "ux-content-specialist"
       ],
       "modelClass": "general"
     },
     {
-      "id": "api-worker",
+      "id": "backend-engineer",
       "class": "specialist",
       "artifacts": [
-        "src/api/**",
-        "tests/api/**"
+        "apps/server/**",
+        "tests/server/**"
       ],
       "routes": [],
       "modelClass": "implementation"
     },
     {
-      "id": "schema-worker",
+      "id": "frontend-engineer",
       "class": "specialist",
       "artifacts": [
-        "schema/**",
-        "tests/schema/**"
+        "apps/web/**",
+        "tests/web/**"
       ],
       "routes": [],
       "modelClass": "implementation"
     },
     {
-      "id": "docs-worker",
+      "id": "ux-content-specialist",
       "class": "specialist",
       "artifacts": [
-        "docs/**"
+        "docs/**",
+        "content/**"
       ],
       "routes": [],
       "modelClass": "economical"
@@ -80,7 +81,7 @@
     "singleWriter": true,
     "independentReviewFor": [
       "security-sensitive",
-      "breaking-interface",
+      "user-management",
       "release"
     ],
     "approvalRequiredFor": [

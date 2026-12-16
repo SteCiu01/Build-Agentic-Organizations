@@ -1,31 +1,35 @@
-![Build Agentic Organizations — Architecture, orchestration, governance and assurance](assets/cover.svg)
+![Build Agentic Organizations — model, harness, knowledge, skills and tools](assets/cover.svg)
 
 # Build Agentic Organizations
 
 A practical guide and a collection of skills for designing agentic organizations that are easy to extend, maintain and govern.
 
-I've spent quite a bit of time building agentic infrastructures, both as part of my work and in my spare time. One of the things I find particularly interesting is not just what an individual agent can do, but how we can organize several agents to work together without making the whole system unnecessarily complicated.
+I've spent quite a bit of time building agentic infrastructures, both as part of my work and in my spare time. What fascinates me most is not only what a single agent can do, but how several agents can work together without making the system unnecessarily complicated.
 
-This repository is where I want to share what I've learned, together with useful patterns from the official documentation of the main agent providers. The idea is to keep the principles generic and provide more specific guidance when a harness requires it. My initial focus is the GitHub Copilot harness in VS Code. If you have experience with another harness and would like to contribute, you are very welcome!
+I regularly read and revisit the engineering guidance and official documentation of the main agent providers. Some of the skills in this repository bring those foundations together. Many others come from my own field experience: the patterns I found useful, the mistakes worth avoiding, and the adaptations needed to make an organization work in practice.
+
+My goal is to keep the fundamentals cross-harness and add specific guidance where the runtime requires it. I am starting with the GitHub Copilot harness in VS Code. If you have experience with Claude Code, Codex, Cursor or another harness, I would love to have your contributions.
 
 ## Index
 
 1. [Where to start](#1-where-to-start)
 2. [What is an agentic organization?](#2-what-is-an-agentic-organization)
-3. [Roles, ownership and contracts](#3-roles-ownership-and-contracts)
-4. [Adaptive orchestration](#4-adaptive-orchestration)
-5. [How agents communicate](#5-how-agents-communicate)
-6. [Dynamic model selection and cost](#6-dynamic-model-selection-and-cost)
-7. [Skills, tools and capabilities](#7-skills-tools-and-capabilities)
-8. [Governance and human authorization](#8-governance-and-human-authorization)
-9. [Quality assurance](#9-quality-assurance)
-10. [Lifecycle and migration](#10-lifecycle-and-migration)
-11. [Case study: a product catalog platform](#11-case-study-a-product-catalog-platform)
-12. [References and contributions](#12-references-and-contributions)
+3. [Where the guidance comes from](#3-where-the-guidance-comes-from)
+4. [Core pillars of an agentic organization](#4-core-pillars-of-an-agentic-organization)
+5. [Roles, ownership and contracts](#5-roles-ownership-and-contracts)
+6. [Adaptive orchestration](#6-adaptive-orchestration)
+7. [How agents communicate](#7-how-agents-communicate)
+8. [Dynamic model selection and cost](#8-dynamic-model-selection-and-cost)
+9. [Skills, knowledge, tools and context](#9-skills-knowledge-tools-and-context)
+10. [Governance and human authorization](#10-governance-and-human-authorization)
+11. [Quality assurance](#11-quality-assurance)
+12. [Lifecycle and migration](#12-lifecycle-and-migration)
+13. [Case study: a software studio building web apps](#13-case-study-a-software-studio-building-web-apps)
+14. [References and contributions](#14-references-and-contributions)
 
 ## 1. Where to start
 
-Start with the general principles, then use the collection for your chosen harness. If you prefer to see the architecture in action first, jump to the [product catalog case study](#11-case-study-a-product-catalog-platform).
+Start with the general principles, then use the collection for your chosen harness. If you prefer to see the architecture in action first, jump to the [software studio case study](#13-case-study-a-software-studio-building-web-apps).
 
 | Collection | What you will find |
 | --- | --- |
@@ -44,7 +48,49 @@ There is no reason to create a team of agents if a single one can do the job wel
 
 This principle is aligned with [Anthropic's engineering guidance](https://www.anthropic.com/engineering/building-effective-agents) and [OpenAI's practical guide](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/): introduce complexity incrementally and evaluate whether it adds value.
 
-## 3. Roles, ownership and contracts
+## 3. Where the guidance comes from
+
+| Layer | What it means |
+| --- | --- |
+| **Documented foundations** | The principles described in official provider guidance: models, tools, instructions, orchestration, context, guardrails and reusable skills. |
+| **Field adaptations** | My engineering approach to applying those foundations: contract-driven role design, explicit ownership, structured handoffs, adaptive route selection, cost-aware execution and qualification workflows. |
+
+The distinction matters: an architectural pattern can be useful without being a feature that every harness implements natively. See [Sources](SOURCES.md) for the references and their scope.
+
+## 4. Core pillars of an agentic organization
+
+![Five structural elements and eight engineering disciplines](assets/pillars.svg)
+
+I find it helpful to separate the components an agentic system is built from and the engineering disciplines that make it maintainable. The following is my design framework, informed by [OpenAI's practical guide](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/), [Anthropic's engineering patterns](https://www.anthropic.com/engineering/building-effective-agents), [Microsoft's harness concepts](https://code.visualstudio.com/docs/agents/concepts/agent-harnesses) and the [Agent Skills specification](https://agentskills.io/specification).
+
+### Five structural elements
+
+| Element | Responsibility | Example |
+| --- | --- | --- |
+| **Model** | Reasoning, language understanding and task decisions. | Choose a model suited to implementation or review. |
+| **Harness** | Run loop, sessions, execution environment, tool integration and permission flow. | VS Code Copilot or Claude Code. |
+| **Knowledge** | Domain facts, project documentation, specifications and trusted references. | API contracts and architecture decisions. |
+| **Skills** | Reusable procedures that explain how to perform a recurring task. | A frontend testing or release-review skill. |
+| **Tools** | Interfaces to read, execute or change artifacts and external systems. | File search, terminal, browser or scoped MCP tools. |
+
+These are five design dimensions, not a requirement that every simple agent have a separate knowledge store or installed skill library. Knowledge describes what the agent needs to know; skills describe how to work; tools provide actions. The harness makes those components available to the model within its supported runtime.
+
+### Eight engineering disciplines
+
+| Discipline | Purpose |
+| --- | --- |
+| **Objectives and instructions** | Define the desired outcome, constraints and acceptance criteria. |
+| **Contracts and ownership** | Establish responsibility, authority, role boundaries and artifact ownership. |
+| **Orchestration and communication** | Route work, manage dependencies and exchange structured results. |
+| **Context and memory** | Decide what each agent sees, what persists and what must be retrieved or refreshed. |
+| **Governance and security** | Control capabilities, permissions, isolation, consent and human approval. |
+| **Evaluation and assurance** | Test outputs, use independent review when needed and reconcile evidence. |
+| **Observability and efficiency** | Trace execution, failures, latency and cost per accepted result. |
+| **Lifecycle and evolution** | Version, qualify, migrate, recover and maintain the organization. |
+
+These disciplines reinforce one another. A powerful model cannot compensate for missing acceptance criteria, inappropriate privileges or unclear ownership. A sophisticated harness cannot guarantee correctness without evidence. Start with the controls your task actually needs, then add complexity as the organization grows.
+
+## 5. Roles, ownership and contracts
 
 ![Contract-driven organization: canonical source, role classes and generated agents](assets/contracts.svg)
 
@@ -64,7 +110,7 @@ One rule I would preserve regardless of the harness is **one accountable writer 
 
 See [organization contracts](skills/organization-contracts/SKILL.md) and the [illustrative manifest](examples/organization.json).
 
-## 4. Adaptive orchestration
+## 6. Adaptive orchestration
 
 ![Routing patterns from direct response through designed workflows](assets/routing.svg)
 
@@ -84,7 +130,7 @@ Parallelism is useful when tasks are genuinely independent. Two writers modifyin
 
 [Anthropic's orchestrator-worker patterns](https://www.anthropic.com/engineering/building-effective-agents) and [OpenAI's multi-agent documentation](https://developers.openai.com/api/docs/guides/agents-api/multi-agent) provide useful context. The precise route policy above is a proposed design, not a provider requirement.
 
-## 5. How agents communicate
+## 7. How agents communicate
 
 A delegated task should be small enough to understand independently, with clear input, scope and expected output.
 
@@ -99,7 +145,7 @@ Use a compact protocol rather than copying the whole conversation. A child shoul
 
 See [communication skill](skills/inter-agent-communication/SKILL.md) and [a worked example](examples/work-order-result.md).
 
-## 6. Dynamic model selection and cost
+## 8. Dynamic model selection and cost
 
 A worker may need a stronger model than a coordinator. Model choice should depend on the task, uncertainty, required quality and risk, not the title of the agent.
 
@@ -107,19 +153,21 @@ Use configurable model classes for routine work, complex implementation, archite
 
 I prefer to optimize **cost per accepted result**, including coordination, duplicated context, failed attempts, testing and rework. Compare equivalent tasks with the same acceptance criteria, record the number of runs, and distinguish credits, tokens and latency. Do not claim general savings based on a single experiment or a cheaper path that skipped required work.
 
+Track the effective model, routes taken, task status, tool failures and relevant acceptance evidence. Where the harness exposes reliable metrics, use them to diagnose rework and compare cost and latency; do not infer missing accounting from proxies.
+
 See [dynamic model routing](skills/dynamic-model-routing/SKILL.md), [credit-aware execution](skills/credit-aware-execution/SKILL.md) and [OpenAI's deployment checklist](https://developers.openai.com/api/docs/guides/deployment-checklist).
 
-## 7. Skills, tools and capabilities
+## 9. Skills, knowledge, tools and context
 
 A good specialist does not need to know everything. It needs the right knowledge and the right tools for the task.
 
-Keep shared contracts separate from role-essential skills, detailed on-demand references and task-specific context. The [Agent Skills specification](https://agentskills.io/specification) is a useful portable format for reusable procedures. The runtime still determines how skills are discovered and loaded.
+Keep shared contracts separate from role-essential skills, detailed on-demand references and task-specific context. Knowledge is the information available to the organization; context is the portion actually supplied to a model for a particular task. Persist only useful, authorized state and verify its relevance, freshness and provenance before reuse. Do not assume that a child's context is identical to the coordinator's. The [Agent Skills specification](https://agentskills.io/specification) is a useful portable format for reusable procedures. The runtime still determines how skills are discovered and loaded.
 
 Maintain a capability inventory: documented, installed, configured, discovered, callable, authenticated, authorized and successfully executed are different states. Give roles narrowly scoped tools and distinguish read, write and destructive operations. A missing tool does not authorize an alternative action.
 
 See [knowledge and capability architecture](skills/knowledge-and-tool-architecture/SKILL.md).
 
-## 8. Governance and human authorization
+## 10. Governance and human authorization
 
 ![Three-layer governance: instructions, runtime controls and security boundaries](assets/governance.svg)
 
@@ -131,7 +179,7 @@ Test failures as well as successful calls: malformed events, unknown identities,
 
 See [governance and authorization](skills/governance-and-authorization/SKILL.md). [OpenAI's guide](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) discusses layered guardrails and human intervention.
 
-## 9. Quality assurance
+## 11. Quality assurance
 
 Not every informational request requires a dedicated QA agent. But a release, a security-sensitive change or a high-risk integration deserves independent verification.
 
@@ -148,7 +196,7 @@ A simulated test, a native runtime observation and a successful live operation a
 
 See [adaptive quality assurance](skills/adaptive-quality-assurance/SKILL.md) and [organization validation](skills/organization-validation/SKILL.md).
 
-## 10. Lifecycle and migration
+## 12. Lifecycle and migration
 
 ![Lifecycle from baseline to qualified candidate and installed acceptance](assets/lifecycle.svg)
 
@@ -158,31 +206,27 @@ The same architecture can be adapted to a different harness, but the implementat
 
 See the [lifecycle skill](skills/organization-lifecycle/SKILL.md) and [migration checklist](examples/migration-checklist.md).
 
-## 11. Case study: a product catalog platform
+## 13. Case study: a software studio building web apps
 
-How would these principles work together in an actual organization? Consider a team responsible for a product catalog API, its data schema and its documentation. The architecture below is a design walkthrough for seven agent roles.
+Imagine a small software studio that designs, builds and maintains web applications for its clients. The coordinator handles incoming requests; the delivery lead manages implementation dependencies; an architect advises on larger design decisions. Backend, frontend and UX/content specialists own distinct artifacts, while independent QA reviews higher-risk changes.
 
-![Product Catalog Engineering — seven agents, distinct responsibilities and adaptive delegation](assets/case-study-organization.svg)
-
-The coordinator owns the delivery plan. The engineering lead manages dependencies between specialists; the architect advises on complex decisions, and the independent reviewer evaluates higher-risk changes. API, schema and documentation specialists each own their own artifacts.
-
-The same organization handles several very different requests without forcing every request through the entire hierarchy.
+![Web App Studio — seven agent roles, ownership and adaptive delegation](assets/case-study-organization.svg)
 
 | Request | Execution route |
 | --- | --- |
-| Explain the current response schema | Coordinator answers directly after reading the relevant contract. |
-| Correct a documentation example | Coordinator delegates directly to the documentation specialist. |
-| Add an availability field | Engineering lead coordinates schema and API changes, with documentation updated after the interface is accepted. |
-| Design a breaking interface change | Architect proposes a design; coordinator schedules owned implementation tasks and independent QA. |
+| Explain the current onboarding flow | Coordinator reads the relevant contract and answers. |
+| Correct a tooltip | Coordinator delegates directly to the UX/content specialist. |
+| Add a dashboard widget | Delivery lead coordinates backend and frontend work. |
+| Introduce workspace invitations | Architect if the access model changes, then lead, specialists and independent QA. |
 | Deploy an accepted change | Hold the deployment until the human owner authorizes that exact operation. |
 
-The roles remain stable; the execution route adapts to the work. The organization does not need to be rebuilt every time the task changes.
+The roles remain stable; the execution route adapts to the work.
 
-![Availability feature — schema first, dependent API, documentation, independent QA and human deployment gate](assets/case-study-workflow.svg)
+![Workspace invitations — backend, frontend, UX/content, QA and deployment approval](assets/case-study-workflow.svg)
 
-**Explore the [complete case study](examples/README.md)** for the role contracts, ownership map, routing decisions, work orders and results, model selection, dependency handling and acceptance gates. The accompanying [organization manifest](examples/organization.json) provides a concrete starting point for your own design.
+**Explore the [complete software studio case study](examples/README.md)** for the role contracts, ownership map, routing decisions, work orders and results, dependency handling and acceptance gates. The [organization manifest](examples/organization.json) provides a concrete starting point for your own design.
 
-## 12. References and contributions
+## 14. References and contributions
 
 The main sources are the engineering and developer documentation of Anthropic, OpenAI and Microsoft, plus the Agent Skills specification. See the [focused source list](SOURCES.md) for what each reference supports. These sources inform the principles; the contract layout, route selection and ownership rules are my proposed engineering approach, not an official provider standard.
 

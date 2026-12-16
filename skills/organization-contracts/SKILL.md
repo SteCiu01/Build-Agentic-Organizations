@@ -15,8 +15,8 @@ Prefer deterministic generation for large rosters. Validate unique IDs, referenc
 ## Ownership
 One accountable writer per artifact at a time; make any transfer explicit and sequential. A coordinator can assign work but must not take over a specialist-owned file merely to make a task cheaper. A reviewer can report defects without becoming the author of the reviewed artifact. If ownership is only an instruction-level rule, say so; strengthen it with supported isolation or tool restrictions.
 
-## Example: product catalog engineering
-A catalog service has a schema specialist and an API specialist. The lead may coordinate both, but may not write schema files unless the ownership policy explicitly transfers them. A new task asking for the shortest path cannot override that rule.
+## Example: Web App Studio
+A software studio has frontend and backend engineers. The lead may coordinate both, but may not write implementation files unless the ownership policy explicitly transfers them. A new task asking for the shortest path cannot override that rule.
 
 ## Acceptance
 Regenerate twice, compare normalized bytes, detect drift and conflicting instructions. Probe both a selected root and a delegated child. Attempt an unauthorized write in an isolated fixture and verify the actual writer, not merely the reported role.
