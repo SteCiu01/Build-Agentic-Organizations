@@ -1,6 +1,6 @@
 # Case study — Web App Studio
 
-![Web App Studio organization](../assets/case-study-organization.svg)
+![Web App Studio organization](../assets/case-study-organization.webp)
 
 A small software studio designs, builds and maintains web applications for clients. Some requests are simple; others span the frontend, backend and user experience. This design walkthrough illustrates how seven agent roles can handle those requests without unnecessary coordination.
 
@@ -35,7 +35,7 @@ A simpler route does not reduce required safeguards. If direct delegation discov
 
 ## 3. Feature delivery: workspace invitations
 
-![Dependency-aware web app delivery workflow](../assets/case-study-workflow.svg)
+![Dependency-aware web app delivery workflow](../assets/case-study-workflow.webp)
 
 The requested change adds a way to invite a teammate into a workspace. Assume the existing access design permits invitations; if it does not, obtain an architecture decision before implementation. The coordinator assigns the implementation to the delivery lead.
 

@@ -1,4 +1,4 @@
-![Build Agentic Organizations — model, harness, instructions, knowledge, skills and tools](assets/cover.svg)
+![Build Agentic Organizations — model, harness, instructions, knowledge, skills and tools](assets/cover.webp)
 
 # Build Agentic Organizations
 
@@ -59,7 +59,7 @@ The distinction matters: an architectural pattern can be useful without being a 
 
 ## 4. Core pillars of an agentic organization
 
-![Six structural elements and eight engineering disciplines](assets/pillars.svg)
+![Six structural elements and eight engineering disciplines](assets/pillars.webp)
 
 I find it helpful to separate the components an agentic system is built from and the engineering disciplines that make it maintainable. The following is my design framework, informed by [OpenAI's practical guide](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/), [Anthropic's engineering patterns](https://www.anthropic.com/engineering/building-effective-agents), [Microsoft's harness concepts](https://code.visualstudio.com/docs/agents/concepts/agent-harnesses) and the [Agent Skills specification](https://agentskills.io/specification).
 
@@ -93,7 +93,7 @@ These disciplines reinforce one another. A powerful model cannot compensate for 
 
 ## 5. Roles, ownership and contracts
 
-![Contract-driven organization: canonical source, role classes and generated agents](assets/contracts.svg)
+![Contract-driven organization: canonical source, role classes and generated agents](assets/contracts.webp)
 
 For a small organization you might only need a coordinator and two specialists. For a larger one, team leads help coordinate dependencies, an architect handles design decisions and an independent reviewer checks high-risk work.
 
@@ -113,7 +113,7 @@ See [organization contracts](skills/organization-contracts/SKILL.md) and the [il
 
 ## 6. Adaptive orchestration
 
-![Routing patterns from direct response through designed workflows](assets/routing.svg)
+![Routing patterns from direct response through designed workflows](assets/routing.webp)
 
 The hierarchy tells us who is responsible. It should not force every task to pass through every level.
 
@@ -170,7 +170,7 @@ See [knowledge and capability architecture](skills/knowledge-and-tool-architectu
 
 ## 10. Governance and human authorization
 
-![Three-layer governance: instructions, runtime controls and security boundaries](assets/governance.svg)
+![Three-layer governance: instructions, runtime controls and security boundaries](assets/governance.webp)
 
 Instructions establish expectations, runtime policies can restrict recognized operations, and operating-system or service permissions define actual access. These layers complement one another. A prompt asking an agent not to write is not filesystem isolation; a hook that denies recognized tool calls is not automatically a security boundary.
 
@@ -199,7 +199,7 @@ See [adaptive quality assurance](skills/adaptive-quality-assurance/SKILL.md) and
 
 ## 12. Lifecycle and migration
 
-![Lifecycle from baseline to qualified candidate and installed acceptance](assets/lifecycle.svg)
+![Lifecycle from baseline to qualified candidate and installed acceptance](assets/lifecycle.webp)
 
 Treat the organization like a software product: version contracts, generate definitions reproducibly, validate in an isolated environment, freeze a qualified candidate and test packaging, upgrade and rollback. Preserve user-owned settings and secrets; automate discovery and safe checks, not consent.
 
@@ -211,7 +211,7 @@ See the [lifecycle skill](skills/organization-lifecycle/SKILL.md) and [migration
 
 Imagine a small software studio that designs, builds and maintains web applications for its clients. The coordinator handles incoming requests; the delivery lead manages implementation dependencies; an architect advises on larger design decisions. Backend, frontend and UX/content specialists own distinct artifacts, while independent QA reviews higher-risk changes.
 
-![Web App Studio — seven agent roles, ownership and adaptive delegation](assets/case-study-organization.svg)
+![Web App Studio — seven agent roles, ownership and adaptive delegation](assets/case-study-organization.webp)
 
 | Request | Execution route |
 | --- | --- |
@@ -223,7 +223,7 @@ Imagine a small software studio that designs, builds and maintains web applicati
 
 The roles remain stable; the execution route adapts to the work.
 
-![Workspace invitations — backend, frontend, UX/content, QA and deployment approval](assets/case-study-workflow.svg)
+![Workspace invitations — backend, frontend, UX/content, QA and deployment approval](assets/case-study-workflow.webp)
 
 **Explore the [complete software studio case study](examples/README.md)** for the role contracts, ownership map, routing decisions, work orders and results, dependency handling and acceptance gates. The [organization manifest](examples/organization.json) provides a concrete starting point for your own design.
 
