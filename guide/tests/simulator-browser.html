@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Simulator regression harness</title><style>body{font:14px system-ui;margin:1rem}pre{white-space:pre-wrap}iframe{display:block;height:844px;border:1px solid #999;max-width:none}</style><h1>Simulator browser regression</h1><p>Serve the built site via HTTP; temporarily copy this file alongside its index.html. This harness exercises real DOM, layout, timers and handlers, not physical touch or native Safari.</p><pre id="result">Running…</pre><iframe title="Simulator under test"></iframe><script type="module">
+import {scenarios,STAGE_DWELL_MS,FINAL_DELIVERY_MS} from './simulator.js';
+const result=document.querySelector('#result'), frame=document.querySelector('iframe');
+let assertions=0, lines=[]; const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function assert(value,message){assertions++;if(!value)throw new Error(message)}
+function report(message){lines.push(message);result.textContent=lines.join('\n')}
+const $=s=>frame.contentDocument.querySelector(s), $$=s=>[...frame.contentDocument.querySelectorAll(s)];
+const control=name=>$(`[data-action="${name}"]`);
+function state(){return $('.studio-simulator').dataset.playing==='true'}
+function stage(){return Number($('.sim-controls-step').textContent.match(/\d+/)[0])}
+function visible(el){return !!el&&!el.hidden&&frame.contentWindow.getComputedStyle(el).display!=='none'&&el.getBoundingClientRect().width>0&&el.getBoundingClientRect().height>0}
+function click(name){const el=control(name);assert(visible(el)&&!el.disabled,`Control not available: ${name}`);el.click()}
+function select(id,value){const el=$(id);el.value=value;el.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}))}
+async function waitFor(fn,timeout=5000){const start=performance.now();while(!fn()){if(performance.now()-start>timeout)throw new Error('Wait timeout');await sleep(25)}}
+async function load(width){frame.style.width=width+'px';const loadEvent=new Promise(r=>frame.addEventListener('load',r,{once:true}));frame.src='index.html?sim-test='+width+'-'+Date.now()+'#simulation';await loadEvent;await waitFor(()=>!!$('.studio-simulator'));await sleep(120)}
+function inspect(s,index,width){
+ const t=s.steps[index];assert(stage()===index+1,`${width}/${s.id} wrong stage`);assert($('.sim-stage-title').textContent===t.title,`${width}/${s.id} wrong title`);
+ const edges=$$('.sim-flow-edge');assert(visible($('.sim-edges')),`${width} SVG invisible`);assert(edges.length===t.events.length,`${width}/${s.id}/${index}: ${edges.length} ≠ ${t.events.length} messages`);
+ for(let j=0;j<edges.length;j++){const edge=edges[j],event=t.events[j];assert(edge.dataset.from===event.from&&edge.dataset.to===event.to,`wrong endpoints ${width}/${s.id}/${index}/${j}`);assert(!edge.hasAttribute('marker-end'),'arrowhead present');assert(edge.getTotalLength()>0,'edge length zero')}
+ for(const role of t.active)assert($(`[data-role="${role}"]`).dataset.state==='active','active role mismatch');
+ for(const role of t.waiting||[])assert($(`[data-role="${role}"]`).dataset.state==='waiting','waiting role mismatch');
+ assert(frame.contentDocument.documentElement.scrollWidth<=frame.contentDocument.documentElement.clientWidth+1,`${width} horizontal overflow`);
+ // A root overflow test cannot detect overlap between adjacent controls.
+ const transport=[$('[data-action="restart"]'),$('[data-action="back"]'),visible(control('replay'))?control('replay'):visible(control('play'))?control('play'):control('pause'),$('[data-action="next"]'),$('#sim-speed')];
+ const rects=transport.map(el=>el.getBoundingClientRect());
+ for(let j=0;j<rects.length;j++){
+  const r=rects[j];assert(r.height>=43.5,`short transport hit target at ${width}/${j}`);
+  assert(r.width>=43.5,`narrow transport hit target at ${width}/${j}`);
+  for(let k=j+1;k<rects.length;k++){const a=rects[k];assert(Math.min(r.right,a.right)-Math.max(r.left,a.left)<.5||Math.min(r.bottom,a.bottom)-Math.max(r.top,a.top)<.5,`overlapping transport controls at ${width}/${j}/${k}`)}
+ }
+ const nextRect=control('next').getBoundingClientRect(),speedLabel=$('#sim-speed').parentElement.getBoundingClientRect();
+ assert(Math.min(nextRect.right,speedLabel.right)-Math.max(nextRect.left,speedLabel.left)<.5||Math.min(nextRect.bottom,speedLabel.bottom)-Math.max(nextRect.top,speedLabel.top)<.5,`Next overlaps Speed label at ${width}`);
+ assert($('#sim-speed').getAttribute('aria-label')==='Stage playback speed','speed accessible name missing');
+ const statusRect=$('.sim-status-group').getBoundingClientRect(),stageRect=$('.sim-controls-step').getBoundingClientRect();
+ assert(Math.min(statusRect.right,stageRect.right)-Math.max(statusRect.left,stageRect.left)<.5||Math.min(statusRect.bottom,stageRect.bottom)-Math.max(statusRect.top,stageRect.top)<.5,`Status overlaps stage count at ${width}`);
+ if(visible(control('decision'))){const d=control('decision').getBoundingClientRect();assert(Math.min(d.right,stageRect.right)-Math.max(d.left,stageRect.left)<.5||Math.min(d.bottom,stageRect.bottom)-Math.max(d.top,stageRect.top)<.5,`Decision shortcut overlaps stage count at ${width}`)}
+}
+try{
+ for(const width of [320,360,375,390,420,768,1440]){
+  await load(width);const graph=$('.sim-diagram').getBoundingClientRect();assert(graph.top<frame.contentWindow.innerHeight,`${width} graph begins below viewport: ${graph.top}`);
+  for(const s of scenarios){select('#sim-scenario',s.id);inspect(s,0,width);for(let i=1;i<s.steps.length;i++){
+   if(s.steps[i-1].gate){assert(control('next').disabled&&control('play').disabled,'approval gate leaks');assert(visible(control('decision')),'decision shortcut absent');click('invalid');assert(control('next').disabled&&visible(control('decision')),'invalid approval unlocked');click('approve');assert(!visible(control('decision'))&&$('.sim-playback-status').textContent.includes('Approved')&&!control('play').disabled&&!control('next').disabled,'approved next step unclear')}
+   click('next');inspect(s,i,width)
+  }assert($('.studio-simulator').dataset.playing==='false'&&$('.studio-simulator').dataset.runState==='complete','manual terminal not complete');assert(control('next').disabled&&control('play').disabled&&!$('.sim-outcome').hidden,'terminal controls active');click('restart');inspect(s,0,width)}
+  report(`PASS ${width}px: all six scenarios, exact directed edges at all 33 stages, gates, restart, graph starts inside first viewport, no root overflow.`)
+ }
+ await load(390);select('#sim-scenario','checkout');select('#sim-speed','2');
+ for(let repeat=0;repeat<3;repeat++){
+  click('play');assert(state()&&visible(control('pause'))&&!visible(control('play')),'play state not visible');await waitFor(()=>stage()===2);click('pause');assert(!state()&&visible(control('play'))&&!visible(control('pause')),'pause state not visible');let before=stage();await sleep(STAGE_DWELL_MS/2+150);assert(stage()===before,'paused timer advanced');click('restart');assert(stage()===1,'restart failed')
+ }
+ click('play');select('#sim-scenario','widget');await sleep(STAGE_DWELL_MS/2+200);assert(stage()===1&&!state(),'stale timer advanced new scenario');
+ select('#sim-scenario','deploy');click('next');click('reject');assert(control('next').disabled&&control('play').disabled&&!visible(control('decision')),'rejected release advanced');click('restart');click('next');click('approve');click('revoke');assert(control('next').disabled&&control('play').disabled&&!visible(control('decision')),'revoked release advanced');
+ // Focused .click() dispatches detail=0 like keyboard activation, allowing
+ // deterministic verification of the focus-transfer handlers in a browser.
+ click('restart');control('play').focus();click('play');assert(frame.contentDocument.activeElement===control('pause'),'keyboard Play did not transfer to Pause');
+ await waitFor(()=>stage()===2&&!state());assert(visible(control('decision'))&&frame.contentDocument.activeElement===control('decision'),'autoplay gate did not focus visible decision shortcut');
+ click('decision');await sleep(100);const heading=$('#sim-approval-heading');assert(frame.contentDocument.activeElement===heading,'decision shortcut did not focus gate');
+ const rect=heading.getBoundingClientRect();assert(rect.top>=0&&rect.bottom<=frame.contentWindow.innerHeight,'decision heading not visible after jump');
+ click('approve');assert($('.sim-playback-status').textContent.includes('Approved')&&!visible(control('decision')),'post-approval feedback unavailable');
+ control('play').focus();click('play');await waitFor(()=>stage()===4&&!state(),STAGE_DWELL_MS+FINAL_DELIVERY_MS/2+1800);assert(frame.contentDocument.activeElement===control('replay')&&$('.sim-playback-status').textContent==='Complete','terminal keyboard focus/status not preserved');
+ report(`PASS repeated play/pause, restart, stale timer cancellation, reject/revoke, decision shortcut, post-approval status and natural focus transfer at gate/end. ${assertions} browser assertions.`);result.dataset.status='pass';
+}catch(e){report(`FAIL after ${assertions} assertions: ${e.stack||e}`);result.dataset.status='fail'}
+</script></html>

@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>Unified search and entry points acceptance</title><style>body{font:14px system-ui}iframe{display:block;border:1px solid #999}pre{white-space:pre-wrap}</style><pre id="result">Running…</pre><iframe title="Guide" width="375" height="620"></iframe>
+<script type="module">
+const frame=document.querySelector('iframe'),out=document.querySelector('#result'),wait=ms=>new Promise(r=>setTimeout(r,ms)),results=[];
+const assert=(ok,label)=>results.push([!!ok,label]);
+const d=()=>frame.contentDocument,w=()=>frame.contentWindow,$=s=>d().querySelector(s),$$=s=>[...d().querySelectorAll(s)];
+const click=s=>{const el=$(s);if(!el)throw Error('Missing '+s);el.click()};
+const input=(s,v)=>{const el=$(s);el.value=v;el.dispatchEvent(new (w().Event)('input',{bubbles:true}))};
+const key=(s,k)=>$(s).dispatchEvent(new (w().KeyboardEvent)('keydown',{key:k,bubbles:true,cancelable:true}));
+async function route(h){w().location.hash=h;await wait(200)}
+async function run(){
+ for(let i=0;i<30&&!$('#nav-filter');i++)await wait(150);
+ for(const width of [320,375,390,768,1024,1440]){
+ frame.width=width;await wait(100);await route('home');
+ const noOverflow=()=>d().documentElement.scrollWidth<=w().innerWidth+1;
+ assert($$('.purpose-links a').map(a=>a.getAttribute('href')).join(',')==='#foundations,#solve,#simulation,#build','Four purpose destinations '+width);
+ assert(noOverflow(),'Home layout '+width);
+ click('#quick-search-open');assert($('#quick-search').open&&d().activeElement.id==='quick-query','Accessible dialog autofocus '+width);
+ input('#quick-query','adaptive orchestration');assert($$('.quick-result').length>0,'Search matches '+width);
+ assert($('.quick-result').textContent.toLowerCase().includes('adaptive orchestration'),'Relevant first result '+width);
+ key('#quick-query','ArrowDown');assert(!!$('#quick-query').getAttribute('aria-activedescendant'),'Keyboard selection '+width);
+ input('#quick-query','the biggest gap');assert($$('.quick-result').some(a=>a.href.includes('CONTRIBUTING.md!the-biggest-gap-other-harnesses')),'Exact heading deep link '+width);
+ input('#quick-query','zzz-no-match-fixture');assert($$('.quick-result').length===0&&!$('#quick-empty').hidden,'No results '+width);
+ click('#quick-clear');assert($('#quick-query').value===''&&$$('.quick-result').length>0,'No-results recovery '+width);
+ assert(noOverflow(),'Search layout '+width);
+ click('#quick-close');assert(!$('#quick-search').open&&d().activeElement.id==='quick-search-open','Close restores focus '+width);
+ await route('library');input('#search','adaptive orchestration');click('#quick-search-open');input('#quick-query','the biggest gap');
+ const exact=$$('.quick-result').find(a=>a.href.includes('CONTRIBUTING.md!the-biggest-gap-other-harnesses')); exact.click();await wait(250);
+ assert($('#the-biggest-gap-other-harnesses')&&w().location.hash.includes('!the-biggest-gap-other-harnesses')&&!$('#quick-search').open,'Heading navigation and close '+width);
+ w().history.back();await wait(250);assert($('#search').value==='adaptive orchestration','Library filter survives quick search/back '+width);
+ }
+ out.textContent=JSON.stringify({passed:results.filter(x=>x[0]).length,total:results.length,failures:results.filter(x=>!x[0]),results},null,2);out.dataset.done='true'
+}frame.onload=()=>run().catch(e=>{out.textContent=String(e)+'\n'+JSON.stringify(results);out.dataset.done='true'});frame.src='./index.html#home';
+</script>

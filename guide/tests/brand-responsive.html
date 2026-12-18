@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Brand acceptance</title><style>body{margin:0;font:14px system-ui}iframe{display:block;border:1px solid grey;height:650px}</style>
+<div id="result">Running</div><iframe title="Brand preview" width="320"></iframe><script>
+const f=document.querySelector('iframe'),res=document.querySelector('#result'),checks=[];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+f.onload=async()=>{const d=f.contentDocument,w=f.contentWindow;for(let i=0;i<20&&!d.querySelector('.purpose-links');i++)await wait(150);
+for(const width of [320,375,390,768,1024,1440]){f.width=width;await wait(100);
+const img=d.querySelector('.brandmark'),word=d.querySelector('.wordmark'),mast=d.querySelector('.mast'),actions=d.querySelector('.mast-actions'),icon=d.querySelector('link[rel=icon]'),footer=d.querySelector('.foot-brand img');
+const b=img.getBoundingClientRect(),t=word.getBoundingClientRect(),a=actions.getBoundingClientRect(),m=mast.getBoundingClientRect();
+checks.push({width,loaded:img.complete&&img.naturalWidth>0,identical:img.getAttribute('src')===footer.getAttribute('src')&&img.getAttribute('src')===icon.getAttribute('href'),square:Math.abs(b.width-b.height)<1,readable:t.width>70&&t.height>20,noOverlap:t.right<=a.left+1||t.bottom<=a.top+1,within:t.right<=m.right&&a.right<=m.right+1,noOverflow:d.documentElement.scrollWidth<=w.innerWidth+1});}
+f.width=390;res.textContent=JSON.stringify(checks);res.dataset.done='true';};f.src='./index.html';
+</script>

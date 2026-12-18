@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>V7 mobile drawer QA</title><style>body{font:15px system-ui}iframe{display:block;border:1px solid #ccc}pre{white-space:pre-wrap}</style><pre id="result">Running…</pre><iframe src="./index.html#home" width="375" height="500"></iframe><script>
+const f=document.querySelector('iframe'),out=document.querySelector('pre'); const results=[];const wait=(ms=180)=>new Promise(r=>setTimeout(r,ms));const assert=(ok,label)=>results.push([!!ok,label]);
+async function run(){
+ const w=f.contentWindow,d=f.contentDocument;
+ function click(s){const n=d.querySelector(s);if(!n)throw Error('Missing '+s);n.click()}
+ function input(s,value){const n=d.querySelector(s);n.value=value;n.dispatchEvent(new w.Event('input',{bubbles:true}))}
+ async function hash(h){w.location.hash=h;await wait(300)}
+ for(let i=0;i<30&&!d.querySelector('#nav-filter');i++)await wait(200);
+ const drawer=d.querySelector('#nav'),menu=d.querySelector('#menu');
+ for(const [width,height] of [[375,500],[390,590],[375,760]]){
+   f.width=width;f.height=height;await wait(200);await hash('home');
+   w.scrollTo(0,480);await wait(150);let previous=w.scrollY;
+   click('#menu');await wait(120);
+   let drawerBounds=drawer.getBoundingClientRect();
+   assert(d.body.classList.contains('nav-open')&&w.getComputedStyle(d.body).position==='fixed','Fixed body lock '+width+'x'+height);
+   assert(d.documentElement.classList.contains('nav-locked'),'Root overscroll lock '+width);
+   assert(Math.abs(drawerBounds.right-d.documentElement.clientWidth)<=2,'Right sheet '+width);
+   assert(Math.abs(drawerBounds.height-w.visualViewport.height)<=2,'Visual viewport height '+width);
+   assert(drawer.scrollHeight>drawer.clientHeight,'Drawer native overflow '+width);
+   assert(d.querySelector('main').inert&&drawer.getAttribute('aria-modal')==='true','Drawer alone interactive '+width);
+   const max=drawer.scrollHeight-drawer.clientHeight;drawer.scrollTop=max;await wait(150);
+   assert(Math.abs(drawer.scrollTop-max)<=2,'Scroll reaches last links '+width);
+   assert(d.querySelector('.nav-note').getBoundingClientRect().bottom<=drawerBounds.bottom+2,'Source links reachable '+width);
+   assert(d.querySelector('#nav-close').getBoundingClientRect().top>=drawerBounds.top,'Close reachable throughout scroll '+width);
+   click('#nav-close');await wait(180);
+   assert(Math.abs(w.scrollY-previous)<=2,'Exact scroll restoration '+width);
+   assert(d.activeElement===menu&&!d.querySelector('main').inert,'Focus restored and page unlocked '+width);
+   click('#menu');input('#nav-filter','contribute');click('[data-nav=contribute]');await wait(300);
+   assert(w.location.hash==='#contribute'&&w.scrollY===0,'Route starts top from drawer '+width);
+   w.history.back();await wait(300);assert(w.location.hash==='#home'&&Math.abs(w.scrollY-previous)<=2,'History restores old scroll '+width);
+   click('#menu');click('#nav-backdrop');await wait(120);assert(Math.abs(w.scrollY-previous)<=2,'Backdrop preserves scroll '+width)
+   click('#menu');d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await wait(120);assert(!drawer.classList.contains('open')&&d.activeElement===menu,'Escape restores focus '+width)
+ }
+ await hash('doc/general-skills%2Finter-agent-communication%2FSKILL.md');
+ const details=d.querySelector('.toc details');details.open=true;await wait(180);const toc=d.querySelector('.toc-links');
+ assert(w.getComputedStyle(toc).maxHeight==='none'&&w.getComputedStyle(toc).overflowY==='visible','Mobile TOC uses document scroll');
+ const last=toc.querySelector('a:last-child');last.click();await wait(300);assert(w.location.hash.includes('!'),'TOC deep link works');
+ out.textContent=JSON.stringify({passed:results.filter(x=>x[0]).length,total:results.length,failures:results.filter(x=>!x[0]),results},null,2);out.dataset.done='true'
+}f.onload=()=>run().catch(e=>{out.textContent=String(e)+'\n'+JSON.stringify(results);out.dataset.done='true'});
+</script>

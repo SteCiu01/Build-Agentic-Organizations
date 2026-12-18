@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>Route Advisor responsive QA</title><style>body{font:15px system-ui}iframe{display:block;border:1px solid #ccc}pre{white-space:pre-wrap}</style><pre id="result">Running…</pre><iframe title="Test viewport" src="./index.html#orchestration" width="390" height="760"></iframe><script>
+const f=document.querySelector('iframe'),out=document.querySelector('pre'),results=[];
+const wait=(ms=180)=>new Promise(r=>setTimeout(r,ms)),assert=(ok,label)=>results.push([!!ok,label]);
+async function run(){
+ const w=f.contentWindow,d=f.contentDocument;
+ for(let i=0;i<30&&!d.querySelector('#route-advisor');i++)await wait(200);
+ const $=s=>d.querySelector(s),route=()=>$('.ig-advisor-route').textContent,control=k=>$('#ig-advisor-'+k);
+ function choose(k,v){const n=control(k);n.value=v;n.dispatchEvent(new w.Event('change',{bubbles:true}))}
+ const data=[['Direct',false,false],['Fast path',false,false],['Fast path',false,false],['Team',false,false],['Cross-team assistance',false,false],['Designed',true,false],['Fast path after approval',true,true],['Clarify / gated',false,true]];
+ for(const width of [320,390,1440]){
+  f.width=width;await wait();assert(d.documentElement.scrollWidth<=w.innerWidth+1,'No overflow '+width);
+  for(let i=0;i<data.length;i++){
+   choose('preset',String(i));const [expected,qa,auth]=data[i];assert(route()===expected,'Expected route preset '+i+' '+width);
+   assert($('[data-control=qa]').dataset.required===String(qa),'QA preset '+i+' '+width);
+   assert($('[data-control=authorization]').dataset.required===String(auth),'Approval preset '+i+' '+width);
+   assert($('.ig-advisor-adjust').open===(i===7),'Progressive disclosure '+i+' '+width);
+  }
+  choose('preset','6');$('.ig-advisor-adjust summary').click();choose('review','unknown');assert(route()==='Clarify / gated','Missing release review blocked '+width);choose('review','accepted');assert(route()==='Fast path after approval','Review restored but approval required '+width);
+  choose('preset','1');$('.ig-advisor-adjust summary').click();choose('approval','unknown');assert(route()==='Clarify / gated'&&$('[data-control=authorization]').dataset.required==='true','Unclear approval cannot route '+width);
+  choose('approval','no');choose('risk','critical');assert(route()==='Designed'&&$('[data-control=qa]').dataset.required==='true'&&$('[data-control=authorization]').dataset.required==='true','Critical non-deployment distinct '+width);
+  assert(control('review').parentElement.hidden,'Review field hidden for critical non-deployment '+width);
+  choose('risk','release');assert(!control('review').parentElement.hidden,'Review required for deployment '+width);
+  choose('intent','question');assert(route()==='Direct'&&control('work').parentElement.hidden,'Information-only controls hidden '+width);
+  assert($('.ig-advisor-inline-route').textContent.includes('Direct'),'Inline immediate recommendation '+width);
+  assert($('#route-advisor .ig-study-links').querySelectorAll('a[href^="#doc/"]').length===4&&$('.ig-advisor-result').getAttribute('aria-live')==='polite','Source links and live result '+width);
+  assert(d.querySelectorAll('#route-advisor').length===1,'Integrated advisor unique '+width);
+  assert(d.documentElement.scrollWidth<=w.innerWidth+1,'No overflow with expanded controls '+width);
+ }
+ choose('preset','6');
+ out.textContent=JSON.stringify({passed:results.filter(x=>x[0]).length,total:results.length,failures:results.filter(x=>!x[0]),results},null,2);out.dataset.done='true'
+}f.onload=()=>run().catch(e=>{out.textContent=String(e)+'\n'+JSON.stringify(results);out.dataset.done='true'});
+</script>

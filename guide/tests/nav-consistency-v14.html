@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><title>V14 navigation acceptance</title><style>body{font:14px system-ui}iframe{display:block;border:1px solid #999}pre{white-space:pre-wrap}</style><pre id="result">Running…</pre><iframe title="Guide" width="375" height="620"></iframe>
+<script type="module">
+const frame=document.querySelector('iframe'),out=document.querySelector('#result'),wait=ms=>new Promise(r=>setTimeout(r,ms)),results=[];
+const assert=(ok,label)=>results.push([!!ok,label]);
+const d=()=>frame.contentDocument,w=()=>frame.contentWindow,$=s=>d().querySelector(s),$$=s=>[...d().querySelectorAll(s)];
+const click=s=>{const el=$(s);if(!el)throw Error('Missing '+s);el.click()};
+const input=(s,v)=>{const el=$(s);el.value=v;el.dispatchEvent(new (w().Event)('input',{bubbles:true}))};
+async function route(h){w().location.hash=h;await wait(250)}
+async function run(){
+ for(let i=0;i<30&&!$('#nav-filter');i++)await wait(150);
+ const resourceKeys=['library','illustrations','downloads','contribute'];
+ for(const width of [320,375,390,768,1024,1440]){
+ frame.width=width;await wait(120);await route('home');
+ const noOverflow=()=>d().documentElement.scrollWidth<=w().innerWidth+1;
+ assert($$('.purpose-links a').map(a=>a.getAttribute('href')).join(',')==='#foundations,#solve,#simulation,#build','Four purpose destinations '+width);
+ assert($('.purpose-links a[href="#simulation"] strong').textContent==='See it in action','Consistent action label '+width);
+ click('.purpose-links a[href="#build"]');await wait(250);
+ assert($('#build-journey h1')?.textContent.trim()==='Build your own organization','Build landing '+width);
+ assert($('#nav a[data-nav=build]').getAttribute('aria-current')==='page'&&$('#current-section').textContent==='Build your own organization','Build current navigation '+width);
+ assert($$('.chapter-nav a[href="#build"]').length===0,'Build excluded from curriculum reading order '+width);
+ assert(noOverflow(),'Build layout '+width);
+ click('#quick-search-open');input('#quick-query','build your own organization');
+ assert($('.quick-result').getAttribute('href')==='#build','Quick search build route '+width);
+ click('#quick-close');
+ for(const key of resourceKeys){
+ await route(key);
+ assert(!!$('.route-context'),'Resource breadcrumb '+key+' '+width);
+ assert($$('.resource-switcher a').map(a=>a.getAttribute('href')).join(',')===resourceKeys.map(x=>'#'+x).join(','),'Resource switcher links '+key+' '+width);
+ assert($('.resource-switcher [aria-current=page]').getAttribute('href')==='#'+key,'Resource switcher current '+key+' '+width);
+ assert($('#nav a[data-nav="'+key+'"]').getAttribute('aria-current')==='page','Sidebar current '+key+' '+width);
+ assert(noOverflow(),'Resource layout '+key+' '+width);
+ }
+ await route('library');input('#search','adaptive orchestration');click('.result p a');await wait(250);
+ assert($('.resource-switcher [aria-current=location]')?.getAttribute('href')==='#library','Reader resource location '+width);
+ assert($('.route-context strong').textContent==='Adaptive Orchestration','Reader breadcrumb title '+width);
+ assert(!!$('.article')&&!!$('.toc'),'Reader original content and TOC '+width);
+ w().history.back();await wait(250);assert($('#search').value==='adaptive orchestration','Browser Back restores filters '+width);
+ assert(noOverflow(),'Reader layout '+width);
+ await route('library?scope=general');assert(d().title.startsWith('Knowledge center ·'),'Filtered library title '+width);
+ await route('simulation');assert($('.sim-intro h1').textContent==='Case study simulator','Semantic simulator title '+width);
+ await route('invalid-page-v14');assert(d().title.startsWith('Page not found ·')&&!$('#nav [aria-current=page]'),'Unknown page title and current state '+width);
+ await route('doc/missing-v14.md');assert(d().title.startsWith('Resource not found ·'),'Missing document title '+width);
+ }
+ out.textContent=JSON.stringify({passed:results.filter(x=>x[0]).length,total:results.length,failures:results.filter(x=>!x[0]),results},null,2);out.dataset.done='true'
+}frame.onload=()=>run().catch(e=>{out.textContent=String(e)+'\n'+JSON.stringify(results);out.dataset.done='true'});frame.src='./index.html#home';
+</script>

@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>Reader-first learning QA</title><style>body{font:15px system-ui}iframe{display:block;border:1px solid #ccc}pre{white-space:pre-wrap}</style><pre id="result">Running…</pre><iframe src="./index.html#paths" width="390" height="760"></iframe><script>
+const f=document.querySelector('iframe'),out=document.querySelector('pre'),results=[];
+const wait=(ms=180)=>new Promise(r=>setTimeout(r,ms)),assert=(ok,label)=>results.push([!!ok,label]);
+async function run(){
+ const w=f.contentWindow,d=f.contentDocument;
+ async function hash(h){w.location.hash=h;await wait(300)}
+ const storageKey='ig-study-progress-v1',saved=w.localStorage.getItem(storageKey);
+ try{
+ for(let i=0;i<30&&!d.querySelector('.ig-path-card');i++)await wait(200);
+ await hash('foundations');await hash('paths');d.querySelector('.ig-progress-reset')?.click();
+ const recommended=d.querySelector('.ig-path-card[data-recommended="true"]');
+ assert(recommended?.querySelector('.ig-path-start')?.getAttribute('href')==='#foundations','Start with Foundations');
+ const foundationCheckbox=d.querySelector('[data-path-index="0"][data-module="foundations"]');
+ if(foundationCheckbox){foundationCheckbox.click();assert(d.querySelector('.ig-path-card[data-recommended=true] .ig-path-start').getAttribute('href')==='#organization','Continue first incomplete module')}
+ const shared=d.querySelector('[data-path-index="5"][data-module="organization"]');
+ if(shared){shared.click();assert(d.activeElement?.dataset.pathIndex==='5','Completion keeps focus on exact path');assert(d.querySelector('[data-path-index="0"][data-module="organization"]').checked,'Completion is shared')}
+ for(const width of [390,1440]){
+ f.width=width;await wait();await hash('paths');await hash('foundations');
+ for(const s of d.querySelectorAll('.ig-study-section .ig-study-surface')) {
+  const panel=s.querySelector('.ig-study-panel'),picker=s.querySelector('select'),next=s.querySelector('.ig-study-next'),prev=s.querySelector('.ig-study-prev'),position=s.querySelector('.ig-study-position');
+  assert(!!next&&!!prev&&!!position,'Ordered item controls '+width);
+  if(!next||!prev)continue;
+  const first=panel.querySelector('h3').textContent;assert(prev.disabled,'Previous disabled at first item '+width);
+  next.click();assert(picker.value==='1'&&panel.querySelector('h3').textContent!==first&&!prev.disabled,'Next updates detail and picker '+width);
+  prev.click();assert(panel.querySelector('h3').textContent===first&&prev.disabled,'Previous restores first item '+width);
+  picker.value=String(picker.options.length-1);picker.dispatchEvent(new w.Event('change',{bubbles:true}));assert(next.disabled,'Next disabled on last item via picker '+width);
+  assert(position.textContent.includes(String(picker.options.length)+' of '+picker.options.length),'Position reflects all items '+width);
+  assert(panel.querySelector('details')?.querySelector('summary')?.textContent.includes('Technical'),'Technical details retained and expandable '+width);
+ }
+ assert(d.documentElement.scrollWidth<=w.innerWidth+1,'No viewport overflow '+width);
+ }
+ }finally{if(saved===null)w.localStorage.removeItem(storageKey);else w.localStorage.setItem(storageKey,saved)}
+ out.textContent=JSON.stringify({passed:results.filter(x=>x[0]).length,total:results.length,failures:results.filter(x=>!x[0]),results},null,2);out.dataset.done='true'
+}f.onload=()=>run().catch(e=>{out.textContent=String(e)+'\n'+JSON.stringify(results);out.dataset.done='true'});
+</script>

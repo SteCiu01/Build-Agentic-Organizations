@@ -1,0 +1,428 @@
+{
+  "downloads": [
+    {
+      "bytes": 3717,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "general-skills/adaptive-orchestration/SKILL.md"
+      ],
+      "name": "Adaptive Orchestration",
+      "path": "downloads/skill-general-skills--adaptive-orchestration.zip",
+      "sha256": "98f8032b0656feb8598318a09fb87800cf245f42821911c7c4680c87ed92deb4",
+      "skills": 1
+    },
+    {
+      "bytes": 3774,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "general-skills/adaptive-quality-assurance/SKILL.md"
+      ],
+      "name": "Adaptive Quality Assurance",
+      "path": "downloads/skill-general-skills--adaptive-quality-assurance.zip",
+      "sha256": "3343fe91aeec02cfb6cdb4361e5ac18c8f2e7d0a2e84e7651ba54d9fe7df09f2",
+      "skills": 1
+    },
+    {
+      "bytes": 3671,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "general-skills/agent-instruction-writing/SKILL.md"
+      ],
+      "name": "Agent Instruction Writing",
+      "path": "downloads/skill-general-skills--agent-instruction-writing.zip",
+      "sha256": "18a43d06654916f442079aebae0aaeafa85ca1af73ff80653e3221260daf59e2",
+      "skills": 1
+    },
+    {
+      "bytes": 4266,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "general-skills/capability-and-tool-design/SKILL.md"
+      ],
+      "name": "Capability And Tool Design",
+      "path": "downloads/skill-general-skills--capability-and-tool-design.zip",
+      "sha256": "471457854ccbecc3ad3ed4ecf1cfb9b03bec82dc0b4e1c05fb37a89c9c026579",
+      "skills": 1
+    },
+    {
+      "bytes": 4089,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "general-skills/context-engineering/SKILL.md"
+      ],
+      "name": "Context Engineering",
+      "path": "downloads/skill-general-skills--context-engineering.zip",
+      "sha256": "b2d993e703a32084fd7725bd8b9c0941537622b3d7d28c4805d5ea513361340e",
+      "skills": 1
+    },
+    {
+      "bytes": 3429,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "general-skills/credit-aware-execution/SKILL.md"
+      ],
+      "name": "Credit Aware Execution",
+      "path": "downloads/skill-general-skills--credit-aware-execution.zip",
+      "sha256": "45c586177fb522e74a8198209a09096b7d9422cd8bbba31ffbc53837a78bd689",
+      "skills": 1
+    },
+    {
+      "bytes": 3533,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "general-skills/dynamic-model-routing/SKILL.md"
+      ],
+      "name": "Dynamic Model Routing",
+      "path": "downloads/skill-general-skills--dynamic-model-routing.zip",
+      "sha256": "09653d86136927ae77d850938e83b0d7fce5ec8e3fedd996549be878985dca15",
+      "skills": 1
+    },
+    {
+      "bytes": 5187,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "general-skills/governance-and-authorization/SKILL.md"
+      ],
+      "name": "Governance And Authorization",
+      "path": "downloads/skill-general-skills--governance-and-authorization.zip",
+      "sha256": "58e74ab01e5a8185d9c94263f99d60788eae717567bb5e7ba373fa28583febdd",
+      "skills": 1
+    },
+    {
+      "bytes": 4661,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "general-skills/inter-agent-communication/SKILL.md"
+      ],
+      "name": "Inter Agent Communication",
+      "path": "downloads/skill-general-skills--inter-agent-communication.zip",
+      "sha256": "9d9b050f22de7ca5a1f74157df95bc0bb1573797c6df9de0fc543eab1612a1df",
+      "skills": 1
+    },
+    {
+      "bytes": 3964,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "general-skills/observability-and-incident-handling/SKILL.md"
+      ],
+      "name": "Observability And Incident Handling",
+      "path": "downloads/skill-general-skills--observability-and-incident-handling.zip",
+      "sha256": "bde9b8bf93fdf7ebf9e8981057b888d4f2b0994d363dc133247be516cf5ad2ea",
+      "skills": 1
+    },
+    {
+      "bytes": 4096,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "general-skills/organization-contracts/SKILL.md"
+      ],
+      "name": "Organization Contracts",
+      "path": "downloads/skill-general-skills--organization-contracts.zip",
+      "sha256": "f31aa085b92a22258cf03a52a08b3af47da2401f92c31ada7211dfcd781734ba",
+      "skills": 1
+    },
+    {
+      "bytes": 3697,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "general-skills/organization-design/SKILL.md"
+      ],
+      "name": "Organization Design",
+      "path": "downloads/skill-general-skills--organization-design.zip",
+      "sha256": "b3f855faedd90d5a74f2decf943bb103239d7f4e765e57eeeac634e7643cebb2",
+      "skills": 1
+    },
+    {
+      "bytes": 5562,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "general-skills/organization-lifecycle/SKILL.md",
+        "general-skills/organization-lifecycle/references/migration-checklist.md"
+      ],
+      "name": "Organization Lifecycle",
+      "path": "downloads/skill-general-skills--organization-lifecycle.zip",
+      "sha256": "be447707263b3961c41cf5e2680e4c8ec1ecb8af0f9fdebe75caa57aceaa3a7f",
+      "skills": 1
+    },
+    {
+      "bytes": 3947,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "general-skills/organization-validation/SKILL.md"
+      ],
+      "name": "Organization Validation",
+      "path": "downloads/skill-general-skills--organization-validation.zip",
+      "sha256": "2e17f489a69d5de742e1680f46ff09a3fd103caf32ce1c3206d0cd27b2d78e47",
+      "skills": 1
+    },
+    {
+      "bytes": 6691,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "general-skills/shared-workspace-hygiene/SKILL.md"
+      ],
+      "name": "Shared Workspace Hygiene",
+      "path": "downloads/skill-general-skills--shared-workspace-hygiene.zip",
+      "sha256": "e91c65e1ad5353b36531982a5efaaf290d827a92d278fd8e908c9932142120e5",
+      "skills": 1
+    },
+    {
+      "bytes": 5192,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "harness-specific-skills/github-copilot/copilot-approvals-and-authorization/SKILL.md"
+      ],
+      "name": "Copilot Approvals And Authorization",
+      "path": "downloads/skill-harness-specific-skills--github-copilot--copilot-approvals-and-authorization.zip",
+      "sha256": "cbbe2281fe01248679ce9806a707684d4d7ac9e2811c323a037a61c628874d62",
+      "skills": 1
+    },
+    {
+      "bytes": 8031,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "harness-specific-skills/github-copilot/copilot-custom-agents/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-custom-agents/references/agent-file-example.md"
+      ],
+      "name": "Copilot Custom Agents",
+      "path": "downloads/skill-harness-specific-skills--github-copilot--copilot-custom-agents.zip",
+      "sha256": "3ef528414ee03150d85e1d0efe400c15c25be2cd66df2ae7201891fa8cc8d911",
+      "skills": 1
+    },
+    {
+      "bytes": 4780,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "harness-specific-skills/github-copilot/copilot-delegation-and-subagents/SKILL.md"
+      ],
+      "name": "Copilot Delegation And Subagents",
+      "path": "downloads/skill-harness-specific-skills--github-copilot--copilot-delegation-and-subagents.zip",
+      "sha256": "ce4fa58ad516688b41d98ad4d7d1bb5fbf05af09581d7487a4eaf3f09bc06b26",
+      "skills": 1
+    },
+    {
+      "bytes": 4223,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "harness-specific-skills/github-copilot/copilot-harness-foundations/SKILL.md"
+      ],
+      "name": "Copilot Harness Foundations",
+      "path": "downloads/skill-harness-specific-skills--github-copilot--copilot-harness-foundations.zip",
+      "sha256": "b63da0544d23db39a3200941b4c6447acb5f83a5d78522e87d6f14e651c8092e",
+      "skills": 1
+    },
+    {
+      "bytes": 6120,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "harness-specific-skills/github-copilot/copilot-harness-migration/SKILL.md"
+      ],
+      "name": "Copilot Harness Migration",
+      "path": "downloads/skill-harness-specific-skills--github-copilot--copilot-harness-migration.zip",
+      "sha256": "207a200565e3901dfa378e87cc202ad8e5d0323a776c32a0e7e5ed53be6b27ac",
+      "skills": 1
+    },
+    {
+      "bytes": 12549,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "harness-specific-skills/github-copilot/copilot-hooks-and-governance/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-hooks-and-governance/references/governance-hook.md"
+      ],
+      "name": "Copilot Hooks And Governance",
+      "path": "downloads/skill-harness-specific-skills--github-copilot--copilot-hooks-and-governance.zip",
+      "sha256": "c3eb4d6f4225830bc14dc7acaab920ba7933ec5c099b3e8581e4b6f2b9d05c9f",
+      "skills": 1
+    },
+    {
+      "bytes": 4144,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "harness-specific-skills/github-copilot/copilot-instructions-and-context/SKILL.md"
+      ],
+      "name": "Copilot Instructions And Context",
+      "path": "downloads/skill-harness-specific-skills--github-copilot--copilot-instructions-and-context.zip",
+      "sha256": "149d34e669a7680ab6c09e5620f9535a0ef64cbb730b14065be4f0bba445e04b",
+      "skills": 1
+    },
+    {
+      "bytes": 5838,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "harness-specific-skills/github-copilot/copilot-mcp-and-tool-grants/SKILL.md"
+      ],
+      "name": "Copilot Mcp And Tool Grants",
+      "path": "downloads/skill-harness-specific-skills--github-copilot--copilot-mcp-and-tool-grants.zip",
+      "sha256": "a024949f0b3dd20c51c4ecc6d02e5fda8e905939ed762a0c51efa1df95b73315",
+      "skills": 1
+    },
+    {
+      "bytes": 4087,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "harness-specific-skills/github-copilot/copilot-model-selection/SKILL.md"
+      ],
+      "name": "Copilot Model Selection",
+      "path": "downloads/skill-harness-specific-skills--github-copilot--copilot-model-selection.zip",
+      "sha256": "9b7eea2c9480c5c316724dc9418b3d25fd549215fa81663f44de25b5449503f4",
+      "skills": 1
+    },
+    {
+      "bytes": 6610,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "harness-specific-skills/github-copilot/copilot-organization-as-code/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-organization-as-code/references/source-examples.md"
+      ],
+      "name": "Copilot Organization As Code",
+      "path": "downloads/skill-harness-specific-skills--github-copilot--copilot-organization-as-code.zip",
+      "sha256": "daab049666b377a1ebe5a38e39aed5cb6b596aa47f957e19b10bed0bcb2e7e84",
+      "skills": 1
+    },
+    {
+      "bytes": 5067,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "harness-specific-skills/github-copilot/copilot-session-qualification/SKILL.md"
+      ],
+      "name": "Copilot Session Qualification",
+      "path": "downloads/skill-harness-specific-skills--github-copilot--copilot-session-qualification.zip",
+      "sha256": "fc3933f84df1840f5853f4c9ec7e94a60a35c8428121f7398b11f404c1c38d69",
+      "skills": 1
+    },
+    {
+      "bytes": 4254,
+      "description": "Complete skill directory and references",
+      "members": [
+        "LICENSE",
+        "harness-specific-skills/github-copilot/copilot-skills-and-knowledge/SKILL.md"
+      ],
+      "name": "Copilot Skills And Knowledge",
+      "path": "downloads/skill-harness-specific-skills--github-copilot--copilot-skills-and-knowledge.zip",
+      "sha256": "c64efe30bd2ef9c616318fc217e4db6bd2e3cc784364e458c86c565a34d36abd",
+      "skills": 1
+    },
+    {
+      "bytes": 53868,
+      "description": "Complete category with associated reference files",
+      "members": [
+        "LICENSE",
+        "general-skills/adaptive-orchestration/SKILL.md",
+        "general-skills/adaptive-quality-assurance/SKILL.md",
+        "general-skills/agent-instruction-writing/SKILL.md",
+        "general-skills/capability-and-tool-design/SKILL.md",
+        "general-skills/context-engineering/SKILL.md",
+        "general-skills/credit-aware-execution/SKILL.md",
+        "general-skills/dynamic-model-routing/SKILL.md",
+        "general-skills/governance-and-authorization/SKILL.md",
+        "general-skills/inter-agent-communication/SKILL.md",
+        "general-skills/observability-and-incident-handling/SKILL.md",
+        "general-skills/organization-contracts/SKILL.md",
+        "general-skills/organization-design/SKILL.md",
+        "general-skills/organization-lifecycle/SKILL.md",
+        "general-skills/organization-lifecycle/references/migration-checklist.md",
+        "general-skills/organization-validation/SKILL.md",
+        "general-skills/shared-workspace-hygiene/SKILL.md"
+      ],
+      "name": "General Engineering Skills",
+      "path": "downloads/general-skills.zip",
+      "sha256": "7aa1deae4d2401d3a5d164f4477b7864d04beb32e68cbd282c7586922e05fdd7",
+      "skills": 15
+    },
+    {
+      "bytes": 62711,
+      "description": "Complete category with associated reference files",
+      "members": [
+        "LICENSE",
+        "harness-specific-skills/github-copilot/copilot-approvals-and-authorization/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-custom-agents/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-custom-agents/references/agent-file-example.md",
+        "harness-specific-skills/github-copilot/copilot-delegation-and-subagents/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-harness-foundations/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-harness-migration/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-hooks-and-governance/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-hooks-and-governance/references/governance-hook.md",
+        "harness-specific-skills/github-copilot/copilot-instructions-and-context/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-mcp-and-tool-grants/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-model-selection/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-organization-as-code/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-organization-as-code/references/source-examples.md",
+        "harness-specific-skills/github-copilot/copilot-session-qualification/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-skills-and-knowledge/SKILL.md"
+      ],
+      "name": "GitHub Copilot Harness Skills",
+      "path": "downloads/harness-specific-skills--github-copilot.zip",
+      "sha256": "529f9c38ab99e69f3f2056754cf16b959f27c88219d515fc2cc20be6607f01c6",
+      "skills": 12
+    },
+    {
+      "bytes": 115835,
+      "description": "Every engineering skill and reference",
+      "members": [
+        "LICENSE",
+        "general-skills/adaptive-orchestration/SKILL.md",
+        "general-skills/adaptive-quality-assurance/SKILL.md",
+        "general-skills/agent-instruction-writing/SKILL.md",
+        "general-skills/capability-and-tool-design/SKILL.md",
+        "general-skills/context-engineering/SKILL.md",
+        "general-skills/credit-aware-execution/SKILL.md",
+        "general-skills/dynamic-model-routing/SKILL.md",
+        "general-skills/governance-and-authorization/SKILL.md",
+        "general-skills/inter-agent-communication/SKILL.md",
+        "general-skills/observability-and-incident-handling/SKILL.md",
+        "general-skills/organization-contracts/SKILL.md",
+        "general-skills/organization-design/SKILL.md",
+        "general-skills/organization-lifecycle/SKILL.md",
+        "general-skills/organization-lifecycle/references/migration-checklist.md",
+        "general-skills/organization-validation/SKILL.md",
+        "general-skills/shared-workspace-hygiene/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-approvals-and-authorization/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-custom-agents/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-custom-agents/references/agent-file-example.md",
+        "harness-specific-skills/github-copilot/copilot-delegation-and-subagents/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-harness-foundations/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-harness-migration/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-hooks-and-governance/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-hooks-and-governance/references/governance-hook.md",
+        "harness-specific-skills/github-copilot/copilot-instructions-and-context/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-mcp-and-tool-grants/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-model-selection/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-organization-as-code/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-organization-as-code/references/source-examples.md",
+        "harness-specific-skills/github-copilot/copilot-session-qualification/SKILL.md",
+        "harness-specific-skills/github-copilot/copilot-skills-and-knowledge/SKILL.md"
+      ],
+      "name": "All Skills",
+      "path": "downloads/all-skills.zip",
+      "sha256": "2bf51b0688b01d076080c15b564abfce7d0d73abc0414f94fd96538fba2d50cd",
+      "skills": 27
+    }
+  ],
+  "revision": "dab974963d6630574914da9757f5c0b18bba516ea470c2a3e30a720d5643c875"
+}

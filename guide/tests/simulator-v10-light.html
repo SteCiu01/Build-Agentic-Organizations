@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>V10 light control room</title>
+<style>body{font:14px system-ui;margin:1rem}pre{white-space:pre-wrap}iframe{display:block;border:1px solid #999;max-width:none}</style>
+<h1>V10 light control room · step/zoom/gate</h1><pre id="result">Running…</pre><iframe title="Simulator under test"></iframe>
+<script type="module">
+const frame=document.querySelector('iframe'),result=document.querySelector('#result');let checks=0;const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const $=q=>frame.contentDocument.querySelector(q),$$=q=>[...frame.contentDocument.querySelectorAll(q)];
+const assert=(v,m)=>{checks++;if(!v)throw Error(m)};
+const css=(q,pseudo)=>frame.contentWindow.getComputedStyle($(q),pseudo);
+const xys=q=>[...$$(q)].map(el=>[el.getAttribute('cx'),el.getAttribute('cy')].join(',')).join('|');
+const click=q=>{const el=$(q);assert(el&&!el.disabled&&!el.hidden,'Not clickable: '+q);el.click()};
+const choose=id=>{$('#sim-scenario').value=id;$('#sim-scenario').dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}))};
+const speed=n=>{$('#sim-speed').value=n;$('#sim-speed').dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}))};
+const control=id=>'[data-action="'+id+'"]';
+const phase=()=>$('.studio-simulator').dataset.runState,preview=()=>$('.studio-simulator').dataset.previewActive==='true',stage=()=>$('.sim-controls-step').textContent;
+const waitFor=async(fn,ms=12000)=>{const start=performance.now();while(!fn()){if(performance.now()-start>ms)throw Error('Timed out');await pause(30)}};
+async function load(w,h){frame.style.width=w+'px';frame.style.height=h+'px';const done=new Promise(r=>frame.addEventListener('load',r,{once:true}));frame.src='index.html?v10='+w+'-'+Date.now()+'#simulation';await done;await waitFor(()=>!!$('.sim-flow-packet'));await pause(100)}
+function pathMatches(){
+ const svg=$('.sim-edges'),view=svg.viewBox.baseVal,map=$('.sim-diagram').getBoundingClientRect(),scale=map.width/view.width;
+ for(const edge of $$('.sim-flow-edge')){
+  const p1=edge.getPointAtLength(0),p2=edge.getPointAtLength(edge.getTotalLength());
+  for(const [p,role] of [[p1,edge.dataset.from],[p2,edge.dataset.to]]){
+   const r=$('[data-role="'+role+'"]').getBoundingClientRect(),x=map.left+p.x*scale,y=map.top+p.y*scale;
+   assert(Math.min(Math.abs(x-r.left),Math.abs(x-r.right),Math.abs(y-r.top),Math.abs(y-r.bottom))<12*scale,'zoomed edge disconnected');
+  }
+ }
+}
+try{
+ for(const [w,h] of [[390,650],[1440,844]]){
+  await load(w,h);assert($('#sim-scenario').value==='onboarding','initial scenario wrong');
+  assert($('.sim-console-version')?.textContent.includes('V10'),'V10 badge missing');
+  const rgb=css('.sim-diagram').backgroundColor.match(/[\d.]+/g).map(Number);
+  assert(rgb[0]>235&&rgb[1]>235&&rgb[2]>235,'diagram not premium light canvas');
+  assert($('.sim-map-viewport').dataset.zoom==='1','Fit initial zoom wrong');
+  assert(frame.contentDocument.documentElement.scrollWidth<=frame.contentDocument.documentElement.clientWidth+1,'root overflow');
+  pathMatches();
+  click(control('zoom-in'));await pause(100);assert(Number($('.sim-map-viewport').dataset.zoom)>1,'zoom did not increase');
+  assert($('.sim-map-viewport').scrollWidth>$('.sim-map-viewport').clientWidth,'zoom did not create local pan area');pathMatches();
+  click(control('zoom-in'));click(control('zoom-in'));await pause(100);assert($('.sim-map-viewport').dataset.zoom==='1.6'&&$(control('zoom-in')).disabled,'zoom max bound not enforced');
+  $('.sim-map-viewport').scrollLeft=$('.sim-map-viewport').scrollWidth;assert($('.sim-map-viewport').scrollLeft>0,'native pan scroll unavailable');pathMatches();
+  const far=$('[data-role=reviewer]').getBoundingClientRect(),vp=$('.sim-map-viewport').getBoundingClientRect();assert(far.right<=vp.right+3,'far-right role not reachable by pan');
+  frame.style.width=(w-30)+'px';await pause(100);pathMatches();frame.style.width=w+'px';await pause(100);pathMatches();
+  click(control('zoom-fit'));await pause(100);assert($('.sim-map-viewport').dataset.zoom==='1'&&$('.sim-map-viewport').scrollLeft===0,'Fit failed');pathMatches();
+  assert(frame.contentDocument.documentElement.scrollWidth<=frame.contentDocument.documentElement.clientWidth+1,'root overflow after zoom/Fit');
+  choose('widget');click(control('next'));assert(preview()&&phase()==='preview'&&stage().includes('2 / 5'),'Next did not animate selected stage');
+  assert($('.studio-simulator').dataset.playing==='false','manual preview enabled autoplay');
+  const initial=xys('.sim-flow-packet');await pause(400);if(!frame.contentWindow.matchMedia('(prefers-reduced-motion: reduce)').matches)assert(xys('.sim-flow-packet')!==initial,'manual selected stage packet frozen');
+  await waitFor(()=>!preview(),5000);assert(stage().includes('2 / 5')&&phase()==='paused','manual preview incorrectly auto-advanced');
+  click(control('back'));assert(preview()&&stage().includes('1 / 5'),'Back preview absent');
+  click(control('pause'));assert(!preview()&&phase()==='paused','Pause did not cancel manual preview');
+  const stopped=xys('.sim-flow-packet');await pause(180);assert(xys('.sim-flow-packet')===stopped,'preview timer leaked');
+  assert($('[data-step-jump="1"]')&&!$('[data-step-jump="1"]').disabled,'next stage rail shortcut missing');
+  assert(!$('[data-step-jump="3"]'),'stage rail allows arbitrary skip');
+  click('[data-step-jump="1"]');assert(preview()&&stage().includes('2 / 5'),'adjacent stage rail did not use manual transition');
+  click('[data-role=delivery-lead]');assert(!preview()&&phase()==='paused','role inspect did not pause preview');
+  click(control('next'));assert(preview()&&stage().includes('3 / 5'),'third stage preview absent');
+  assert($(control('canvas-play')).textContent.includes('Play continuously'),'direct continuous Play missing during preview');
+  click(control('canvas-play'));assert(!preview()&&phase()==='playing'&&stage().includes('3 / 5'),'preview did not convert to continuous playback');
+  click(control('pause'));assert(phase()==='paused','converted playback did not pause');
+  choose('deploy');click(control('next'));assert(preview()&&phase()==='awaiting-approval','gate message preview missing');
+  assert($(control('next')).disabled,'gate preview bypass');await waitFor(()=>!preview(),5000);assert(phase()==='awaiting-approval'&&$('.sim-edges').dataset.motion==='paused','gate message still moving after preview');
+  assert(!$(control('play')).hidden&&$(control('play')).disabled,'gate Play bypass');
+  click(control('approve'));click(control('next'));click(control('next'));assert(preview()&&stage().includes('4 / 4')&&$('.sim-outcome').hidden,'manual final return preview missing');
+  await waitFor(()=>!preview(),5000);assert(phase()==='complete'&&!$('.sim-outcome').hidden&&!$(control('replay')).hidden,'manual final trace not completed');
+  result.textContent+='\nPASS '+w+'×'+h;
+ }
+ result.textContent+='\nPASS '+checks+' assertions';result.dataset.status='pass';
+}catch(e){result.textContent+='\nFAIL after '+checks+' assertions: '+e.message;result.dataset.status='fail'}
+</script></html>

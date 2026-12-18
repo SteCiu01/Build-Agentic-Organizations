@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Verify complete source, coverage, archive membership, release hash and referential integrity."""
+from build import ROOT,sha,allowed
+import json,zipfile,posixpath,re
+from pathlib import Path
+from lxml import html
+def load(p):return json.loads(p.read_text())
+def validate(out,source,manifest):
+    m=load(manifest);data=load(out/'data.json');cov=load(out/'coverage.json');rel=load(out/'release.json');files=m['files']
+    assert data['revision']==rel['source_revision']==m['revision']
+    assert {x['path'] for x in cov}==set(files) and len(cov)==len(files)
+    assert all(x['complete'] and x['sha256']==files[x['path']]['sha256'] for x in cov)
+    assert {x['path'] for x in data['docs']}=={p for p in files if not p.endswith('.png')}
+    assert all(sha((source/p).read_bytes())==v['sha256'] for p,v in files.items())
+    actual={p.relative_to(out).as_posix():sha(p.read_bytes()) for p in out.rglob('*') if p.is_file() and p.name!='release.json'}
+    assert actual==rel['artifact_hashes'] and sha(json.dumps(actual,sort_keys=True).encode())==rel['build_id']
+    skills={d['path'] for d in data['docs'] if d['skill']}; assert len(skills)==data['counts']['skills']
+    allfiles={p for s in skills for p in files if p.startswith(s.rsplit('/',1)[0]+'/')}|{'LICENSE'}
+    for d in data['downloads']:
+        zpath=out/d['path'];assert sha(zpath.read_bytes())==d['sha256'] and zpath.stat().st_size==d['bytes']
+        with zipfile.ZipFile(zpath) as z:
+            assert set(z.namelist())==set(d['members']) and len(z.namelist())==len(set(z.namelist()))
+            assert all(p in files and z.read(p)==(source/p).read_bytes() for p in z.namelist())
+            assert sum(p.endswith('/SKILL.md') for p in z.namelist())==d['skills']
+            if d['path']=='downloads/all-skills.zip':assert set(z.namelist())==allfiles
+    for p in skills:
+        d=next(x for x in data['docs'] if x['path']==p);assert (out/d['raw']).read_bytes()==(source/p).read_bytes()
+        z=zipfile.ZipFile(out/d['download']);assert set(z.namelist())=={x for x in files if x.startswith(p.rsplit('/',1)[0]+'/')}|{'LICENSE'}
+    for d in data['docs']:
+        node=html.fragment_fromstring(d['html'],create_parent='div')
+        assert not node.xpath('.//script|.//iframe|.//object|.//embed|.//form')
+        for e in node.xpath('.//*[@src]'):
+            assert e.get('src').startswith('media/') and (out/e.get('src')).is_file()
+    assert not any('/.git/' in p or p.startswith('.git/') for p in actual)
+    print(f'PASS: {len(files)} source identities, {len(skills)} complete skills, {len(data["downloads"])} extracted archives, {len(actual)} release assets.')
+if __name__=='__main__':validate(ROOT/'dist',ROOT/'content/source',ROOT/'manifests/source.json')

@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>V6 navigation QA</title><style>body{font:15px system-ui}iframe{display:block;border:1px solid #ccc}pre{white-space:pre-wrap}</style><pre id="result">Running…</pre><iframe src="./index.html#home" width="375" height="760"></iframe><script>
+const f=document.querySelector('iframe'),out=document.querySelector('pre'); const results=[];const wait=(ms=180)=>new Promise(r=>setTimeout(r,ms));const assert=(ok,label)=>results.push([!!ok,label]);
+async function run(){
+ const w=f.contentWindow,d=f.contentDocument;
+ function click(s){const n=d.querySelector(s);if(!n)throw Error('Missing '+s);n.click()}
+ function input(s,value){const n=d.querySelector(s);n.value=value;n.dispatchEvent(new w.Event('input',{bubbles:true}))}
+ async function hash(h){w.location.hash=h;await wait(250)}
+ for(let i=0;i<30&&!d.querySelector('#nav-filter');i++)await wait(200);
+ const hasNoOverflow=()=>d.documentElement.scrollWidth<=w.innerWidth+1;
+ const github='https://github.com/SteCiu01/Build-Agentic-Organizations';
+ for(const width of [320,375,390,768,1024,1440]){
+   f.width=width;await wait(200);await hash('home');
+   assert(hasNoOverflow(),'Home no overflow '+width);
+   if(width<=1000){click('#menu');assert(d.querySelector('#nav').getAttribute('aria-modal')==='true','Drawer modal '+width)}
+   input('#nav-filter','simulator');assert([...d.querySelectorAll('.nav-group a[data-nav]')].filter(a=>!a.hidden).map(a=>a.dataset.nav).join()==='simulation','Section filtering '+width);
+   input('#nav-filter','nonsensex');assert(!d.querySelector('.nav-empty').hidden,'No results '+width);
+   input('#nav-filter','contribute');click('[data-nav="contribute"]');await wait(350);
+   assert(w.location.hash==='#contribute','Contribute direct navigation '+width);
+   assert(d.querySelector('.contribution-card a.primary').href===github,'Exact source CTA '+width);
+   assert(d.querySelector('.contribution-card').innerText.includes('requires GitHub permissions'),'Private access note '+width);
+   assert(d.querySelector('[data-nav="contribute"]').getAttribute('aria-current')==='page','Active contribution route '+width);
+   assert(d.querySelector('#nav-filter').value==='','Search reset on navigation '+width);
+   assert(hasNoOverflow(),'Contribute no overflow '+width);
+   assert(d.querySelector('.article h1')?.textContent.includes('Contributing'),'Full authoritative document present '+width);
+   if(width<=1000){assert(d.querySelector('#current-section').innerText==='Contribute','Header location cue '+width);assert(d.querySelector('#menu').getAttribute('aria-expanded')==='false','Drawer closes '+width)}
+   await hash('organization');
+   assert(hasNoOverflow(),'Organization no overflow '+width);
+   const selector=width<=720?'.ig-org-mobile-node[data-role="4"]':'.ig-org-card[data-role="4"]';
+   const node=d.querySelector(selector);const visible=node?.getBoundingClientRect().width>0;
+   if(visible){node.click();await wait(100);assert(node.getAttribute('aria-pressed')==='true','Role selection '+width);assert(d.querySelector('.ig-org-inspector h3')?.textContent.includes('Backend'),'Inspector updates '+width);}
+ }
+ await hash('doc/CONTRIBUTING.md');assert(d.querySelector('.contribution-card a.primary')?.href===github,'Direct Markdown deep link CTA');assert(d.querySelector('[data-nav="contribute"]').getAttribute('aria-current')==='page','Document deep link active state');
+ out.textContent=JSON.stringify({passed:results.filter(x=>x[0]).length,total:results.length,failures:results.filter(x=>!x[0]),results},null,2);out.dataset.done='true'
+}f.onload=()=>run().catch(e=>{out.textContent=String(e)+'\n'+JSON.stringify(results);out.dataset.done='true'});
+</script>

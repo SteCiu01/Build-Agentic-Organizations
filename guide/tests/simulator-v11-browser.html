@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><title>V11 trace QA</title><style>body{font:14px system-ui}iframe{display:block;border:1px solid #999}</style><pre id=result>Running</pre><iframe title="Test"></iframe><script type=module>
+const result=document.querySelector('#result'),frame=document.querySelector('iframe'),wait=ms=>new Promise(r=>setTimeout(r,ms));let n=0;
+const $=q=>frame.contentDocument.querySelector(q),$$=q=>[...frame.contentDocument.querySelectorAll(q)],check=(v,m)=>{n++;if(!v)throw Error(m)};
+const c=id=>{const b=$('[data-action='+id+']');check(b&&!b.disabled&&!b.hidden,id);b.click()};const stage=()=>$('.sim-controls-step').textContent;
+const pos=()=>$$('.sim-flow-packet').map(p=>p.getAttribute('cx')+','+p.getAttribute('cy')).join('|');
+const choose=id=>{$('#sim-scenario').value=id;$('#sim-scenario').dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}))};
+try {for(const [w,h] of [[390,650],[1440,844]]){
+ frame.width=w;frame.height=h;const loaded=new Promise(r=>frame.onload=r);frame.src='index.html?qa='+w+'#simulation';await loaded;for(let i=0;i<60&&!$('.sim-flow-packet');i++)await wait(100);
+ check($('.sim-map-version').textContent==='V11','version');check($$('.sim-flow-edge[marker-end],marker,.sim-edge-port,.sim-flow-trail').length===0,'decorations remain');
+ check($('.studio-simulator').dataset.playing==='false','initial autoplay');check($('.sim-console-status strong').textContent==='Viewing stage'&&$('.sim-playback-status').textContent==='Manual','manual UI unclear');check($('[data-role=coordinator] .sim-role-state').textContent==='Involved','manual role label misleading');check($('.sim-edges').dataset.motion==='running','default trace off');let a=pos();await wait(350);check(pos()!==a,'initial trace static');
+ for(const edge of $$('.sim-flow-edge')){
+  const p=$('.sim-flow-packet[data-edge="'+edge.dataset.edge+'"]');check(Math.abs(edge.getTotalLength()/Number(p.dataset.duration)*1000-54)<0.01,'speed metadata incorrect');
+  for(const [role,pnt] of [[edge.dataset.from,edge.getPointAtLength(0)],[edge.dataset.to,edge.getPointAtLength(edge.getTotalLength())]]){
+   const b=$('[data-role='+role+']').getBoundingClientRect(),map=$('.sim-diagram').getBoundingClientRect();
+   const x=pnt.x+map.left,y=pnt.y+map.top;check(Math.min(Math.abs(b.left-x),Math.abs(b.right-x),Math.abs(b.top-y),Math.abs(b.bottom-y))<2,'floating endpoint');
+  }
+ }
+ choose('widget');c('next');let st=stage();await wait(2700);check(stage()===st&&$('.studio-simulator').dataset.playing==='false','manual stage advanced');check($('.sim-edges').dataset.motion==='running','manual trace stopped');
+ c('trace');check($('.sim-playback-status').textContent==='Paused','trace off label misleading');a=pos();await wait(300);check(pos()===a&&$('.sim-edges').dataset.motion==='paused','trace off leaked');c('trace');c('play');c('pause');check($('.sim-edges').dataset.motion==='paused','Pause did not stop trace');
+ choose('deploy');c('next');check($('.studio-simulator').dataset.runState==='awaiting-approval','gate missing');check($('.sim-console-status strong').textContent==='Waiting for owner','approval wording unclear');check($('[data-action=next]').disabled,'gate bypass');await wait(2700);check($('.sim-edges').dataset.motion==='running','gate visual trace stopped');check($('.studio-simulator').dataset.runState==='awaiting-approval','gate advanced');c('approve');c('next');c('next');check($('.studio-simulator').dataset.runState==='complete','manual final not complete');check(!$('.sim-outcome').hidden,'outcome hidden');check($('.sim-console-hint').textContent.includes('trace'),'terminal trace wording unclear');check($('.sim-edges').dataset.motion==='running','terminal illustration stopped');check(!$$('.sim-node[data-runtime-state=processing]').length,'false processing terminal');
+ c('zoom-in');check($('.sim-map-viewport').dataset.zoom==='1.2','zoom failed');c('zoom-fit');check($('.sim-map-viewport').dataset.zoom==='1','fit failed');check(frame.contentDocument.documentElement.scrollWidth<=frame.contentDocument.documentElement.clientWidth+1,'overflow');
+ result.textContent+='\nPASS '+w+'×'+h;
+}result.textContent+='\nPASS '+n+' assertions';result.dataset.status='pass';}catch(e){result.textContent+='\nFAIL '+n+' '+e.message;result.dataset.status='fail'};
+</script>

@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>Shared learning progress QA</title><style>body{font:15px system-ui}iframe{display:block;border:1px solid #ccc}pre{white-space:pre-wrap}</style><pre id="result">Running…</pre><iframe title="Test viewport" src="./index.html#paths" width="390" height="760"></iframe><script>
+const f=document.querySelector('iframe'),out=document.querySelector('pre'),results=[];
+const wait=(ms=180)=>new Promise(r=>setTimeout(r,ms)),assert=(ok,label)=>results.push([!!ok,label]);
+async function run(){
+ const w=f.contentWindow,d=f.contentDocument,$=s=>d.querySelector(s),all=s=>[...d.querySelectorAll(s)];
+ async function hash(h){w.location.hash=h;await wait(250)}
+ const labels={foundations:'Foundations',organization:'Organization architecture',orchestration:'Request routing (orchestration)',contracts:'Contracts & communication',governance:'Governance & assurance',lifecycle:'Organization lifecycle',copilot:'GitHub Copilot in VS Code',simulation:'Case study simulator'};
+ const storageKey='ig-study-progress-v1',saved=w.localStorage.getItem(storageKey);
+ try{
+ for(let i=0;i<30&&!$('.ig-path-card');i++)await wait(200);
+ for(const width of [320,390,1440]){
+   f.width=width;await wait();await hash('foundations');await hash('paths');$('.ig-progress-reset')?.click();
+   const summary=()=>$('.ig-shared-progress-count')?.textContent||'';
+   assert(summary().includes('0 of 8'),'Unique module count starts once '+width);
+   assert($('.ig-shared-progress-example')?.textContent.includes('Organization architecture')&&$('.ig-shared-progress-example')?.textContent.includes('Foundations')&&$('.ig-shared-progress-example')?.textContent.includes('Organization architect'),'Concrete shared progress example '+width);
+   assert(all('.ig-path-module a').every(a=>a.textContent===labels[a.hash.slice(1)]),'All path labels consistent '+width);
+   const org=()=>all('input[data-module="organization"]');
+   assert(org().length===3&&all('.ig-path-row').filter(row=>row.querySelector('input[data-module="organization"]')).every(row=>row.querySelector('.ig-path-shared')?.textContent.includes('3 paths')),'Shared membership visible on every Organization row '+width);
+   org()[0].click();assert(summary().includes('1 of 8'),'One module increments unique count once '+width);
+   assert(org().every(el=>el.checked),'One completion updates all three paths '+width);
+   assert([0,1,5].every(i=>$('input[data-path-index="'+i+'"][data-module="organization"]').closest('.ig-path-card').querySelector('progress').value===1),'All affected path progress updated '+width);
+   assert(d.activeElement?.dataset.pathIndex==='0'&&d.activeElement?.dataset.module==='organization','Exact focused row retained '+width);
+   await hash('organization');assert($('.ig-study-header h1')?.textContent===labels.organization,'Module heading consistent '+width);
+   assert($('.ig-complete-btn')?.getAttribute('aria-pressed')==='true','Completion shared with module '+width);
+   $('.ig-complete-btn').click();await hash('paths');assert(summary().includes('0 of 8')&&org().every(el=>!el.checked),'Undo clears module and all paths '+width);
+   assert(d.documentElement.scrollWidth<=w.innerWidth+1,'No viewport overflow '+width);
+ }
+ for(const [key,label] of Object.entries(labels).filter(([k])=>k!=='simulation')){
+   await hash(key);assert($('.ig-study-header h1')?.textContent===label,'Exact H1 '+key)
+ }
+ }finally{if(saved===null)w.localStorage.removeItem(storageKey);else w.localStorage.setItem(storageKey,saved)}
+ out.textContent=JSON.stringify({passed:results.filter(x=>x[0]).length,total:results.length,failures:results.filter(x=>!x[0]),results},null,2);out.dataset.done='true'
+}f.onload=()=>run().catch(e=>{out.textContent=String(e)+'\n'+JSON.stringify(results);out.dataset.done='true'});
+</script>

@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><title>Build journey browser acceptance</title>
+<style>body{font:14px system-ui;margin:1rem}pre{white-space:pre-wrap}iframe{display:block;border:1px solid #999;max-width:none}</style><pre id="result">Running…</pre><iframe title="Build journey under test"></iframe>
+<script type="module">
+const frame=document.querySelector('iframe'),result=document.querySelector('#result'),pause=ms=>new Promise(r=>setTimeout(r,ms));let checks=0;
+const $=q=>frame.contentDocument.querySelector(q),$$=q=>Array.from(frame.contentDocument.querySelectorAll(q));
+const assert=(ok,message)=>{checks++;if(!ok)throw Error(message)};
+const waitFor=async(fn,ms=8000)=>{const start=performance.now();while(!fn()){if(performance.now()-start>ms)throw Error('Timed out waiting for page');await pause(30)}};
+const click=el=>{assert(el&&!el.disabled&&!el.hidden,'missing click target');el.click()};
+const overflow=()=>assert(frame.contentDocument.documentElement.scrollWidth<=frame.contentDocument.documentElement.clientWidth+1,'root horizontal overflow');
+const changeRoute=async(hash,selector)=>{frame.contentWindow.location.hash=hash;await waitFor(()=>$(selector));await pause(50)};
+const count=()=>Number($('#build-progress').value);
+try{
+ for(const [w,h] of [[320,650],[390,844],[1440,900]]){
+  frame.width=w;frame.height=h;
+  const load=new Promise(r=>frame.addEventListener('load',r,{once:true}));frame.src='index.html?build='+w+'-'+Date.now()+'#build';await load;await waitFor(()=>$('.build-journey'));
+  if(!$('#build-reset').disabled)click($('#build-reset'));
+  assert($('#build-journey-title').textContent==='Build your own organization','build title');
+  assert($$('[data-build-stage]').length===6,'six steps');assert(count()===0&&$('#build-reset').disabled,'initial state');
+  assert($('.build-finish').innerText.includes('not proof'), 'qualification disclaimer missing');
+  for(const step of $$('[data-build-stage]')){
+   assert(step.querySelector('h2')&&step.querySelector('.build-step-output')&&step.querySelector('.build-step-check'),'required concrete progress content');
+   assert(step.querySelectorAll('a[href^="#"]').length>=2,'references absent');
+   const label=step.querySelector('.build-step-check').getBoundingClientRect();assert(label.height>=44,'checkbox label touch target');
+  }
+  overflow();
+  const last=$('[data-build-check=qualify]');last.focus();click(last);
+  assert(last.checked&&count()===1&&$('[data-build-stage=qualify]').dataset.complete==='true','nonsequential step not accepted');assert(frame.contentDocument.activeElement===last,'focus lost');
+  click($('[data-build-check=mission]'));assert(count()===2,'second check failed');
+  await changeRoute('#downloads','.skill-install');assert($('#skill-install-harness'),'harness guide not reachable');
+  await changeRoute('#build','.build-journey');assert(count()===2&&$('[data-build-check=mission]').checked&&$('[data-build-check=qualify]').checked,'progress not retained after route');
+  click($('[data-build-check=mission]'));assert(count()===1,'undo failed');
+  click($('#build-reset'));assert(count()===0&&!$$('[data-build-check]').some(el=>el.checked),'reset failed');
+  const links=$$('[data-build-stage=harness] .build-step-links a');assert(links.some(link=>link.getAttribute('href')==='#downloads'),'harness install route missing');
+  const source=$$('[data-build-stage=roles] a').find(link=>decodeURIComponent(link.getAttribute('href')).includes('organization-design/SKILL.md'));
+  click(source);await waitFor(()=>$('.skill-summary'));assert($('.skill-summary').innerText.includes('Purpose'),'source skill page inaccessible');
+  await changeRoute('#solve','.skill-finder');assert($('#skill-finder-title').textContent==='Solve a problem','solve title mismatch');
+  overflow();result.textContent+='\nPASS '+w+'×'+h;
+ }
+ result.textContent+='\nPASS '+checks+' assertions';result.dataset.status='pass';
+}catch(e){result.textContent+='\nFAIL after '+checks+' assertions: '+e.message;result.dataset.status='fail'}
+</script>

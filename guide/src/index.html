@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Learn to design, operate and govern teams of AI agents. An interactive engineering handbook and skills library."><title>Build Agentic Organizations</title><link rel="icon" type="image/svg+xml" href="brand.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="learning.css"><link rel="stylesheet" href="simulator.css"><link rel="stylesheet" href="skills-experience.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+ <a class="brand" href="#home"><img class="brandmark" src="brand.svg" alt="" width="44" height="44"><span class="wordmark">Build Agentic<strong>Organizations</strong></span></a>
+ <div class="mast-context"><span class="edition">FIELD HANDBOOK</span><span class="edition-divider"></span><span>Interactive edition</span></div>
+ <div class="mast-actions"><button type="button" class="quick-search-trigger" id="quick-search-open" aria-label="Search the handbook" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4" stroke-linecap="round"/></svg><span>Search handbook</span><kbd aria-hidden="true">Ctrl / ⌘ K</kbd></button><button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav"><span class="menu-icon" aria-hidden="true"></span><span>Contents</span><small id="current-section" aria-hidden="true">Overview</small></button></div>
+</header>
+<div id="nav-backdrop" hidden></div>
+<dialog id="quick-search" class="quick-search-dialog" aria-labelledby="quick-title">
+ <div class="quick-sticky"><div class="quick-search-head"><div><p class="eyebrow">Explore the complete guide</p><h2 id="quick-title">Search the handbook</h2></div><button id="quick-close" class="quick-close" type="button" aria-label="Close search">×</button></div>
+ <div class="quick-field"><label class="sr" for="quick-query">Search sections, skills and references</label><input id="quick-query" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="quick-results" placeholder="Search a topic, skill or phrase…" autocomplete="off"></div>
+ <p id="quick-status" class="quick-status" role="status"></p></div><div id="quick-results" role="listbox" aria-label="Search results"></div>
+ <div id="quick-empty" hidden><h3>No matching results</h3><p>Try a shorter phrase or search by a skill name, topic or path.</p><button class="secondary" id="quick-clear" type="button">Clear search</button></div>
+ <div class="quick-footer"><span>Use ↑ ↓ to select, Enter to open, Esc to close.</span><a href="#library">Browse the Knowledge Center</a></div>
+</dialog>
+<div class="site-shell">
+ <aside id="nav" class="site-nav" aria-label="Handbook contents"></aside>
+ <main id="main" tabindex="-1"><p class="loading">Opening the handbook…</p></main>
+</div>
+<footer><div class="foot-brand"><img src="brand.svg" alt="" width="42" height="42"><div><b>Build Agentic Organizations</b><p>Methodology, field practice and technical guidance.</p></div></div><nav aria-label="Footer"><a href="#doc/README.md">Handbook</a><a href="#doc/SOURCES.md">Sources</a><a href="#doc/LICENSE">License</a><a href="#contribute">Contribute</a><a href="https://github.com/SteCiu01/Build-Agentic-Organizations" target="_blank" rel="noopener">Source repository</a><p id="version"></p></nav></footer>
+<script type="module" src="app.js"></script>
+</body></html>
