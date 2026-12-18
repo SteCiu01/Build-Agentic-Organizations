@@ -12,7 +12,6 @@ The project has two complementary parts: the authoritative handbook and engineer
 - 15 general engineering skills and 12 GitHub Copilot harness-specific skills, with supporting reference files, examples and source attribution.
 - The fictional Web App Studio case study, with organization contracts, work-order and work-result examples, and six interactive request scenarios.
 - An interactive learning edition with foundations, architecture exploration, learning paths, decision exercises, a searchable knowledge center and downloadable skill packages.
-- A reproducible website build and synchronization process that keeps the interactive edition aligned with the authoritative repository.
 
 This is a starting point for a living project: I intend to keep improving the methodology and its learning experience as I gain more experience and as the agent ecosystem evolves. New harness contributions and constructive feedback are welcome.
 

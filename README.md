@@ -10,6 +10,14 @@ I read and re-read the engineering guidance of the main agent providers, and a g
 
 I keep the fundamentals harness-neutral and add precise, technical guidance where a specific runtime needs it. I started with the one I know best, the GitHub Copilot harness in VS Code. If you know Claude Code, Codex, Cursor or another harness well, I would love your [contribution](CONTRIBUTING.md).
 
+## Explore the interactive guide
+
+If you prefer to learn by exploring, the web edition brings the handbook to life. Follow the learning paths, watch the Web App Studio agents coordinate their work in the interactive simulator, and download the skills to build your own organization.
+
+[**Open the Interactive Guide →**](https://steciu01.github.io/Build-Agentic-Organizations/)
+
+![A 53-second walkthrough of the homepage, two case study scenarios and the learning experience](assets/site-tour.gif)
+
 ## Index
 
 1. [Where to start](#1-where-to-start)
@@ -40,7 +48,7 @@ I keep the fundamentals harness-neutral and add precise, technical guidance wher
 
 Every skill is a `SKILL.md` in the open [Agent Skills format](https://agentskills.io/specification). Read them like chapters, or copy the folders you want into your harness's skill location and let your agents use them while they help you build. The examples illustrate the principles; design the roles and grants for your own organization rather than importing a sample roster.
 
-The repository is the source of truth for the handbook, skills and examples. The Interactive Guide is its companion web edition; when there is a difference, use the repository version. The methodology is maintained on the main branch; the interactive edition is built from that source and published from the site branch of this repository.
+The repository is the source of truth for the handbook, skills and examples. The Interactive Guide is its companion web edition; when there is a difference, use the repository version.
 
 ## 2. What is an agentic organization?
 
