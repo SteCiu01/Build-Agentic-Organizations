@@ -16,4 +16,4 @@ The project has two complementary parts: the authoritative handbook and engineer
 
 This is a starting point for a living project: I intend to keep improving the methodology and its learning experience as I gain more experience and as the agent ecosystem evolves. New harness contributions and constructive feedback are welcome.
 
-The [authoritative repository](https://github.com/SteCiu01/Build-Agentic-Organizations) is the source of truth. The [interactive guide](https://steciu01.github.io/Build-Agentic-Organizations-Site/) is its companion web edition.
+The [authoritative repository](https://github.com/SteCiu01/Build-Agentic-Organizations) is the source of truth. The [interactive guide](https://steciu01.github.io/Build-Agentic-Organizations/) is its companion web edition.
