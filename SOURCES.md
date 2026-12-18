@@ -2,7 +2,7 @@
 
 These are the public references behind this repository, as of 16 December 2026. Documentation is living material: check the current page and your running version before relying on a mechanism.
 
-This is a reading list, not an endorsement. No provider named here reviewed or approved this repository. The sources ground the fundamentals. The six building blocks, the eight disciplines, the contract layers, the routes, the work order and result protocol and the approval tokens are my own engineering approach.
+This is a reading list, not an endorsement. Observations from real sessions are author-reported; private session logs and receipts are not included. Acceptance checks are reproducible recipes, not published test receipts. No provider named here reviewed or approved this repository. The sources ground the fundamentals. The six building blocks, the eight disciplines, the contract layers, the routes, the work order and result protocol and the approval tokens are my own engineering approach.
 
 ## Agent design and multi-agent systems
 

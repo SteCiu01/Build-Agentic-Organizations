@@ -32,7 +32,7 @@ The architecture carries over unchanged: roles, ownership, routes, the work orde
 | **Hooks** | PascalCase events, `tool_name` / `tool_input`, nested `hookSpecificOutput`, exit 2 blocks | camelCase events, `toolName` / `toolArgs`, top-level `permissionDecision`, errors deny, timeouts fall through | Rewrite configuration **and** scripts |
 | **Session tie** | Session ends with the editor window | Runs in the Agent Host, survives the window | Review anything that assumed the window |
 
-Agent fields the Copilot editor schema rejects: `handoffs`, `agents`, `argument-hint`, `advancedOptions`. Fields it accepts but VS Code does not forward to the runtime: `model-policy`, `mcp-servers`, `github`, `deferred-tool-loading`, `strict-tools-list`, `include-custom-instructions`.
+Do not rely on legacy `handoffs` for Copilot runtime routing: prefer explicit routes; optional legacy translation is not delegation enforcement. Other fields the Copilot editor schema rejects are `agents`, `argument-hint`, `advancedOptions`. Fields it accepts but VS Code does not forward to the runtime: `model-policy`, `mcp-servers`, `github`, `deferred-tool-loading`, `strict-tools-list`, `include-custom-instructions`.
 
 ## New things Copilot gives you
 

@@ -1,8 +1,8 @@
 # Case study: Web App Studio
 
-A small software studio designs, builds and maintains web applications for its clients. On a normal day it gets a question, two one-line fixes, a bug nobody can explain, a small feature, a large feature and a request to deploy.
+A small software studio designs, builds and maintains web applications for its clients. On a normal day it gets a question, a one-line fix, a bug nobody can explain, a small feature, a large feature and a request to deploy.
 
-This case study designs one agent organization that handles all of them well, and follows six real-looking requests through it: who wakes up, in what order, on which model, with which checks, and where the human has to decide. It applies the [general skills](../general-skills/README.md) end to end.
+This case study designs one agent organization that handles all of them well, and follows six representative fictional requests through it: who wakes up, in what order, on which model, with which checks, and where the human has to decide. It applies the [general skills](../general-skills/README.md) end to end.
 
 Three things to know before reading. The studio, its files and its requests are invented. This is a design: nothing here was run, and section 12 lists the tests that would turn it into a qualified organization. And the studio separates coordination from implementation strictly: its coordinator and its lead never write a product file. That is a choice made for this organization, where every file has a dedicated owner. A smaller team could let one agent coordinate and implement, as long as ownership stays unambiguous and independent review stays independent. The [organization-design](../general-skills/organization-design/SKILL.md) skill covers that case.
 
@@ -112,7 +112,7 @@ The roster never changes. What changes is how much of it a request wakes up.
 | "Let users invite teammates to a workspace." | Designed, with QA | 7 | 10 | Touches the access model, manages users, ends in a release |
 | "Deploy invitations to production." | Approval, then fast path | 2, plus the owner | 1 | A gated action |
 
-An agent that is not needed is never dispatched, so it costs nothing. The route is chosen from risk and from how objective the check is, never from the number of files. A shorter route skips coordination. It never skips an approval or a required review.
+An agent that is not needed is never dispatched, so it does not make a separate model request. The coordinator's own work still has a cost. The route is chosen from risk and from how objective the check is, never from the number of files. A shorter route skips coordination. It never skips an approval or a required review.
 
 ## 5. Small requests stay small
 
@@ -252,7 +252,7 @@ Eight habits carry the six requests above. Each maps to a general skill.
 | Habit | Seen in | Skill |
 | --- | --- | --- |
 | Ownership first: one writer per file | The coordinator not fixing the tooltip | [organization-design](../general-skills/organization-design/SKILL.md) |
-| The smallest route that fits | One agent for a question, seven for a release | [adaptive-orchestration](../general-skills/adaptive-orchestration/SKILL.md) |
+| The smallest route that fits | One agent for a question, seven for a full feature | [adaptive-orchestration](../general-skills/adaptive-orchestration/SKILL.md) |
 | Fixed messages, one reaction per status | The missing API decision | [inter-agent-communication](../general-skills/inter-agent-communication/SKILL.md) |
 | Tools match the role | A lead and a reviewer that can write only task state | [capability-and-tool-design](../general-skills/capability-and-tool-design/SKILL.md) |
 | The model follows the work | Routine for copy, high-assurance for review | [dynamic-model-routing](../general-skills/dynamic-model-routing/SKILL.md) |

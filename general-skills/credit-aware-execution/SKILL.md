@@ -5,7 +5,7 @@ description: Keep an agent organization affordable by measuring cost per accepte
 
 # Credit-aware execution
 
-Multi-agent work spends more than single-agent work, by design: every dispatched agent makes its own model requests and reads its own context. That is fine when the task is worth it. The discipline is to spend on purpose.
+Multi-agent work adds separate model requests and context for each dispatched agent. It may still reduce the total cost through better routing, parallel work or less rework. Measure the cost of the full accepted result rather than assuming it is higher or lower.
 
 ## The measure
 

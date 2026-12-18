@@ -46,7 +46,7 @@ If you prefer to learn by exploring, the web edition brings the handbook to life
 | See it all applied to one example | The **[case study](case-study/README.md)** |
 | Learn by exploring the handbook interactively | **[Interactive Guide](https://steciu01.github.io/Build-Agentic-Organizations/)**: explore the methodology, skills and Web App Studio case study in the web edition. |
 
-Every skill is a `SKILL.md` in the open [Agent Skills format](https://agentskills.io/specification). Read them like chapters, or copy the folders you want into your harness's skill location and let your agents use them while they help you build. The examples illustrate the principles; design the roles and grants for your own organization rather than importing a sample roster.
+Every skill is a `SKILL.md` in the open [Agent Skills format](https://agentskills.io/specification). The [skill downloads](https://steciu01.github.io/Build-Agentic-Organizations/#downloads) contain the selected skill directories and their own reference files. For cross-skill links, diagrams and case-study examples, keep the full repository layout or read them in the online guide. Read them like chapters, or copy the folders you want into your harness's skill location and let your agents use them while they help you build. The examples illustrate the principles; design the roles and grants for your own organization rather than importing a sample roster.
 
 The repository is the source of truth for the handbook, skills and examples. The Interactive Guide is its companion web edition; when there is a difference, use the repository version.
 
@@ -67,7 +67,7 @@ In my experience a separate role earns its place for one of four reasons: it nee
 | **Documented foundations** | What the providers publish: how agents, tools, instructions, skills, subagents, hooks and permissions work, and the patterns they recommend |
 | **Field practice** | What I had to add to make an organization hold together: contracts, explicit ownership, a message protocol, adaptive routes, approval tokens, qualification before use |
 
-The distinction matters, so the skills keep it visible. A pattern can be very useful without being something any harness implements for you, and a runtime behavior I observed last month is not a promise from its vendor. In the Copilot skills every statement is marked as documented or observed.
+The distinction matters, so the skills keep it visible. A pattern can be very useful without being something any harness implements for you, and a runtime behavior I observed on a particular version is not a promise from its vendor. The Copilot skills distinguish documented mechanisms from version-specific observations, simulated checks and illustrative examples.
 
 The full reading list, with what each source supports, is in [SOURCES.md](SOURCES.md).
 
@@ -195,7 +195,7 @@ Define acceptance before the work starts. Use scripts for anything objectively d
 | High | Independent QA, negative and integration tests |
 | Critical or release | Independent QA, a rollback path and a human decision |
 
-There is a second kind of quality: the organization itself. Do the routes, grants and approvals behave as designed, in the runtime you actually use? A definition file that looks right proves little. I qualify an organization on a ladder, from static lint through negative fixtures to real sessions and a clean install, and I label every claim as documented, observed or simulated.
+There is a second kind of quality: the organization itself. Do the routes, grants and approvals behave as designed, in the runtime you actually use? A definition file that looks right proves little. I qualify an organization on a ladder, from static lint through negative fixtures to real sessions and a clean install, and I distinguish documented mechanisms, observations, simulations and illustrative examples.
 
 Skills: [adaptive-quality-assurance](general-skills/adaptive-quality-assurance/SKILL.md) · [organization-validation](general-skills/organization-validation/SKILL.md)
 
@@ -228,6 +228,7 @@ To make this concrete, the case study designs an organization for a small softwa
 | --- | --- |
 | "How does onboarding work today?" | The coordinator answers. One agent. |
 | "The export tooltip is misleading." | The coordinator sends it straight to the UX/content specialist, on a routine model. |
+| "Checkout feels slow since yesterday. Why?" | Two independent investigations run in parallel; the coordinator then routes the fix. |
 | "Add a recent-activity widget." | The delivery lead sequences backend, then frontend. |
 | "Let users invite teammates." | The architect plans, the lead runs the plan, QA reviews. All seven agents. |
 | "Deploy it." | Nothing happens until the owner approves that build, for that environment. |

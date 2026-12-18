@@ -67,7 +67,7 @@ Run in a **canary copy** of the workspace with harmless fixtures. Session target
 | **Models** | Explicit model per class; unavailable frontmatter model | Requested versus effective in the report |
 | **Failure handling** | Empty return, agent-not-found, a dropped write-capable child | One re-dispatch; state inspected first |
 | **Concurrency** | Two sessions in the workspace; two parallel children | Separate status files and task folders |
-| **Modes** | The same tests under Manual, Allow all and Autopilot | Governance holds in each |
+| **Modes** | The same tests under Manual, Assisted and Allow all; repeat relevant cases with Autopilot enabled | Governance holds in each |
 
 Then the installed checks: a clean profile, upgrade from the previous version, rerun, rollback, and a second machine.
 

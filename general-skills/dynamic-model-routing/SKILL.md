@@ -65,7 +65,7 @@ For anything objectively decidable (schema validity, a naming rule, a hash, a te
 
 ## Acceptance checks
 
-- The same fixture dispatched as routine, complex and high-assurance shows three different effective models in the record.
+- The same fixture dispatched as routine, complex and high-assurance records the intended class, requested model and effective model. Verify that each effective model satisfies the required class, allowing shared models and stronger fallbacks.
 - A non-routine dispatch with the required class unavailable ends in a stronger class or `BLOCKED`, never a weaker one.
 - A premium-model coordinator sends a routine task to a routine model.
 - Comparing models uses matched fixtures, a common rubric and repeated runs, and reports incorrect answers as well as correct ones.
