@@ -36,7 +36,7 @@ I keep the fundamentals harness-neutral and add precise, technical guidance wher
 | Build it on GitHub Copilot in VS Code | **[GitHub Copilot skills](harness-specific-skills/github-copilot/README.md)**: 12 technical skills on how each principle actually works in the Copilot harness |
 | Move an existing organization from the old Local GitHub Copilot harness | The **[migration skill](harness-specific-skills/github-copilot/copilot-harness-migration/SKILL.md)** |
 | See it all applied to one example | The **[case study](case-study/README.md)** |
-| Learn by exploring the handbook interactively | **[Interactive Guide](https://build-agentic-organizations.stefano-ciurlia01.chatgpt.site/)**: explore the methodology, skills and Web App Studio case study in the web edition. |
+| Learn by exploring the handbook interactively | **[Interactive Guide](https://steciu01.github.io/Build-Agentic-Organizations-Site/)**: explore the methodology, skills and Web App Studio case study in the web edition. |
 
 Every skill is a `SKILL.md` in the open [Agent Skills format](https://agentskills.io/specification). Read them like chapters, or copy the folders you want into your harness's skill location and let your agents use them while they help you build. The examples illustrate the principles; design the roles and grants for your own organization rather than importing a sample roster.
 
