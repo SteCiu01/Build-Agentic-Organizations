@@ -1,6 +1,6 @@
 # Agent file example
 
-Two rendered files for the [Web App Studio case study](../../../../case-study/README.md): a coordinator a human can select, and a specialist that is only dispatched. Bodies are shortened; `[...]` marks where the generator inserts a full section.
+Two rendered files for the [Web App Studio case study](../../../../case-study/README.md): a coordinator a human can select, and a specialist that is only dispatched. Bodies are shortened; `[...]` marks where the generator inserts a full section. These are illustrative reference snippets, not complete `.agent.md` files, a seed roster or installation instructions. Names, IDs, model IDs, tool servers, skills and artifact paths are example values. Derive and generate the actual roles for the organization being built; do not copy this sample into an active agent directory. Verify every grant and referenced skill on the target harness.
 
 ## A selectable coordinator
 

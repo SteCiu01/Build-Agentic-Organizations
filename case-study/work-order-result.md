@@ -17,7 +17,7 @@ acceptance: email is validated before submission; success and failure states mat
 approvals granted: none
 model class: routine
 task folder: .agent-work/invitations/tasks/2026-12-16-invite-a41c
-context: WEB-01 accepted. API contract at design/invitations-api.md (revision 3). Branch feature/invitations.
+context: scratch is confined to the named order within the task folder; retain evidence. No deletion approval is granted. WEB-01 accepted. API contract at design/invitations-api.md (revision 3). Branch feature/invitations.
 ```
 
 ## 2. The frontend engineer returns a question, not a guess
@@ -32,7 +32,7 @@ changed: apps/web/invitations.tsx (draft: dialog, validation, success and generi
 validation: type check PASS; browser tests NOT RUN (the pending-invitation state is undefined)
 evidence: .agent-work/invitations/tasks/2026-12-16-invite-a41c/frontend-typecheck.out.txt
 risks: none
-housekeeping: evidence kept in the task folder; no temporary files left
+housekeeping: draft and type-check evidence kept; no disposable files produced; task remains open for resume
 request: design/invitations-api.md does not define the response to POST /workspace/invitations when an invitation for the same email is already pending. Owner: backend-engineer.
 ```
 
@@ -82,7 +82,7 @@ changed: apps/web/invitations.tsx, tests/web/invitations.test.ts
 validation: browser tests PASS (14 of 14), type check PASS
 evidence: .agent-work/invitations/tasks/2026-12-16-invite-a41c/frontend-tests.out.txt
 risks: none
-housekeeping: evidence kept; no temporary files left
+housekeeping: browser and type-check evidence kept at the named path; owned test process stopped; no disposable files produced
 request: none
 ```
 
@@ -98,8 +98,8 @@ changed: none (report written to the task folder)
 validation: reviewed WEB-01 to WEB-03 evidence; re-ran server and browser suites on build 1.4.0+9c4e1b7 in a separate checkout; ran the expiry and duplicate-invitation scenarios
 evidence: .agent-work/invitations/tasks/2026-12-16-invite-a41c/qa-report.md
 risks: invitation emails are not rate-limited
-housekeeping: evidence kept
-request: none
+housekeeping: verdict kept at the named path; test process stopped; separate checkout retained pending scoped disposal approval
+request: none (maintenance follow-up recorded separately; no release or deletion authorized)
 payload:
   VERDICT: ACCEPT WITH RISKS
   checked: apps/server/invitations.ts -> server suite, expiry scenario -> PASS; apps/web/invitations.tsx -> browser suite -> PASS; content/invitations.md -> matches final dialog

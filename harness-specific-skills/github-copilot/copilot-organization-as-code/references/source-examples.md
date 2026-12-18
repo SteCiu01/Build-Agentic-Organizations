@@ -1,6 +1,6 @@
 # Source examples
 
-Minimal, illustrative shapes for the authored sources. Field names are a suggestion; what matters is that the generator and the validator read the same data.
+Minimal, illustrative shapes for the authored sources. Field names are a suggestion; what matters is that the generator and the validator read the same data. This is a partial Web App Studio-inspired example, with placeholder role names, skill names, tools and model IDs; it is not a complete or deployable configuration. Derive all roles and policies from the target organization's needs instead of copying this roster.
 
 ## `organization.json` (two roles)
 

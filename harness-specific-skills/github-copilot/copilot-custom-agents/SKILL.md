@@ -102,7 +102,7 @@ When the agent is selected, its body is added after the custom instructions and 
 
 Do not use Local references such as `#file:` or `#tool:` in a Copilot agent body. Use ordinary Markdown links and the `tools` field. GitHub documents a 30,000-character limit for the prompt of a custom agent in its own surfaces; large generated bodies worked in VS Code, but keep the embedded contract tight because every dispatch pays for it.
 
-A complete rendered example is in [references/agent-file-example.md](references/agent-file-example.md).
+Two shortened rendered examples are in [references/agent-file-example.md](references/agent-file-example.md). They illustrate the synthetic Web App Studio and are not installable agent definitions or a required roster. When using this skill to build an organization, derive its roles, ownership, tool grants, routes, model classes, skills and file locations from that organization's own requirements and available runtime. Do not create Studio roles or copy its names, paths, policy, permissions or placeholder skills unless they actually belong to the requested design. Generate and qualify the resulting definitions; see [copilot-organization-as-code](../copilot-organization-as-code/SKILL.md).
 
 ## Checks
 

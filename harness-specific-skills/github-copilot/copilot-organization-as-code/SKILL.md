@@ -42,7 +42,7 @@ Everything authored lives in one folder beside the generated agents. A layout th
 .mcp.json                      managed MCP servers
 ```
 
-A starter roster entry and a policy excerpt are in [references/source-examples.md](references/source-examples.md).
+Illustrative roster entries and policy excerpts are in [references/source-examples.md](references/source-examples.md). They describe a partial sample, not the mandatory roles or installable configuration. Author the target organization's own inventory and resolve its actual integrations. Put the working-files root, task ownership, retention and authorized cleanup policy in the authored organization configuration; resolve local paths at install time and embed the binding hygiene rules in every generated agent. See [shared-workspace-hygiene](../../../general-skills/shared-workspace-hygiene/SKILL.md).
 
 ## What the generator does
 

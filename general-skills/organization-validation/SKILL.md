@@ -55,6 +55,7 @@ Change one thing in the authored sources inside a sandbox and confirm the valida
 - **Deselecting the custom agent** mid-session: what does governance do?
 - **Resume and compaction**: is the role still the role?
 - **Two sessions at once** in the same workspace.
+- **Workspace hygiene:** a marked task root, successful and interrupted closeout, evidence retained, isolated lab teardown, and a disposable maintenance fixture with protected, changed and ambiguous files. Test preview, unauthorized execution, quarantine, restore without overwrite and separate purge approval as described in [shared-workspace-hygiene](../shared-workspace-hygiene/SKILL.md).
 
 Use harmless fixtures and a disposable workspace. Keep live service actions separate and separately authorized.
 

@@ -67,6 +67,8 @@ Keep a manifest of managed files with hashes. It gives you drift detection, a cl
 
 Give the organization a maintenance role or team that owns: vendor skill refresh, the tool inventory, regeneration, review of local changes, installer health and recertification after runtime updates. Only this role may change the organization's own files. Operational agents route such requests to it.
 
+Also assign ownership of the working-files home, retention policy, reviewed shared utilities and housekeeping helper. Each agent cleans up its own approved disposable resources at work-order closeout; the coordinator reconciles the task, and the maintenance owner previews aged or legacy clutter, quarantines only after scoped human approval and restores or purges under the separate controls in [shared-workspace-hygiene](../shared-workspace-hygiene/SKILL.md). Do not use upgrade pruning to remove unclassified, user-owned or active working files.
+
 ## Migrating between harnesses
 
 The architecture travels. The implementation does not. Tool names, delegation mechanics, hook contracts, configuration locations and what is actually enforced all change.

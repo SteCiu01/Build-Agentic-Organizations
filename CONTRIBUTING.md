@@ -75,6 +75,7 @@ If your change alters something a figure shows, such as the number of skills, a 
 ## Before you open a pull request
 
 - Links work, including the relative ones.
+- If a change affects the handbook, skills, references, figures or case study, identify the corresponding Interactive Guide content and downloads that need updating. The repository is authoritative; the web edition is maintained from it, not edited as a competing source. The site maintainer validates the corresponding update before publication.
 - A new or renamed skill is listed in its catalog README, and the counts on the cover and in the READMEs still match.
 - Nothing identifies a company, a project or a person.
 - You have the right to share what you are submitting, and it carries no third-party content under an incompatible license.

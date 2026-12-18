@@ -33,7 +33,8 @@ Keep it to the rules that must hold everywhere. A proven set:
 8. **Escalation preserves work.** Finish what is safely yours, keep it, return the remainder.
 9. **Evidence and honesty.** Validate every change. Never claim a check you did not run.
 10. **Secrets.** Never print, log or write a credential.
-11. **Contract check.** Asked for a contract check, an agent reports the contract and role revisions it is running, so you can prove what a child actually loaded.
+11. **Workspace hygiene.** Use the assigned working-files root and order-specific paths. Before each result, close owned resources, preserve evidence and resume state, and report authorized cleanup or remaining work. The root reconciles task closure; maintenance follows a separately approved plan. See [shared-workspace-hygiene](../shared-workspace-hygiene/SKILL.md).
+12. **Contract check.** Asked for a contract check, an agent reports the contract and role revisions it is running, so you can prove what a child actually loaded.
 
 ## Why the contract is embedded, not referenced
 

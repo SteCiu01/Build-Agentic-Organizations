@@ -55,7 +55,7 @@ Each skill says which of its statements are **documented** by Microsoft or GitHu
 | **Documented** | The provider pages listed under Sources in each skill | Read the current page |
 | **Observed** | Real editor sessions on the versions under Compatibility, during the qualification of an organization of more than fifty agents: native and nested delegation, routing and escalation, explicit model selection with effective-model verification, generated agent definitions with embedded contracts, exact tool grants, native MCP configuration and owner-controlled folder trust, governance hooks and root identity, approval requests with provenance checks, session readiness and recovery | The numbered **Checks** at the end of each skill, run in a disposable workspace with harmless fixtures |
 | **Simulated** | Offline runs with synthetic input: hook scripts fed recorded or hand-written events, generators and validators run against fixtures | The offline step in each skill's test section |
-| **Illustrative** | The reference files: source shapes, rendered agent files, the hook policy and skeleton, and everything about the Web App Studio | Not evidence. Adapt, then qualify. |
+| **Illustrative** | The reference files: source shapes, rendered agent files, the hook policy and skeleton, and everything about the Web App Studio (examples to adapt, not a roster or ready-to-install definitions) | Not evidence. Adapt, then qualify. |
 
 Observations are stated as behavior to reproduce with the Checks in each skill. Where an observation contradicts or goes beyond the documentation, the skill says so next to it. Nothing here claims that a behavior holds on a version it was not seen on.
 

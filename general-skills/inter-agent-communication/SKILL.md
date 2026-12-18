@@ -37,7 +37,7 @@ changed: <files or objects, or none>
 validation: <what was run and the outcome>
 evidence: <paths, hashes, command output or ids that prove it>
 risks: <or none>
-housekeeping: <temporary files removed | evidence kept and where | none>
+housekeeping: <owned resources closed and authorized scratch removed; evidence/resume paths kept; pending cleanup and reason | none>
 request: <exact approval, missing input, capability, escalation target or correct owner>
 payload: <a plan or a verdict, verbatim, when the role produces one>
 ```
@@ -101,7 +101,7 @@ When the answer arrives, the root re-dispatches **the same agent** with the appr
 
 - Pass every relevant result down as `context`. Rediscovery is the most common waste.
 - Keep a short ledger in your replies: request, route, agents and models dispatched, artifacts changed, evidence, approvals, open items. Reuse it for follow-ups and never ask for the same approval twice.
-- A result is a claim until reconciled with its evidence.
+- A result is a claim until reconciled with its evidence. Reconcile its housekeeping entry too: protect evidence and active or suspended tasks, record outstanding cleanup, then close the task when safe. See [shared-workspace-hygiene](../shared-workspace-hygiene/SKILL.md).
 - Keep reviewer findings somewhere durable. A finding that exists only in a past chat turn cannot be reassessed at the next review.
 
 ## Pitfalls seen in practice

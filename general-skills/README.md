@@ -24,7 +24,7 @@ Existing organization with a problem: go to the symptom.
 | Reviews are skipped, or applied to everything | [adaptive-quality-assurance](adaptive-quality-assurance/SKILL.md) |
 | You need to prove the organization itself behaves as designed | [organization-validation](organization-validation/SKILL.md) |
 | You cannot reconstruct who did what, or failures are explained without evidence | [observability-and-incident-handling](observability-and-incident-handling/SKILL.md) |
-| Agents share one terminal and one folder, and it shows | [shared-workspace-hygiene](shared-workspace-hygiene/SKILL.md) |
+| Agents scatter working files, leave test resources behind, or collide in a shared workspace | [shared-workspace-hygiene](shared-workspace-hygiene/SKILL.md) |
 | You are shipping, upgrading or migrating the organization | [organization-lifecycle](organization-lifecycle/SKILL.md) |
 
 ## The catalog by discipline
@@ -45,7 +45,7 @@ Existing organization with a problem: go to the symptom.
 | **Quality and evaluation** | [adaptive-quality-assurance](adaptive-quality-assurance/SKILL.md) | Assurance by risk, the independent reviewer, verdicts and remediation |
 | | [organization-validation](organization-validation/SKILL.md) | Evidence labels, a six-rung test ladder, negative fixtures, recertification |
 | **Lifecycle management** | [organization-lifecycle](organization-lifecycle/SKILL.md) | Six stages, startup and recovery, file ownership, upgrade, migration |
-| | [shared-workspace-hygiene](shared-workspace-hygiene/SKILL.md) | Task folders, shared terminal rules, concurrent sessions, cleanup |
+| | [shared-workspace-hygiene](shared-workspace-hygiene/SKILL.md) | Working-files layout, per-agent closeout, retained evidence, shared resources and safe maintenance |
 
 ## How the skills are written
 

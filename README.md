@@ -36,9 +36,11 @@ I keep the fundamentals harness-neutral and add precise, technical guidance wher
 | Build it on GitHub Copilot in VS Code | **[GitHub Copilot skills](harness-specific-skills/github-copilot/README.md)**: 12 technical skills on how each principle actually works in the Copilot harness |
 | Move an existing organization from the old Local GitHub Copilot harness | The **[migration skill](harness-specific-skills/github-copilot/copilot-harness-migration/SKILL.md)** |
 | See it all applied to one example | The **[case study](case-study/README.md)** |
-| *n1 Browse all of this as one interactive page | Build it from **[html-page](html-page/README.md)**: handbook, skills, a case study simulator and search in a single HTML file |
+| Learn by exploring the handbook interactively | **[Interactive Guide](https://build-agentic-organizations.stefano-ciurlia01.chatgpt.site/)**: explore the methodology, skills and Web App Studio case study in the web edition. |
 
-Every skill is a `SKILL.md` in the open [Agent Skills format](https://agentskills.io/specification). Read them like chapters, or copy the folders you want into your harness's skill location and let your agents use them while they help you build.
+Every skill is a `SKILL.md` in the open [Agent Skills format](https://agentskills.io/specification). Read them like chapters, or copy the folders you want into your harness's skill location and let your agents use them while they help you build. The examples illustrate the principles; design the roles and grants for your own organization rather than importing a sample roster.
+
+The repository is the source of truth for the handbook, skills and examples. The Interactive Guide is its companion web edition; when there is a difference, use the repository version. The web edition is updated separately after source changes.
 
 ## 2. What is an agentic organization?
 
@@ -198,7 +200,8 @@ Treat the organization like a product. Take a baseline, design the change, build
 Day to day, a few habits carry most of the weight:
 
 - **One readiness check per session**, then work. What is on disk is not always what is loaded.
-- **A task folder** for working files, so they do not spread across the workspace.
+- **A working-files home** for agent artifacts, either an ignored workspace directory or a dedicated local directory outside the repository. Each request gets a marked task folder; durable evidence and reusable tools are kept separately from scratch files.
+- **Clean up after every work order.** Each agent closes the processes and disposable resources it created, removes only explicitly authorized temporary files, preserves evidence and handoff material, and reports what remains. The coordinator reconciles and closes the task; an assigned maintenance owner handles preview, quarantine, restore and approved purge of old files. See [shared workspace hygiene](general-skills/shared-workspace-hygiene/SKILL.md).
 - **A ledger** kept by the coordinator: what was asked, who did what, on which model, with which evidence and approvals.
 - **Honest incidents.** If a file changed unexpectedly, an agent stops, checks its own actions first, and reports the cause only when the evidence shows it.
 - **One shared terminal is a shared resource.** Many collisions between agents happen there.
