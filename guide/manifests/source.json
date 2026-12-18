@@ -1,8 +1,8 @@
 {
   "files": {
     "CHANGELOG.md": {
-      "bytes": 1761,
-      "sha256": "a677903e41d9c1b59664277de95c227fa7d2fbc7f660dd9f8eaa6d9ad9486802"
+      "bytes": 1624,
+      "sha256": "11bb52344edfa6ee3718368ece784fe23202ebc35d36aad4f8ef3551feebc16d"
     },
     "CONTRIBUTING.md": {
       "bytes": 5938,
@@ -13,8 +13,8 @@
       "sha256": "0644e04cfac76e5fdbda6bba8567fcbaf17d661c65cb6a8a9e8bb433ff17568a"
     },
     "README.md": {
-      "bytes": 23413,
-      "sha256": "039ce0d42749c865398d76ed52bcc01cdd4f10e973b285ebea95cabbab51a501"
+      "bytes": 23765,
+      "sha256": "e647da1c8af65751351ff60f352cc3c9cee4f1053ad78944a75777d3dddbb246"
     },
     "SOURCES.md": {
       "bytes": 6855,
@@ -180,6 +180,10 @@
       "bytes": 218197,
       "sha256": "5b76834423728a9fbf5c7954cefa2f24d4a0323e35bf3e2c8a054616f89a70c0"
     },
+    "assets/site-tour.gif": {
+      "bytes": 2252034,
+      "sha256": "4df7c2bd1b35fd4d7b9652bbaed02dc15ff1cfe6d8725b33789278c70879e349"
+    },
     "case-study/README.md": {
       "bytes": 27333,
       "sha256": "f1d673a090469c412f37463d63ab9459a7f71feb9a2a0166ad45fb5f5e96be3f"
@@ -329,5 +333,5 @@
       "sha256": "0ced3357b7e260021887f9592fa98cb32415894f672df18234c8af4dbe0673fb"
     }
   },
-  "revision": "dab974963d6630574914da9757f5c0b18bba516ea470c2a3e30a720d5643c875"
+  "revision": "b28bb69fbe54f7246e9e9f40d36a209e7ae7b0d36292b9b137bd3bf953e9d7af"
 }

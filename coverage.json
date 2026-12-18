@@ -5,7 +5,7 @@
     "download_membership": [],
     "path": "CHANGELOG.md",
     "section": "#doc/CHANGELOG.md",
-    "sha256": "a677903e41d9c1b59664277de95c227fa7d2fbc7f660dd9f8eaa6d9ad9486802",
+    "sha256": "11bb52344edfa6ee3718368ece784fe23202ebc35d36aad4f8ef3551feebc16d",
     "validation": "complete source represented"
   },
   {
@@ -63,7 +63,7 @@
     "download_membership": [],
     "path": "README.md",
     "section": "#doc/README.md",
-    "sha256": "039ce0d42749c865398d76ed52bcc01cdd4f10e973b285ebea95cabbab51a501",
+    "sha256": "e647da1c8af65751351ff60f352cc3c9cee4f1053ad78944a75777d3dddbb246",
     "validation": "complete source represented"
   },
   {
@@ -434,6 +434,15 @@
     "section": "media/assets/routing.png",
     "sha256": "5b76834423728a9fbf5c7954cefa2f24d4a0323e35bf3e2c8a054616f89a70c0",
     "validation": "byte-identical native illustration"
+  },
+  {
+    "category": "Illustrations",
+    "complete": true,
+    "download_membership": [],
+    "path": "assets/site-tour.gif",
+    "section": "https://github.com/SteCiu01/Build-Agentic-Organizations/blob/b28bb69fbe54f7246e9e9f40d36a209e7ae7b0d36292b9b137bd3bf953e9d7af/assets/site-tour.gif",
+    "sha256": "4df7c2bd1b35fd4d7b9652bbaed02dc15ff1cfe6d8725b33789278c70879e349",
+    "validation": "repository-only demo linked at exact source revision"
   },
   {
     "category": "Case study",

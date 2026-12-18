@@ -1,12 +1,12 @@
 {
   "artifact_hashes": {
-    "app.c1beafa5e35c05b1.js": "c1beafa5e35c05b13b1bf92f5aaac75a37088c898c1b41aa1ff25522b2c29e5b",
-    "app.js": "c1beafa5e35c05b13b1bf92f5aaac75a37088c898c1b41aa1ff25522b2c29e5b",
+    "app.a39f24a623708d6c.js": "a39f24a623708d6cf1e28096e25dc8cdc764b4b70420945efdc8601380f29381",
+    "app.js": "a39f24a623708d6cf1e28096e25dc8cdc764b4b70420945efdc8601380f29381",
     "brand.00d3d994a975597e.svg": "00d3d994a975597e8a163370c6950abb3bb2346c8cd8a883f8e1204163cfccc3",
     "brand.svg": "00d3d994a975597e8a163370c6950abb3bb2346c8cd8a883f8e1204163cfccc3",
-    "coverage.json": "dd036920edf641a5e30e3bd713b63cde21cbedeabd01d57e09acdb2253dea647",
-    "data.93b8ff8ebfc54d16.json": "93b8ff8ebfc54d16171bb718ff9a61e87d0fa070414504a231a0927968ddad44",
-    "data.json": "93b8ff8ebfc54d16171bb718ff9a61e87d0fa070414504a231a0927968ddad44",
+    "coverage.json": "0ca0783fec3e63b7c3f2ed7eaf3b388e544f0a87e388fe46d90f777f4af5bad9",
+    "data.7e6c2396742eec71.json": "7e6c2396742eec714b5c5cd391d1cacb612410fdf251ae78e747f3493bf9e1ff",
+    "data.json": "7e6c2396742eec714b5c5cd391d1cacb612410fdf251ae78e747f3493bf9e1ff",
     "downloads/all-skills.zip": "2bf51b0688b01d076080c15b564abfce7d0d73abc0414f94fd96538fba2d50cd",
     "downloads/general-skills.zip": "7aa1deae4d2401d3a5d164f4477b7864d04beb32e68cbd282c7586922e05fdd7",
     "downloads/harness-specific-skills--github-copilot.zip": "529f9c38ab99e69f3f2056754cf16b959f27c88219d515fc2cc20be6607f01c6",
@@ -64,8 +64,8 @@
     "downloads/skill-harness-specific-skills--github-copilot--copilot-organization-as-code.zip": "daab049666b377a1ebe5a38e39aed5cb6b596aa47f957e19b10bed0bcb2e7e84",
     "downloads/skill-harness-specific-skills--github-copilot--copilot-session-qualification.zip": "fc3933f84df1840f5853f4c9ec7e94a60a35c8428121f7398b11f404c1c38d69",
     "downloads/skill-harness-specific-skills--github-copilot--copilot-skills-and-knowledge.zip": "c64efe30bd2ef9c616318fc217e4db6bd2e3cc784364e458c86c565a34d36abd",
-    "index.e50eb8ed6e118b57.html": "e50eb8ed6e118b578a28dd89da87058a9336593fb9521b56eab2ccf6ea259fbb",
-    "index.html": "e50eb8ed6e118b578a28dd89da87058a9336593fb9521b56eab2ccf6ea259fbb",
+    "index.d4b83cc990d4e9db.html": "d4b83cc990d4e9db081b3716315a57945336b2745671ab3ddede459a45a1446d",
+    "index.html": "d4b83cc990d4e9db081b3716315a57945336b2745671ab3ddede459a45a1446d",
     "learning.877d0b5a7ce0276e.css": "877d0b5a7ce0276e905a0922e3e2cbb4f89564600b110ea1b0186d091df60579",
     "learning.8e447f2d9bc92f65.js": "8e447f2d9bc92f6552d3915bccd4f0e83c237a38918dc56c1274742548809c41",
     "learning.css": "877d0b5a7ce0276e905a0922e3e2cbb4f89564600b110ea1b0186d091df60579",
@@ -99,6 +99,6 @@
     "style.cd78944ba96472e5.css": "cd78944ba96472e5722f658440d89dabab455fcf25a48384f13e0e5d5ecd4744",
     "style.css": "cd78944ba96472e5722f658440d89dabab455fcf25a48384f13e0e5d5ecd4744"
   },
-  "build_id": "e3e87e904a95ef99eb534fd95e07c0e8f8b86cc7e42158cc9a8528c23b5ed1a6",
-  "source_revision": "dab974963d6630574914da9757f5c0b18bba516ea470c2a3e30a720d5643c875"
+  "build_id": "2bed9b15083d8e6b018038b236db54b00ceca04cb16433f57c0ef0055da3ee42",
+  "source_revision": "b28bb69fbe54f7246e9e9f40d36a209e7ae7b0d36292b9b137bd3bf953e9d7af"
 }

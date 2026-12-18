@@ -9,14 +9,14 @@ with tempfile.TemporaryDirectory(dir=ROOT/'tests') as td:
  def stamp(rev):
   dump(manifest,{'revision':rev,'files':{p.relative_to(source).as_posix():{'sha256':sha(p.read_bytes())} for p in source.rglob('*') if p.is_file()}})
  def run(rev):stamp(rev);build(source,manifest,out);validate(out,source,manifest);return json.loads((out/'data.json').read_text())
- first=run('fixture-1');p=source/'general-skills/fixture-new/SKILL.md';p.parent.mkdir();p.write_text('# Fixture skill\n\nunique search marker')
+ first=run('fixture-1');tour=source/'assets/site-tour.gif';p=source/'general-skills/fixture-new/SKILL.md';p.parent.mkdir();p.write_text('# Fixture skill\n\nunique search marker')
  q=p.parent/'references'/'ref.md';q.parent.mkdir();q.write_text('# New reference')
  z=source/'harness-specific-skills/fake-harness/new-skill/SKILL.md';z.parent.mkdir(parents=True);z.write_text('# Another harness skill')
  try:build(source,manifest,out)
  except ValueError:pass
  else:raise AssertionError('stale inventory accepted')
  x=run('fixture-2');assert x['counts']['skills']==first['counts']['skills']+2;assert any('unique search marker' in d['search'] for d in x['docs']);assert any('fake-harness' in d['path'] for d in x['downloads'])
- p.write_text('# Fixture skill\n\nchanged search marker');q.write_text('# Ref changed');(source/'README.md').write_text('# Updated architecture\n\nA changed explanation')
+ p.write_text('# Fixture skill\n\nchanged search marker');q.write_text('# Ref changed');tour.unlink(missing_ok=True);(source/'README.md').write_text('# Updated architecture\n\nA changed explanation')
  try:build(source,manifest,out)
  except ValueError:pass
  else:raise AssertionError('stale contents accepted')

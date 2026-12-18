@@ -13,6 +13,7 @@ if not all(allowed(x) for x in paths):raise SystemExit('New path requires public
 old=json.loads((ROOT/'manifests/source.json').read_text()) if (ROOT/'manifests/source.json').exists() else {}
 if old.get('revision')!=rev and not a.accept_semantic_review:raise SystemExit('Review conceptual changes, diagrams, exercises and simulations before accepting this revision.')
 target=ROOT/'content/source'
+target.parent.mkdir(parents=True,exist_ok=True)
 with tempfile.TemporaryDirectory(dir=ROOT/'content') as td:
     t=Path(td)/'source';t.mkdir();files={}
     for path in paths:

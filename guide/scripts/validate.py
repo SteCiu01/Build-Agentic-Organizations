@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Verify complete source, coverage, archive membership, release hash and referential integrity."""
-from build import ROOT,sha,allowed
+from build import ROOT,sha,allowed,REPOSITORY_TOUR,tour_url
 import json,zipfile,posixpath,re
 from pathlib import Path
 from lxml import html
@@ -10,7 +10,11 @@ def validate(out,source,manifest):
     assert data['revision']==rel['source_revision']==m['revision']
     assert {x['path'] for x in cov}==set(files) and len(cov)==len(files)
     assert all(x['complete'] and x['sha256']==files[x['path']]['sha256'] for x in cov)
-    assert {x['path'] for x in data['docs']}=={p for p in files if not p.endswith('.png')}
+    assert {x['path'] for x in data['docs']}=={p for p in files if not p.endswith('.png') and p != REPOSITORY_TOUR}
+    if REPOSITORY_TOUR in files:
+        assert next(x for x in cov if x['path']==REPOSITORY_TOUR)['section']==tour_url(m['revision'])
+        assert not (out/'media'/REPOSITORY_TOUR).exists()
+        assert tour_url(m['revision']) in next(x for x in data['docs'] if x['path']=='README.md')['html']
     assert all(sha((source/p).read_bytes())==v['sha256'] for p,v in files.items())
     actual={p.relative_to(out).as_posix():sha(p.read_bytes()) for p in out.rglob('*') if p.is_file() and p.name!='release.json'}
     assert actual==rel['artifact_hashes'] and sha(json.dumps(actual,sort_keys=True).encode())==rel['build_id']

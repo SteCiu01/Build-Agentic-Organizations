@@ -7,10 +7,14 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 from lxml import html as lx
 ROOT=Path(__file__).resolve().parents[1]
+# A repository visitor's promotional walkthrough is redundant inside the guide itself.
+REPOSITORY_TOUR='assets/site-tour.gif'
+REPOSITORY='https://github.com/SteCiu01/Build-Agentic-Organizations'
+def tour_url(rev): return REPOSITORY+'/blob/'+rev+'/'+REPOSITORY_TOUR
 def sha(b): return hashlib.sha256(b).hexdigest()
 def dump(path,obj): path.parent.mkdir(parents=True,exist_ok=True); path.write_text(json.dumps(obj,ensure_ascii=False,indent=2,sort_keys=True)+'\n',encoding='utf-8')
 def allowed(p):
-    return p in ('README.md','SOURCES.md','CONTRIBUTING.md','LICENSE','CHANGELOG.md') or (p.startswith(('general-skills/','harness-specific-skills/','case-study/','assets/')) and Path(p).suffix.lower() in ('.md','.json','.png','.html','.css','.js','.ps1'))
+    return p == REPOSITORY_TOUR or p in ('README.md','SOURCES.md','CONTRIBUTING.md','LICENSE','CHANGELOG.md') or (p.startswith(('general-skills/','harness-specific-skills/','case-study/','assets/')) and Path(p).suffix.lower() in ('.md','.json','.png','.html','.css','.js','.ps1'))
 def docurl(p,fragment=''): return '#doc/'+quote(p,safe='')+('!'+quote(fragment,safe='') if fragment else '')
 def fingerprint_runtime_assets(out):
     # Physical immutable names prevent query-insensitive CDN caches from
@@ -54,6 +58,8 @@ def build(source,manifest,out):
         docs=[];coverage=[];broken=[]
         for p in sorted(files):
             b=(source/p).read_bytes(); category='General' if p.startswith('general-skills/') else ('Harness' if p.startswith('harness-specific-skills/') else ('Case study' if p.startswith('case-study/') else ('Illustrations' if p.startswith('assets/') else 'Handbook')))
+            if p == REPOSITORY_TOUR:
+                coverage.append(dict(path=p,category=category,sha256=sha(b),section=tour_url(rev),complete=True,validation='repository-only demo linked at exact source revision'));continue
             if p.endswith('.png'):
                 coverage.append(dict(path=p,category=category,sha256=sha(b),section='media/'+p,complete=True,validation='byte-identical native illustration'));continue
             raw=b.decode('utf-8-sig')
@@ -67,6 +73,10 @@ def build(source,manifest,out):
                         elif attr=='href': e.set('rel','noopener noreferrer'); e.set('target','_blank')
                         continue
                     target=posixpath.normpath(posixpath.join(posixpath.dirname(p),unquote(s.path))) if s.path else p
+                    if target == REPOSITORY_TOUR and target in files:
+                        if attr=='src':
+                            label=e.get('alt','View repository walkthrough');e.tag='a';e.attrib.clear();e.text=label+' (repository walkthrough)'
+                        e.set('href',tour_url(rev));e.set('rel','noopener noreferrer');e.set('target','_blank');continue
                     if target in files:
                         e.set(attr,'media/'+quote(target) if target.endswith('.png') else docurl(target,s.fragment))
                     elif any(x.startswith(target.rstrip('/')+'/') for x in files):
