@@ -64,7 +64,7 @@ MCP tools that need a token are marked in the capability catalog (`token`, `targ
 | `runtimeQualification` | **No** | You add the version check and the `RECERTIFY` notice |
 | `modes`, `limitations` | No. Documentation kept beside the rules. | - |
 
-The skill also describes an engineering window, a guard on the runtime's user configuration and a deny rule for the installer script. None of them is in this skeleton.
+The skill also describes a route guard, an engineering window, a guard on the runtime's user configuration and a deny rule for the installer script. None of them is in this skeleton.
 
 ## Script skeleton
 

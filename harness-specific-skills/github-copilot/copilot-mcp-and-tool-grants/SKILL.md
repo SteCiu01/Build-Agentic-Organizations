@@ -84,13 +84,14 @@ State plainly in your documentation what the grants do not restrict.
 
 ## Trust
 
-The Copilot runtime loaded workspace `.mcp.json` only for a folder in its own list of trusted folders. Editor workspace trust did not set it, and the CLI's interactive prompt did not appear while an editor window held the folder. *(observed)*
+The Copilot runtime keeps permanently trusted folders in the `trustedFolders` array of `config.json` in the Copilot home (`~/.copilot/`, or `COPILOT_HOME`). Trusting a folder trusts everything below it. *(documented)* It loaded workspace `.mcp.json` only for a folder in that list. Editor workspace trust did not set it, and the CLI's interactive prompt did not appear while an editor window held the folder. *(observed)*
 
-- Trust **exactly the workspace root**. A trusted parent folder trusts everything below it, including new worktrees.
-- Granting trust is an **owner action from an interactive terminal**, confirmed by typing. A helper script can do it through the runtime's own interface, and should refuse redirected input and any process started by an agent.
+- Trust **exactly the workspace root**. A trusted parent folder trusts everything below it, including new worktrees. A helper should refuse a drive root, a profile or system folder, and the Copilot home or any folder that contains it.
+- Granting trust is an **owner action from an interactive terminal**, confirmed by typing. A helper script adds exactly the root to `trustedFolders` as one in-place entry. It keeps comments and every other setting, refuses a malformed file, guards against concurrent writers, keeps a backup beside the file and reads it back. It refuses redirected input and any process started by an agent. Do not grant through an undocumented runtime interface.
+- `config.json` is managed by the running runtime, which can overwrite a concurrent change. The owner closes every VS Code window and Copilot CLI session first, grants, then reopens the workspace and starts a new session. The helper refuses while a runtime is running. *(observed)*
 - Agents may run the helper in check mode only. Deny, in governance, agent writes to the runtime's user configuration and any command that sets an allow-all or trust option.
+- Test the helper against isolated, synthetic Copilot homes (`COPILOT_HOME` pointed at a disposable folder), never against the real configuration.
 - The session status reports whether the folder is trusted and whether each managed server is applied.
-- After a grant, restart the application once so the Agent Host reloads its configuration.
 
 ## Sign-in and connections
 
@@ -126,7 +127,7 @@ Some servers ask for confirmation through MCP elicitation before a write or a se
 Treat `.mcp.json` as generated for the organization's servers:
 
 - A catalog lists each managed server with its exact tools.
-- An updater script stages the entries, applies them between sessions, keeps a backup, and records which keys it manages so user-added servers are left alone.
+- An updater script stages the entries, applies them between sessions, keeps a backup, and records which keys it manages so user-added servers are left alone. It edits its own entries in place and leaves everything else byte for byte, comments included. It refuses a malformed file, takes a lock, rejects the write if the file changed since it was read, and replaces the file atomically, so neither a reserialization nor a concurrent writer loses content that is not its own.
 - The validator compares the applied entries with the catalog: type, address, exact tool list, no wildcard.
 - Offer optional remote servers on an explicit yes. Never sign in to them from setup.
 - Avoid commands that download the latest version at each start. Pin versions.
@@ -148,4 +149,5 @@ MCP configuration is read at session start. Open a new session after changing it
 - [MCP configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration): native files, portable format, environment references, forwarding.
 - [Migrate customizations to the Copilot harness](https://code.visualstudio.com/docs/agent-customization/migrate-customizations): what migrates, input prompts, sandbox differences.
 - [Custom agent file reference](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference): tool references and `<server name>/*`.
+- [Configuring GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/configure-copilot-cli): trusted directories in `trustedFolders` of `config.json`, `COPILOT_HOME`.
 - [Model Context Protocol](https://modelcontextprotocol.io/)

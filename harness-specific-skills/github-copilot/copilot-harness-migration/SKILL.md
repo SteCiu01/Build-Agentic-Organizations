@@ -19,7 +19,7 @@ The architecture carries over unchanged: roles, ownership, routes, the work orde
 | --- | --- | --- | --- |
 | **Delegation tool** | `agent/runSubagent` | Native `task`, granted by the `agent` alias | Remove references to `runSubagent` in tools and in body text |
 | **Nesting** | Off by default; `chat.subagents.allowInvocationsFromSubagents`, depth five | Provided by the runtime | Remove the setting from the organization's requirements and from any shipped workspace file |
-| **Destination allowlist** | `agents: [...]` enforced with the `agent` tool | No such field in the Copilot schema | Stop relying on it. Withhold `agent` from roles that must not dispatch; generate a delegation map into the body. |
+| **Destination allowlist** | `agents: [...]` enforced with the `agent` tool | No such field in the Copilot schema | Stop relying on it and remove it. Withhold `agent` from roles that must not dispatch; generate a delegation map into the body; enforce routes with a hook route guard ([copilot-hooks-and-governance](../copilot-hooks-and-governance/SKILL.md)). |
 | **Handoffs** | `handoffs:` frontmatter buttons, `send: false` drafts | `request_agent_handoff` tool behind `chat.agentHost.handoffs.enabled`; top-level interactive chats only; always sends | Replace each handoff with a `task` route, or rewrite it as tool instructions in the body |
 | **Tool names** | Editor tool names, user-defined tool sets | Runtime aliases and qualified names; tool sets unsupported | Rebuild every `tools` list from the Copilot session's inventory |
 | **MCP grants** | `'<server>/*'` keyed on `.vscode/mcp.json` keys or extension display names | `<server name>/<tool>` keyed on the session's server names | Regrant, with exact tools |

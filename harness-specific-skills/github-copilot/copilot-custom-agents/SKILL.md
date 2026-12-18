@@ -84,7 +84,7 @@ Reject each of these before a session ever sees the file. Each has a matching ne
 | `search` | See the alias table |
 | `agent` on a specialist or reviewer | Lets it delegate |
 | A write tool on a role declared read-only | Contradiction between text and grant |
-| `handoffs`, agent-level `mcp-servers` | Not honored as written |
+| `agents`, `handoffs`, agent-level `mcp-servers` | Not honored as written. An "advisory" `agents` list reads like a restriction and restricts nothing. |
 | `model` on a role the human selects | Overrides the human's model choice |
 | Quoted keys, a space before the colon, inline comments | Keep frontmatter canonical so every field is read |
 

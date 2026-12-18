@@ -36,7 +36,7 @@ Three skills carry reference files with larger examples: [source file shapes](co
 ## Ten facts that shape everything
 
 1. **The `tools` list is the control the runtime enforces.** No `agent` tool, no delegation. It controls which tools exist, not what a granted shell can do.
-2. **There is no enforced allowlist of destinations.** The `agents:` field belongs to Local.
+2. **There is no enforced allowlist of destinations in the agent file.** The `agents:` field belongs to Local. A `preToolUse` route guard is the runtime check.
 3. **Unknown tool names are ignored without an error.** Lint every grant.
 4. **Project instructions reach the selected agent.** Embed binding rules in every agent body.
 5. **Only the root meets the human**, in the sessions observed. Questions, sign-ins and approvals go through it.

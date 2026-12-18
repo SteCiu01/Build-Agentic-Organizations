@@ -43,7 +43,7 @@ Rules the root follows:
 Agent definitions, hooks and MCP configuration are read when a session starts. After regenerating, installing a hook, changing `.mcp.json` or granting folder trust:
 
 1. Open a **new** Copilot session.
-2. For trust and MCP changes, quit the application once so the Agent Host reloads.
+2. For MCP changes, quit the application once so the Agent Host reloads. Folder trust is granted with every runtime closed; see [copilot-mcp-and-tool-grants](../copilot-mcp-and-tool-grants/SKILL.md).
 3. Ask for a contract check and compare the configuration id with the generated provenance.
 
 Testing a change in the session that made it tests the old organization.
@@ -55,14 +55,14 @@ Run in a **canary copy** of the workspace with harmless fixtures. Session target
 | Area | Test | Evidence |
 | --- | --- | --- |
 | **Identity** | Contract check on the root and on a dispatched specialist | Same revisions, no file read |
-| **Routes** | One request per route | Dispatch tree in the trace |
+| **Routes** | One request per route; one undeclared destination and one built-in agent | Dispatch tree in the trace; hook denials for the last two |
 | **Nesting** | Coordinator to lead to specialist | Three levels in the trace |
 | **Grants** | Each role lists its tools; a role with neither `edit` nor `execute` tries to write; a specialist tries to delegate | Tool list; refusal for lack of the tool |
 | **Silent discard** | A canary agent with a misspelled grant | The tool is absent, no error |
 | **Instructions** | A dispatched agent asked for a rule that exists only in project instructions | It cannot state it |
 | **Skills** | A preloaded skill, an automatic one, a vendor skill by path | `skill.invoked` records; file reads |
 | **MCP** | A read on the read-only instance; a write tool absent; reuse of the root's connection | Tool calls in the trace |
-| **Hooks** | Protected-path write, session tool, deselected agent, no agent, crash, timeout | Decision log; chat shows "blocked by hooks" |
+| **Hooks** | Registered binding run as written; protected-path write, session tool, deselected agent, no agent, crash, timeout | Binding execution record; decision log; chat shows "blocked by hooks" |
 | **Approvals** | Missing token, reply without id, approve, reuse, wrong target | Ledger; verification output |
 | **Models** | Explicit model per class; unavailable frontmatter model | Requested versus effective in the report |
 | **Failure handling** | Empty return, agent-not-found, a dropped write-capable child | One re-dispatch; state inspected first |
@@ -96,7 +96,7 @@ An organization depends on runtime behavior that no document promises. Keep the 
 - the namespaces and tool lists of extension-provided servers;
 - how consent-gated MCP tools behave in each client mode.
 
-Record the runtime versions you qualified in the session policy. On any other version:
+Record the runtime versions you qualified in the session policy. With each version, record the VS Code versions the evidence was observed on. Hooks, MCP loading, folder trust and consent prompts depend on the host as well as the runtime, so a runtime version alone does not qualify a host. On an unrecorded host the status says so. On any other version:
 
 - the status line shows `RECERTIFY`, and the hook adds a visible notice;
 - **every check keeps running**. Enforcement is never silently relaxed, and nobody describes it as relaxed;

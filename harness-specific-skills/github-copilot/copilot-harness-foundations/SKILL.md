@@ -67,7 +67,7 @@ Write this table into your own organization's documentation, with your mechanism
 
 - **Folder isolation** applies edits to the open workspace. **Worktree isolation** gives the session a separate working directory based on committed state. A worktree is not a security boundary, and it does not contain uncommitted or ignored files. If your hook registration or local settings are excluded from version control, a worktree session runs without them. Pick one supported mode and state it. *(isolation documented; the consequence observed)*
 - **Workspace trust** gates repository hooks: they need a trusted working folder. *(documented)*
-- **Runtime folder trust** is separate. The Copilot runtime loaded workspace `.mcp.json` only for a folder in its own trusted list, and subfolders inherited that trust. Trust exactly the workspace root, by an explicit owner action, never from an agent. *(observed)*
+- **Runtime folder trust** is separate. It is the `trustedFolders` list in the Copilot home's `config.json` *(documented)*. The Copilot runtime loaded workspace `.mcp.json` only for a folder in that list, and subfolders inherited that trust. Trust exactly the workspace root, by an explicit owner action, never from an agent. *(observed)*
 - **Sandboxing** limits file system and network access at operating-system level and is the place for a real boundary. *(documented)*
 
 ## Permission levels and Autopilot

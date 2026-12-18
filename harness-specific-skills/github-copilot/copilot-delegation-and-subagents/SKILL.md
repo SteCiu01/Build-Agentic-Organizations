@@ -26,10 +26,10 @@ Copilot has no enforced allowlist of destinations. The `agents:` frontmatter fie
 | Withhold the `agent` tool | **Enforced.** Specialists and reviewers cannot dispatch at all. |
 | `disable-model-invocation: true` on an agent | Prevents other agents from invoking it *(documented)* |
 | A delegation map in the coordinator's body, generated from the route policy | Behavioral |
-| A `preToolUse` hook that inspects `task` calls | Defense in depth. See [copilot-hooks-and-governance](../copilot-hooks-and-governance/SKILL.md). |
+| A `preToolUse` hook with a route guard on `task` calls | Denies any destination outside the generated route record, built-in agents included *(observed)*. Defense in depth: a timeout lets the call through. See [copilot-hooks-and-governance](../copilot-hooks-and-governance/SKILL.md). |
 | A `subagentStart` hook | Can observe, and can prepend context to the subagent's first message. It cannot block creation. *(documented)* |
 
-So design the roster so that the enforced control does most of the work: only coordinators and leads hold `agent`.
+So design the roster so that the enforced control does most of the work: only coordinators and leads hold `agent`. Remember that `agent` also reaches the runtime's built-in agents (for example `explore`), which carry none of your contract; the route guard is what keeps a governed coordinator on its declared destinations.
 
 ## Writing the dispatch
 
@@ -101,6 +101,7 @@ For an organization, a route to a maintenance or review lead through `task` is u
 4. Force an empty return (ask a child to reply with nothing). Confirm one re-dispatch.
 5. Run two children in parallel, one of which uses the terminal.
 6. Dispatch a child that needs an approval. Confirm the request reaches the root unchanged.
+7. With the governance hook in enforce mode, have the coordinator dispatch a role outside its routes and a built-in agent. The hook denies both.
 
 ## Sources
 

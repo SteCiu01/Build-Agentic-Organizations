@@ -44,6 +44,7 @@ This is a reading list, not an endorsement. No provider named here reviewed or a
 | GitHub, [Copilot hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference) | Hook locations, configuration, payloads, decision control, failure behavior |
 | GitHub, [Custom agents configuration](https://docs.github.com/en/copilot/reference/custom-agents-configuration) | Frontmatter properties, tool aliases, unrecognized tool names ignored |
 | GitHub, [Copilot customization cheat sheet](https://docs.github.com/en/copilot/reference/customization-cheat-sheet) | Where each customization type lives |
+| GitHub, [Configuring GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/configure-copilot-cli) | Trusted directories (`trustedFolders` in `config.json`), `COPILOT_HOME` |
 
 ## Field experience
 
