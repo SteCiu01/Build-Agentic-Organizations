@@ -61,7 +61,7 @@ Observations are stated as behavior to reproduce with the Checks in each skill. 
 
 ## Compatibility
 
-Provider documentation was read on 16 December 2026. Field observations are from Copilot runtime 1.0.x in VS Code 1.131 on Windows. The harness changes quickly: file formats, tool names, model behavior and hook semantics can all move between releases. Treat every observed behavior as something to re-verify on your version, and use [copilot-session-qualification](copilot-session-qualification/SKILL.md) to do it.
+Provider documentation as of 16 December 2026. Field observations are from Copilot runtime 1.0.x in VS Code 1.131 on Windows. The harness changes quickly: file formats, tool names, model behavior and hook semantics can all move between releases. Treat every observed behavior as something to re-verify on your version, and use [copilot-session-qualification](copilot-session-qualification/SKILL.md) to do it.
 
 These skills are guidance. They install nothing, change no setting and grant no permission. This repository is not affiliated with or endorsed by Microsoft or GitHub.
 

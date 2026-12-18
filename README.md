@@ -34,9 +34,9 @@ I keep the fundamentals harness-neutral and add precise, technical guidance wher
 | Understand the ideas | Keep reading. Each section is short and links to the skill that goes deeper. |
 | Design or review an organization, on any harness | **[General skills](general-skills/README.md)**: 15 skills on design, contracts, routing, communication, context, tools, governance, models, cost, quality, observability and lifecycle |
 | Build it on GitHub Copilot in VS Code | **[GitHub Copilot skills](harness-specific-skills/github-copilot/README.md)**: 12 technical skills on how each principle actually works in the Copilot harness |
-| Move an existing organization from the old Local harness | The **[migration skill](harness-specific-skills/github-copilot/copilot-harness-migration/SKILL.md)** |
+| Move an existing organization from the old Local GitHub Copilot harness | The **[migration skill](harness-specific-skills/github-copilot/copilot-harness-migration/SKILL.md)** |
 | See it all applied to one example | The **[case study](case-study/README.md)** |
-| Browse all of this as one interactive page | Build it from **[html-page](html-page/README.md)**: handbook, skills, a case study simulator and search in a single HTML file |
+| *n1 Browse all of this as one interactive page | Build it from **[html-page](html-page/README.md)**: handbook, skills, a case study simulator and search in a single HTML file |
 
 Every skill is a `SKILL.md` in the open [Agent Skills format](https://agentskills.io/specification). Read them like chapters, or copy the folders you want into your harness's skill location and let your agents use them while they help you build.
 

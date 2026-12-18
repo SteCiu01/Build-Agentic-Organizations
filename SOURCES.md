@@ -1,6 +1,6 @@
 # Sources and scope
 
-These are the public references behind this repository, read on 16 December 2026. Documentation is living material: check the current page and your running version before relying on a mechanism.
+These are the public references behind this repository, as of 16 December 2026. Documentation is living material: check the current page and your running version before relying on a mechanism.
 
 This is a reading list, not an endorsement. No provider named here reviewed or approved this repository. The sources ground the fundamentals. The six building blocks, the eight disciplines, the contract layers, the routes, the work order and result protocol and the approval tokens are my own engineering approach.
 

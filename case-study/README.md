@@ -276,7 +276,7 @@ Record the harness, its version and the outcome of each. Until then this is a de
 
 ## 13. Building it on a real harness
 
-Everything above is harness-neutral. To build the studio on GitHub Copilot in VS Code, follow the [Copilot skills](../harness-specific-skills/github-copilot/README.md). Two rendered agent files for this organization, the coordinator and the backend engineer, are in the [custom agents example](../harness-specific-skills/github-copilot/copilot-custom-agents/references/agent-file-example.md).
+Everything above is harness-neutral. To build the studio on GitHub Copilot in VS Code, follow the [Copilot skills](../harness-specific-skills/github-copilot/README.md). Two rendered agent files for this organization, the coordinator and the backend engineer, are in the [custom agents example](../harness-specific-skills/github-copilot/copilot-custom-agents/references/agent-file-example.md). *n2
 
 Which of the limits in section 2 a harness enforces and which remain instructions depends on the harness. Write that down for yours. The rendered coordinator, for example, is given a command tool to run a status script and keeps its ledger in its replies, where the design above gives it a task-folder file tool and no command tool: the example's notes explain what that changes and how to avoid it.
 
