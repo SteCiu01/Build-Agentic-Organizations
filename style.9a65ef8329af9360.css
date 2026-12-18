@@ -302,3 +302,6 @@ body.quick-search-open{position:fixed;inset-inline:0;top:var(--quick-lock-offset
 .mast .brandmark{flex:none}
 @media(max-width:850px){.mast .wordmark{font-size:.6rem;letter-spacing:.06em}.mast .wordmark strong{font-size:1.07rem}}
 @media(max-width:350px){.mast .wordmark{font-size:.54rem;letter-spacing:.045em}.mast .wordmark strong{font-size:.94rem}}
+
+/* Plain technical references use the full reading column. */
+.site-shell .doc-layout.doc-no-toc{grid-template-columns:minmax(0,1fr)}

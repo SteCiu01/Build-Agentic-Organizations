@@ -8,6 +8,7 @@ def load(p):return json.loads(p.read_text())
 def validate(out,source,manifest):
     m=load(manifest);data=load(out/'data.json');cov=load(out/'coverage.json');rel=load(out/'release.json');files=m['files']
     assert data['revision']==rel['source_revision']==m['revision']
+    assert not data['upstreamUnavailable'], 'Unresolved source references: '+json.dumps(data['upstreamUnavailable'],ensure_ascii=False)
     assert {x['path'] for x in cov}==set(files) and len(cov)==len(files)
     assert all(x['complete'] and x['sha256']==files[x['path']]['sha256'] for x in cov)
     assert {x['path'] for x in data['docs']}=={p for p in files if not p.endswith('.png') and p != REPOSITORY_TOUR}

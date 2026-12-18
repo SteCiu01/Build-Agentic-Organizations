@@ -12,7 +12,7 @@ async function run(){
  for(const width of [320,375,390,768,1024,1440]){
  frame.width=width;await wait(150);await route('home');
  const noOverflow=()=>d().documentElement.scrollWidth<=w().innerWidth+1;
- assert($('.hero .primary').getAttribute('href')==='#foundations','Start here route '+width);
+ assert($('.purpose-links a[href="#foundations"]').getAttribute('href')==='#foundations','Start here route '+width);
  assert($('.hero .lead').textContent.includes('team of AI agents'),'Accessible definition '+width);
  assert($$('.example-flow li').length===4&&$$('.reader-sequence a').length===4,'Example and learning sequence '+width);
  assert(noOverflow(),'Home layout '+width);
@@ -51,7 +51,7 @@ async function run(){
  await route('contribute');
  assert($$('.contribution-steps li').length===3,'Contribution steps '+width);
  assert($('.contribution-card a.primary').getAttribute('href')==='https://github.com/SteCiu01/Build-Agentic-Organizations','Correct authoritative GitHub destination '+width);
- assert($('.contribution-card').innerText.includes('requires GitHub permissions'),'Private access caveat '+width);
+ assert($('.contribution-card').innerText.includes('Visit the source repository'),'Public contribution guidance '+width);
  assert(noOverflow(),'Contribute layout '+width);
  }
  out.textContent=JSON.stringify({passed:results.filter(x=>x[0]).length,total:results.length,failures:results.filter(x=>!x[0]),results},null,2);out.dataset.done='true'

@@ -27,4 +27,21 @@ with tempfile.TemporaryDirectory() as d:
     shutil.rmtree(fresh/'content')
     subprocess.run([sys.executable,str(fresh/'scripts/sync.py'),str(source)],check=True)
     assert (fresh/'content/source'/REPOSITORY_TOUR).read_bytes()==files.read_bytes()
+    # New paths within an allowed prefix require distinct review, including when a semantic review was approved.
+    extra=source/'assets/reviewed-note.md';extra.write_text('# New reference\n')
+    subprocess.run(['git','-C',str(source),'add','.'],check=True)
+    subprocess.run(['git','-C',str(source),'-c','user.email=test@example.com','-c','user.name=Fixture','commit','-qm','new content'],check=True)
+    sync=[sys.executable,str(fresh/'scripts/sync.py'),str(source),'--accept-semantic-review']
+    denied=subprocess.run(sync,capture_output=True,text=True)
+    assert denied.returncode!=0 and 'assets/reviewed-note.md' in denied.stderr, 'new path was admitted without exposure review'
+    assert not (fresh/'content/source/assets/reviewed-note.md').exists()
+    subprocess.run(sync+['--accept-new-paths'],check=True)
+    assert (fresh/'content/source/assets/reviewed-note.md').read_bytes()==extra.read_bytes()
+    # Site builds must fail validation when an upstream relative document link cannot resolve.
+    broken=source/'README.md';broken.write_text(broken.read_text()+'\n[Missing](missing.md)\n')
+    dump(manifest,{'revision':rev,'files':{p.relative_to(source).as_posix():{'sha256':sha(p.read_bytes()),'bytes':p.stat().st_size} for p in source.rglob('*') if p.is_file() and '.git' not in p.parts}})
+    build(source,manifest,out)
+    try:validate(out,source,manifest)
+    except AssertionError:pass
+    else:raise AssertionError('unresolved reference was admitted')
 print('PASS: repository-only GIF, pinned link, exact source hashes, fresh snapshot reconstruction from clean Git revision.')

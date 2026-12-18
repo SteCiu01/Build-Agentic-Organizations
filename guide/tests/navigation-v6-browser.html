@@ -17,7 +17,7 @@ async function run(){
    input('#nav-filter','contribute');click('[data-nav="contribute"]');await wait(350);
    assert(w.location.hash==='#contribute','Contribute direct navigation '+width);
    assert(d.querySelector('.contribution-card a.primary').href===github,'Exact source CTA '+width);
-   assert(d.querySelector('.contribution-card').innerText.includes('requires GitHub permissions'),'Private access note '+width);
+   assert(d.querySelector('.contribution-card').innerText.includes('Visit the source repository'),'Public contribution note '+width);
    assert(d.querySelector('[data-nav="contribute"]').getAttribute('aria-current')==='page','Active contribution route '+width);
    assert(d.querySelector('#nav-filter').value==='','Search reset on navigation '+width);
    assert(hasNoOverflow(),'Contribute no overflow '+width);

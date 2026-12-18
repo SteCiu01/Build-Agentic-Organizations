@@ -14,7 +14,7 @@
     "download_membership": [],
     "path": "CONTRIBUTING.md",
     "section": "#doc/CONTRIBUTING.md",
-    "sha256": "4cdfb7dae933d3080ad5258baef4571d2053a1682e7559e563979c92dda9dda9",
+    "sha256": "20ef53c11d02dec1f82534b3a63aeca2fe7bdcc8ace11728b0c02e0fe62870e2",
     "validation": "complete source represented"
   },
   {
@@ -63,7 +63,7 @@
     "download_membership": [],
     "path": "README.md",
     "section": "#doc/README.md",
-    "sha256": "e647da1c8af65751351ff60f352cc3c9cee4f1053ad78944a75777d3dddbb246",
+    "sha256": "e47578e5077c59758f4e714baf6982658f71abc88a8db4b5c11446b61c20aac2",
     "validation": "complete source represented"
   },
   {
@@ -72,7 +72,7 @@
     "download_membership": [],
     "path": "SOURCES.md",
     "section": "#doc/SOURCES.md",
-    "sha256": "56542836ddae8624cbb85418b9163d5309df060cd20aaff20600d271cb95294b",
+    "sha256": "a7d406158645cd7b030969f9152cb72d571262f8258ff455a935167ad8595e60",
     "validation": "complete source represented"
   },
   {
@@ -189,7 +189,7 @@
     "download_membership": [],
     "path": "assets/diagram-source/README.md",
     "section": "#doc/assets%2Fdiagram-source%2FREADME.md",
-    "sha256": "91e62b6b02c77a1ea9fb1e76aaea67354c86760d24ea04babfe46658d5361b9e",
+    "sha256": "94eebf5ff9b63e4f80128dcd127a1a3e676c4ed95e060204a497cfbd029d6175",
     "validation": "complete source represented"
   },
   {
@@ -440,7 +440,7 @@
     "complete": true,
     "download_membership": [],
     "path": "assets/site-tour.gif",
-    "section": "https://github.com/SteCiu01/Build-Agentic-Organizations/blob/b28bb69fbe54f7246e9e9f40d36a209e7ae7b0d36292b9b137bd3bf953e9d7af/assets/site-tour.gif",
+    "section": "https://github.com/SteCiu01/Build-Agentic-Organizations/blob/53c7dddade9df02ae23eb7808236aa6910bfef9505da6ee4637b4f5d42949dea/assets/site-tour.gif",
     "sha256": "4df7c2bd1b35fd4d7b9652bbaed02dc15ff1cfe6d8725b33789278c70879e349",
     "validation": "repository-only demo linked at exact source revision"
   },
@@ -450,7 +450,7 @@
     "download_membership": [],
     "path": "case-study/README.md",
     "section": "#doc/case-study%2FREADME.md",
-    "sha256": "f1d673a090469c412f37463d63ab9459a7f71feb9a2a0166ad45fb5f5e96be3f",
+    "sha256": "c2d65f7ead1598ddeac3fd2c75dd06bd28e09cb06b71b274f208d01f47fbb21a",
     "validation": "complete source represented"
   },
   {
@@ -516,7 +516,7 @@
     ],
     "path": "general-skills/agent-instruction-writing/SKILL.md",
     "section": "#doc/general-skills%2Fagent-instruction-writing%2FSKILL.md",
-    "sha256": "c2cf0648f749ebd6e1722b964f8b77a912f68f1283a707a0bced933f7fecccb7",
+    "sha256": "6cf2b8dce958a8c74b556257ccd06212d68cda75c863c37596379840d43d8f8b",
     "validation": "complete source represented"
   },
   {
@@ -555,7 +555,7 @@
     ],
     "path": "general-skills/credit-aware-execution/SKILL.md",
     "section": "#doc/general-skills%2Fcredit-aware-execution%2FSKILL.md",
-    "sha256": "0ad19a03131c581b9411e4d317f323062c6639a46b05aacc705eae73561d86c6",
+    "sha256": "8bc2301ca181cf39ea6af7ac03453c60d2c409f5844df92898e055b0cfd6f1dc",
     "validation": "complete source represented"
   },
   {
@@ -568,7 +568,7 @@
     ],
     "path": "general-skills/dynamic-model-routing/SKILL.md",
     "section": "#doc/general-skills%2Fdynamic-model-routing%2FSKILL.md",
-    "sha256": "0b36416fc19c19f62c825e0ef4657f44a5a42461c86e756bc69f1ecaea1c0ea1",
+    "sha256": "b89cfbcf77826c2f5d4e43bb20cd8f321b34a607e7943e14bf1fda12858d72f4",
     "validation": "complete source represented"
   },
   {
@@ -716,7 +716,7 @@
     ],
     "path": "harness-specific-skills/github-copilot/copilot-approvals-and-authorization/SKILL.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-approvals-and-authorization%2FSKILL.md",
-    "sha256": "8d40b9b2d167a53472dd6ba446ed8136d23af1962463e902f39696bbe291c8da",
+    "sha256": "658586071dea2dee59cf9a3bca9c960f978032a06ce5eb2f616f9e68df46ca8b",
     "validation": "complete source represented"
   },
   {
@@ -781,7 +781,7 @@
     ],
     "path": "harness-specific-skills/github-copilot/copilot-harness-migration/SKILL.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-harness-migration%2FSKILL.md",
-    "sha256": "95a3e1d0d6e5ff3075d0a352f75acb8a7af52017ed68eda847e34b74e414d27a",
+    "sha256": "b57aa402f6ae6da87a9276e64e460a3e8c1269c5780362580773d78f2e4815c7",
     "validation": "complete source represented"
   },
   {
@@ -885,7 +885,7 @@
     ],
     "path": "harness-specific-skills/github-copilot/copilot-session-qualification/SKILL.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-session-qualification%2FSKILL.md",
-    "sha256": "d4dd376a09abbeac68d2bf569e619fea4f87996285f9943711035e8a414323a7",
+    "sha256": "26be92bf8247bf57da2bf6a6147556d7b0157165efc199f06365ec9a0ee92be6",
     "validation": "complete source represented"
   },
   {

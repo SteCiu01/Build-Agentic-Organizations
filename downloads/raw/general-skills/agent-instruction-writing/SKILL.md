@@ -5,7 +5,7 @@ description: Write the instructions of a single agent role - description, scope,
 
 # Agent instruction writing
 
-Role instructions are read by a model at the start of every task, with no memory of the last one. They work when they give concrete decisions to make and a result to return. They fail when they name a persona and hope.
+Put the role instructions in the context the model receives for each task. Do not assume it remembers the last task; a dispatched role may start with a fresh context. They work when they give concrete decisions to make and a result to return. They fail when they name a persona and hope.
 
 ## The parts of a role
 

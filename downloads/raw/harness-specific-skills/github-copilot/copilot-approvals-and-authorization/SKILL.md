@@ -18,7 +18,7 @@ General practice is in [governance-and-authorization](../../../general-skills/go
 
 **Autopilot** is a mode that keeps the agent working. It is not a permission level and grants nothing.
 
-The practical consequence: with **Allow all**, or in Autopilot, the runtime will happily run a delete command. What stands between the agent and the deletion is then the organization's contract (behavioral), its hook (for the operations it recognizes, when it runs in time), and whatever the sandbox and the service's own permissions refuse. So the contract says it plainly:
+With **Allow all**, ordinary tool confirmations can be skipped, including for destructive commands. Autopilot itself does not change the selected permission level. Sandbox and administrator rules still apply. The organization's contract (behavioral), its hook (for operations it recognizes, when it runs in time), and the service's own permissions remain separate controls. So the contract says it plainly:
 
 > Tool visibility, existing credentials and automatic runtime approval are never authorization.
 
