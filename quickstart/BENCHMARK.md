@@ -120,3 +120,43 @@ The [original Decimal walkthrough](README.md) remains the deterministic
 REJECT → REWORK → ACCEPT teaching demonstration. This pilot instead reports
 the naturally observed verdicts, including the absence of rework. It is
 not a live Copilot qualification or third-party certification.
+
+
+## Verify the pre-run evidence digests
+
+The two pre-run hashes in [results.json](blind/results.json) identify the exact
+UTF-8 bytes fixed before the pilot. They are intentionally different from the
+current published files: the benchmark document later gained the results and
+the oracle gained imports and a replay-only command-line entry point.
+The original oracle bytes and protocol prefix were recovered by reversing
+those documented additions and verified against both previously recorded
+SHA-256 digests. The record now includes these exact historical snapshots as
+`preRunOracleSource` and `preRunProtocolSource`, and the separate
+`publishedOracleSha256` for the public replay script. These are archival
+snapshots, not parallel maintained implementations.
+
+From the repository root, verify all three identities:
+
+```bash
+python -B - <<'PY'
+import hashlib, json
+from pathlib import Path
+
+root = Path("quickstart/blind")
+record = json.loads((root / "results.json").read_text())
+for source, digest in [
+    ("preRunOracleSource", "preRunOracleSha256"),
+    ("preRunProtocolSource", "preRunProtocolSha256"),
+]:
+    assert hashlib.sha256(record[source].encode("utf-8")).hexdigest() == record[digest]
+assert hashlib.sha256((root / "oracle.py").read_bytes()).hexdigest() == record["publishedOracleSha256"]
+print("All three evidence digests match")
+PY
+```
+
+As a follow-up check, the three acceptance functions (`expected`, `cases`,
+`evaluate`) were compared structurally and are unchanged. Both oracle versions
+were executed on the original baseline (56/137) and each of the four recorded
+candidates (137/137 each), with identical outcomes. This reconciles the
+pre-run and public code identities without changing the historical pilot
+measurements or implying a new agent execution.
