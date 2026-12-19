@@ -2,6 +2,8 @@
 
 ![Build Agentic Organizations: a field handbook and skills for designing teams of AI agents](assets/cover.png)
 
+[![Pre-release v0.1.0](https://img.shields.io/badge/v0.1.0-pre--release-2a3a52)](https://github.com/SteCiu01/Build-Agentic-Organizations/releases/tag/v0.1.0)
+
 A practical handbook, and a set of skills, for designing teams of AI agents that are easy to extend, maintain and govern.
 
 I've spent quite a bit of time building agentic setups across a variety of engineering exercises. What fascinates me most is not what a single agent can do, but how several agents can work together without the whole thing becoming more complicated than the problem it solves.
