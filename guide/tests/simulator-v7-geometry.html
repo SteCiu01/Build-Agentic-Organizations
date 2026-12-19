@@ -1,5 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><title>V7 rendered process geometry</title><style>body{font:14px system-ui;margin:1rem}pre{white-space:pre-wrap}iframe{display:block;height:844px;border:1px solid #999;max-width:none}</style><h1>V7 rendered process geometry</h1><p>Uses real SVG paths and measured role rectangles from actual rendered browser layout.</p><pre id="result">Running</pre><iframe title="Simulator"></iframe><script type="module">
-import {scenarios} from './simulator.js';
+const release=await fetch('./release.json').then(r=>r.json());
+const modulePath=Object.keys(release.artifact_hashes).find(p=>/^simulator\.[a-f0-9]{16}\.js$/.test(p));
+const {scenarios}=await import('./'+modulePath);
 const frame=document.querySelector('iframe'),out=document.querySelector('#result');let N=0;const sleep=ms=>new Promise(r=>setTimeout(r,ms));const assert=(ok,m)=>{N++;if(!ok)throw Error(m)};const $=q=>frame.contentDocument.querySelector(q),$$=q=>[...frame.contentDocument.querySelectorAll(q)];
 async function load(w){frame.style.width=w+'px';const loaded=new Promise(r=>frame.addEventListener('load',r,{once:true}));frame.src='index.html?geometry='+w+'-'+Date.now()+'#simulation';await loaded;for(let i=0;i<100&&!$('.sim-flow-edge');i++)await sleep(20);await sleep(100)}
 function click(action){const b=$('[data-action='+action+']');assert(b&&!b.disabled,'action '+action+' unavailable');b.click()}

@@ -106,7 +106,7 @@ When the answer arrives, the root re-dispatches **the same agent** with the appr
 
 ## Pitfalls seen in practice
 
-- **Empty returns.** Dispatched agents sometimes return nothing. Re-dispatch once with "your previous turn ended without a WORK RESULT; resume and end with the block". Record who actually produced the evidence if the parent had to step in.
+- **Empty returns.** A missing work result is not proof of nonexecution. Check the original order and target, then ask for missing evidence or resume only unfinished work. Do not repeat an unresolved write. Record who produced the evidence.
 - **Vague dispatches.** "Look into the invitation flow" produces duplicated or off-target work. An objective, an output format and clear boundaries are the minimum.
 - **Blaming others.** After an unexpected change, an agent attributed it to "another process" without evidence. Rule: inspect your own commands first; state a cause only when the evidence shows it; otherwise report it as unexplained.
 - **Free-text verdicts.** Fixed first lines (`VERDICT: REJECT`) are easy for a coordinator and for a script to read.

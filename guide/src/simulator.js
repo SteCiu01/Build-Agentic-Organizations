@@ -56,23 +56,47 @@ export const scenarios = [
 ]},
 { id:'deploy',title:'Deploy invitations to production.',route:'Approval, then fast path',dispatches:1,agents:2,source:'case-study/README.md#9-approval-and-release',why:'A gated action: operation, exact candidate, environment and target are bound by single-use approval.',steps:[
  S('Request production deployment','Coordinator cannot authorize or execute release by itself.',[C],[M(H,C,'REQUEST','Deploy invitations to production.')]),
- S('Human approval gate','Use the exact request identifier. Generic assent is insufficient; an approval does not close the rate-limit finding.',[C,H],[M(C,H,'NEEDS APPROVAL',approvalRequest)],{gate:true}),
- S('One exact release order','Token binds the already-reviewed build, action, environment and target. A changed candidate requires new QA and approval.',[C,B],[M(C,B,'WORK ORDER','Trigger exact release with APPROVED:DEPLOY:web-studio/workspace-invitations@1.4.0+9c4e1b7 for PROD. Verify identity before executing.','routine')]),
- S('Verify and close token','Illustrative only: backend runs the release script once, reads back deployed version and returns evidence; token closed. Coordinator reconciles evidence and housekeeping.',[B,C],[M(B,C,'WORK RESULT · DONE','Simulated deployed version: 1.4.0+9c4e1b7. Token closed.'),M(C,H,'REPORT','Simulated deployment verified; rate-limit finding remains open.')],{outcome:'Simulation only: deployment completed once, approval consumed, unresolved finding preserved.'})
+ S('Human approval gate','Use the exact request identifier. Generic assent is insufficient. Approval records intent; it does not grant runtime permissions or close the rate-limit finding.',[C,H],[M(C,H,'NEEDS APPROVAL',approvalRequest)],{gate:true}),
+ S('One exact release order','Dispatch does not execute or consume approval. The owner can still revoke before the executor claims the approval. A changed candidate requires new QA and approval.',[C,B],[M(C,B,'WORK ORDER','Verify the action, target, PROD environment and candidate 1.4.0+9c4e1b7. Check runtime authorization and claim the single-use approval for REQ-001 before running.','routine')],{preEffect:true}),
+ S('Claim, execute and verify','Illustrative success path: the executor claims approval exactly once before the effect, runs the release once and reads back the deployed version. If submission left the outcome unknown, reconcile it before any retry.',[B,C],[M(B,C,'WORK RESULT · DONE','Simulated deployed version: 1.4.0+9c4e1b7. Approval was consumed before execution.'),M(C,H,'REPORT','Simulated deployment verified; rate-limit finding remains open.')],{outcome:'Simulation only: deployment completed once, approval consumed, unresolved finding preserved.'})
 ]}];
 export class Simulation {
  constructor(id=scenarios[0].id){this.select(id)}
  select(id){this.scenario=scenarios.find(x=>x.id===id)||scenarios[0];this.index=0;this.approval='pending';this.feedback='';return this}
  get step(){return this.scenario.steps[this.index]}
  get terminal(){return this.approval==='rejected'||this.approval==='revoked'||this.index===this.scenario.steps.length-1}
- next(){if(this.terminal)return false;if(this.step.gate&&this.approval!=='approved')return false;this.index++;if(this.scenario.id==='deploy'&&this.terminal)this.approval='consumed';return true}
+ get requiresApproval(){return Boolean((this.step.gate||this.step.preEffect)&&this.approval!=='approved')}
+ get canDecide(){return Boolean(this.step.gate&&!this.terminal&&this.approval==='pending')}
+ get canRevoke(){return Boolean((this.step.gate||this.step.preEffect)&&!this.terminal&&this.approval==='approved')}
+ next(){
+  if(this.terminal||this.requiresApproval)return false;
+  // This synchronous simulation transition represents the executor's claim
+  // before the effect; it is not a real authorization or deployment control.
+  if(this.step.preEffect)this.approval='consumed';
+  this.index++;return true
+ }
  back(){if(this.index===0)return false;this.index--;if(this.scenario.id==='deploy' && this.index<=1){this.approval='pending';this.feedback='Rewind resets the simulated authorization.'}else if(this.approval==='consumed'){this.index=1;this.approval='pending';this.feedback='Rewind resets the simulated authorization. Approve again to replay release.'}return true}
  restart(){return this.select(this.scenario.id)}
- decide(reply){if(!this.step.gate||this.terminal)return false;const exact=String(reply).trim();if(this.approval==='approved' && exact!=='REVOKE REQ-001' && exact!=='REJECT REQ-001')return false;if(exact==='APPROVE REQ-001'){this.approval='approved';this.feedback='Accepted for this simulated build and PROD target once. The finding remains open.';return true}if(exact==='REJECT REQ-001'){this.approval='rejected';this.feedback='Rejected. No dependent action runs.';return true}if(exact==='REVOKE REQ-001'&&this.approval==='approved'){this.approval='revoked';this.feedback='Revoked before release. Nothing runs.';return true}this.feedback='Invalid or insufficient authorization. Release remains blocked.';return false}
+ decide(reply){
+  const exact=String(reply).trim();
+  if(exact==='REVOKE REQ-001'&&this.canRevoke){this.approval='revoked';this.feedback='Revoked before the executor claimed approval. No deployment runs.';return true}
+  if(!this.canDecide)return false;
+  if(exact==='APPROVE REQ-001'){this.approval='approved';this.feedback='Approved for this simulated build and PROD target once. You can revoke until the executor claims it. The finding remains open.';return true}
+  if(exact==='REJECT REQ-001'){this.approval='rejected';this.feedback='Rejected. No dependent action runs.';return true}
+  this.feedback='Invalid or insufficient authorization. Release remains blocked.';return false
+ }
 }
 const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const button=(id,label,extra='')=>`<button type="button" data-action="${id}" ${extra}>${label}</button>`;
-const blocked = sim => Boolean(sim.step.gate && sim.approval!=='approved');
+const blocked = sim => sim.requiresApproval;
+export function roleRuntimeState(sim,id,phase,finalDelivery=false){
+ const assigned=sim.step.active.includes(id),waiting=sim.step.waiting?.includes(id),participant=sim.step.events.some(e=>e.from===id||e.to===id);
+ if((finalDelivery||sim.terminal||phase==='complete'||phase==='stopped')&&(assigned||waiting||participant))return phase==='stopped'?'stopped':'completed';
+ if(phase==='awaiting-approval'&&id===H)return 'approval';
+ if((phase==='awaiting-approval'&&assigned)||waiting)return 'waiting';
+ if(assigned)return phase==='playing'?'processing':'paused';
+ return participant?'involved':'idle';
+}
 const icons = {[H]:'<circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/>',[C]:'<circle cx="12" cy="12" r="3"/><path d="M12 9V3m3 9h6m-9 3v6m-3-9H3"/>',[A]:'<path d="M3 19h18L12 3 3 19zm5-5h8"/>',[L]:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 15h6"/>',[B]:'<rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01"/>',[F]:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-12 4-2 2 2 2m6-4 2 2-2 2"/>',[U]:'<path d="M4 20l5-1 11-11-4-4L5 15l-1 5zM14 6l4 4"/>',[Q]:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3zM8 12l3 3 5-6"/>'};
 const kindText={[H]:'Decision authority',[C]:'Request routing',[A]:'Design ownership',[L]:'Delivery coordination',[B]:'Server & tests',[F]:'Client & tests',[U]:'Experience & copy',[Q]:'Independent verdict'};
 const nodeIcon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[id]}</svg>`;
@@ -213,8 +237,8 @@ export function mountSimulator(element, data={}){
   <section class="sim-workspace" aria-label="Scenario workspace">
     <div class="sim-board"><header class="sim-board-header"><div><p class="sim-stage-counter"></p><h3 class="sim-stage-title" aria-live="polite"></h3></div><div class="sim-board-tools"><span class="sim-parallel" hidden>Parallel branches</span>${button('map','Focus map','aria-label="Focus whole flow map"')}</div></header>
     <div class="sim-console-state" aria-live="polite"><span class="sim-console-status"><strong></strong><span class="sim-console-hint"></span></span></div>
-    <div class="sim-progress-row"><progress max="1" value="0" aria-label="Scenario progress"></progress><span class="sim-progress-text"></span></div><ol class="sim-process-strip" aria-label="Scenario stages"></ol>
-    <div class="sim-legend"><span><i class="legend-active"></i> Processing</span><span><i class="legend-waiting"></i> Waiting</span><span><i></i> Idle</span><span class="sim-arrow-key">Message trace</span></div><div class="sim-route-key" aria-label="Message types">${Object.entries({request:'Request',order:'Work order',result:'Result',decision:'Decision',verdict:'QA'}).map(([tone,label])=>`<span style="--flow-tone:${flowPalette[tone]}">${label}</span>`).join('')}</div>
+    <div class="sim-progress-row"><progress max="1" value="0" aria-label="Scenario progress"></progress><span class="sim-progress-text"></span></div><p id="sim-stage-navigation" class="sim-stage-navigation" hidden>Scroll to see all stages. Previous and Next move one stage at a time.</p><ol class="sim-process-strip" aria-label="Scenario stages"></ol>
+    <div class="sim-legend"><span><i class="legend-active"></i> Processing</span><span><i class="legend-involved"></i> Involved</span><span><i class="legend-waiting"></i> Waiting</span><span><i></i> Idle</span><span class="sim-arrow-key">Message trace</span></div><div class="sim-route-key" aria-label="Message types">${Object.entries({request:'Request',order:'Work order',result:'Result',decision:'Decision',verdict:'QA'}).map(([tone,label])=>`<span style="--flow-tone:${flowPalette[tone]}">${label}</span>`).join('')}</div>
 
     <div class="sim-lane-labels" aria-hidden="true"><span>Intake</span><span>Coordination</span><span>Design &amp; delivery</span><span>Implementation</span><span>Assurance</span></div>
     <div class="sim-map-tools"><span class="sim-map-tool-label"><span class="sim-map-title">Organization flow</span> <span class="sim-map-zoom-hint" hidden> · Pan to inspect</span></span>${button('trace','Trace on','aria-label="Toggle illustrative message trace" aria-pressed="true"')}<div class="sim-zoom-controls" role="group" aria-label="Diagram zoom controls">${button('zoom-out','−','aria-label="Zoom out"')}<span class="sim-zoom-value" role="status" aria-live="polite">100%</span>${button('zoom-in','+','aria-label="Zoom in"')}${button('zoom-fit','Fit','aria-label="Fit diagram"')}</div></div>
@@ -223,7 +247,7 @@ export function mountSimulator(element, data={}){
      ${roles.map(r=>`<button type="button" data-role="${r.id}" data-lane="${lanes[r.id]}" aria-pressed="false" class="sim-node node-${r.id}"><span class="sim-node-icon">${nodeIcon(r.id)}</span><span class="sim-node-copy"><strong>${esc(r.name)}</strong><small>${esc(kindText[r.id])}</small></span><span class="sim-role-state">Idle</span></button>`).join('')}
     </div></div></div>
     <div class="sim-flow-rail" aria-label="Inspect current message routes"></div>
-    <p class="sim-map-note">The moving beads illustrate message direction only. Next and Back select one stage; Play advances automatically. Trace can run independently without execution or approval. Zoom in to pan, or Fit to reset.</p>
+    <p class="sim-map-note">The moving beads show message direction, not execution. Involved roles take part in the stage but are not processing. Play advances automatically; Trace only animates the messages. Zoom in to pan, or Fit to reset.</p>
     <section class="sim-inspector" aria-live="polite" aria-atomic="true"><div><p class="sim-eyebrow">SELECTED ROLE</p><h4></h4></div><div><p class="sim-role-owns"></p><p class="sim-role-model"></p><p class="sim-role-activity"></p></div></section>
     </div>
     <div class="sim-context"><section class="sim-player" aria-label="Current stage"><div class="sim-stage" aria-live="polite" aria-atomic="true"><h3>What is happening?</h3><p></p></div><details class="sim-route-details"><summary>Why this route?</summary><p class="sim-why"></p></details></section>
@@ -349,18 +373,21 @@ export function mountSimulator(element, data={}){
   setDisabled('play',terminal||blockedNow||animating);
   setDisabled('pause',!animating);
   const needsDecision=blockedNow&&!terminal;
-  controls.get('decision').hidden=!needsDecision;
+  const reviewApproval=sim.step.preEffect&&sim.canRevoke,decision=controls.get('decision');
+  decision.hidden=!(needsDecision||reviewApproval);
+  decision.textContent=reviewApproval?'Review approval ↓':'Open decision ↓';
   element.dataset.decisionRequired=String(needsDecision);
+  element.dataset.decisionVisible=String(!decision.hidden);
   const stopped=sim.approval==='rejected'||sim.approval==='revoked';
   element.dataset.runState=stopped?'stopped':terminal?'complete':needsDecision?'awaiting-approval':playing?'playing':'paused';
   controls.get('replay').hidden=!terminal;
   renderRuntimeState();
-  text('.sim-playback-status',terminal?(sim.approval==='rejected'?'Rejected':sim.approval==='revoked'?'Revoked':'Complete'):needsDecision?'Decision needed':finalDelivery?(playing?'Delivering':'Delivery paused'):playing?'Playing':sim.step.gate&&sim.approval==='approved'?'Approved · Play or Next':traceEnabled?'Manual':'Paused');
+  text('.sim-playback-status',terminal?(sim.approval==='rejected'?'Rejected':sim.approval==='revoked'?'Revoked':'Complete'):needsDecision?'Decision needed':finalDelivery?(playing?'Delivering':'Delivery paused'):playing?'Playing':reviewApproval?'Approved · not executed':sim.step.gate&&sim.approval==='approved'?'Approved · Play or Next':traceEnabled?'Manual':'Paused');
   setDisabled('next',sim.terminal||blockedNow);updateRailControls();
-  setDisabled('invalid',terminal||sim.approval==='approved');setDisabled('approve',terminal||sim.approval==='approved');setDisabled('reject',terminal);setDisabled('revoke',terminal||sim.approval!=='approved');
+  setDisabled('invalid',!sim.canDecide);setDisabled('approve',!sim.canDecide);setDisabled('reject',!sim.canDecide);setDisabled('revoke',!sim.canRevoke);
   if(transferPause)focusSafe(controls.get(needsDecision?'decision':terminal?'replay':'play'));
  }
- const runtimeLabels={processing:'Processing',paused:'Paused',waiting:'Waiting',approval:'Decision due',completed:'Complete',stopped:'Stopped',idle:'Idle'};
+ const runtimeLabels={processing:'Processing',paused:'Paused',involved:'Involved',waiting:'Waiting',approval:'Decision due',completed:'Complete',stopped:'Stopped',idle:'Idle'};
  const runtimeLabel=state=>state==='paused'&&traceEnabled?'Involved':runtimeLabels[state]??'Idle';
  function renderRuntimeState(){
   const phase=element.dataset.runState;
@@ -375,13 +402,7 @@ export function mountSimulator(element, data={}){
   const [title,hint]=finalDelivery?(phase==='playing'?['Final message in transit','Animating the final trace · no ongoing execution']:['Final delivery paused','Resume flow to finish the visual handoff']):(titles[phase]??titles.paused);
   text('.sim-console-status strong',title);text('.sim-console-hint',hint);
   nodes.forEach((node,id)=>{
-   const assigned=sim.step.active.includes(id),waiting=sim.step.waiting?.includes(id),participant=sim.step.events.some(e=>e.from===id||e.to===id);
-   let state='idle';
-   if((finalDelivery||sim.terminal||phase==='complete'||phase==='stopped')&&(assigned||waiting||participant))state=phase==='stopped'?'stopped':'completed';
-   else if(phase==='awaiting-approval'&&id===H)state='approval';
-   else if(phase==='awaiting-approval'&&assigned)state='waiting';
-   else if(waiting)state='waiting';
-   else if(assigned)state=phase==='playing'?'processing':'paused';
+   const state=roleRuntimeState(sim,id,phase,finalDelivery);
    node.dataset.runtimeState=state;
    node.querySelector('.sim-role-state').textContent=runtimeLabel(state);
    node.setAttribute('aria-label',name(id)+', '+runtimeLabel(state)+', inspect role');
@@ -475,6 +496,10 @@ export function mountSimulator(element, data={}){
    // Keep the stage tracker current without ever scrolling the page or graph.
    const strip=$('.sim-process-strip'),current=strip.querySelector('[aria-current=step]'),outer=strip.getBoundingClientRect(),inner=current.getBoundingClientRect();
    if(inner.right>outer.right)strip.scrollLeft+=inner.right-outer.right+4;else if(inner.left<outer.left)strip.scrollLeft-=outer.left-inner.left+4;
+   const longScenario=s.steps.length>6;
+   $('.sim-stage-navigation').hidden=!longScenario;
+   if(longScenario){strip.tabIndex=0;strip.setAttribute('aria-describedby','sim-stage-navigation')}
+   else{strip.removeAttribute('tabindex');strip.removeAttribute('aria-describedby')}
    text('.sim-stage-counter','STAGE '+String(i+1).padStart(2,'0')+' OF '+String(s.steps.length).padStart(2,'0')+(t.parallel?' · SIMULTANEOUS WORK':''));
    text('.sim-stage-title',t.title);text('.sim-stage p',t.summary);
    $('.sim-parallel').hidden=!t.parallel;
@@ -495,7 +520,10 @@ export function mountSimulator(element, data={}){
    shownStage=stageKey;
    renderHistory();drawEdges();
   }
-  $('.sim-gate').hidden=!t.gate;text('.sim-feedback',sim.feedback||'Not authorized. Select an exact simulated response.');
+  $('.sim-gate').hidden=!(t.gate||t.preEffect);
+  text('#sim-approval-heading',t.preEffect?'Release authorization · REQ-001':'Owner decision · REQ-001');
+  for(const id of ['invalid','approve','reject'])controls.get(id).hidden=Boolean(t.preEffect);
+  text('.sim-feedback',sim.feedback||'Not authorized. Select an exact simulated response.');
   $('.sim-outcome').hidden=!sim.terminal||finalDelivery;
   if(sim.terminal)text('.sim-outcome p',sim.approval==='rejected'?'Owner rejected the release; no deployment.':sim.approval==='revoked'?'Authorization revoked; no deployment.':t.outcome||'Scenario finished.');
   text('.sim-source','Source: '+s.source);
@@ -555,7 +583,10 @@ export function mountSimulator(element, data={}){
   if(action==='zoom-out'){changeZoom(zoom-.2);return}
   if(action==='zoom-fit'){changeZoom(1);return}
   if(action==='map'){if(keyboard)focusSafe(diagram);revealMapIfNeeded(true);return}
-  if(action==='decision'){const heading=$('#sim-approval-heading');focusSafe(heading);heading.scrollIntoView({block:'start',behavior:'auto'});return}
+  if(action==='decision'){
+   if(sim.step.preEffect&&timer!==null){stop();renderStage()}
+   const heading=$('#sim-approval-heading');focusSafe(heading);heading.scrollIntoView({block:'start',behavior:'auto'});return
+  }
   if(action==='replay'){if(!sim.terminal||finalDelivery)return;reset(sim.scenario.id);schedule();refocus('pause');revealMapIfNeeded();return}
   if(action==='play'){schedule();refocus('pause');revealMapIfNeeded();return}
   if(action==='pause'){traceEnabled=false;stop();renderStage();if(keyboard)focusSafe(controls.get(blocked(sim)&&!sim.terminal?'decision':sim.terminal&&!finalDelivery?'replay':'play'));return}
@@ -572,6 +603,7 @@ export function mountSimulator(element, data={}){
   }
   renderStage();
   if(keyboard&&action==='approve'&&sim.approval==='approved')focusSafe(controls.get('play'));
+  if(keyboard&&sim.terminal&&(action==='reject'||action==='revoke'))focusSafe(controls.get('replay'));
  });
  // Details themselves are stable within each stage. Save disclosure choices when the user clicks a summary.
  listen(element,'click',e=>{

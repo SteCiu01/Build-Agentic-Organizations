@@ -27,6 +27,11 @@ async function run(){
   assert(position.textContent.includes(String(picker.options.length)+' of '+picker.options.length),'Position reflects all items '+width);
   assert(panel.querySelector('details')?.querySelector('summary')?.textContent.includes('Technical'),'Technical details retained and expandable '+width);
  }
+ await hash('governance');
+ assert(d.querySelector('.ig-study-header .ig-study-lead')?.textContent.includes('does not replace runtime consent or service permissions'),'Owner consent does not replace runtime and service permissions '+width);
+ assert([...d.querySelectorAll('.ig-quiz legend')].some(l=>l.textContent.includes('times out after the executor claims the approval')),'Unknown outcome appears in governance checks '+width);
+ await hash('orchestration');
+ assert(d.querySelector('.ig-study-header .ig-study-lead')?.textContent.includes('simplest approach'),'Simplest approach before team routing '+width);
  assert(d.documentElement.scrollWidth<=w.innerWidth+1,'No viewport overflow '+width);
  }
  }finally{if(saved===null)w.localStorage.removeItem(storageKey);else w.localStorage.setItem(storageKey,saved)}

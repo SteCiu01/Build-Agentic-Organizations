@@ -47,6 +47,7 @@
 .sim-legend span{display:inline-flex;gap:.2rem;align-items:center}
 .sim-legend i{width:.68rem;height:.68rem;border-radius:50%;border:1px solid #aebac7;background:#f0f3f5}
 .sim-legend i.legend-active{background:#28776e;border-color:#28776e}
+.sim-legend i.legend-involved{background:#c2d6e5;border-color:#527997}
 .sim-legend i.legend-waiting{background:#c08a35;border-color:#c08a35}
 .sim-arrow-key{color:#20655e;font-weight:650}
 .sim-diagram{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.05rem .45rem;padding:.55rem .1rem;isolation:isolate;border-radius:.65rem;background:radial-gradient(circle at 50% 20%,#e8f0f6 0%,#f8fafc 58%)}
@@ -286,7 +287,7 @@
  .sim-toolbar label{grid-column:1;grid-row:2;justify-self:start;margin:0}
  .sim-toolbar .sim-status-group{grid-column:2;grid-row:2;justify-self:center;justify-content:center;text-align:center;padding:0}
  .sim-toolbar .sim-controls-step{grid-column:3;grid-row:2;align-self:center}
- .studio-simulator[data-decision-required="true"] .sim-toolbar .sim-status-group{grid-column:1/-1;grid-row:3;justify-self:start;justify-content:flex-start}
+ .studio-simulator[data-decision-visible="true"] .sim-toolbar .sim-status-group{grid-column:1/-1;grid-row:3;justify-self:start;justify-content:flex-start}
 }
 
 /* V6: semantic message paths with a visible directional baseline and moving
@@ -685,9 +686,9 @@
 .studio-simulator .sim-diagram .sim-node[data-runtime-state=idle]:not([data-participating=true]) small{color:#596c7a}
 .studio-simulator .sim-diagram .sim-node[data-runtime-state=idle]:not([data-participating=true]) .sim-role-state{color:#596c7a}
 .studio-simulator .sim-diagram .sim-node[data-runtime-state=idle]:not([data-participating=true]) .sim-node-icon{background:#e9edf0;color:#7a8e9e;border-color:#d5dde3}
-.studio-simulator .sim-diagram .sim-node[data-participating=true][data-runtime-state=idle]{background:#eaf1f6;border-color:#89aac0;box-shadow:0 0 0 2px #7298b32e}
-.studio-simulator .sim-diagram .sim-node[data-participating=true][data-runtime-state=idle] strong{color:#274965}
-.studio-simulator .sim-diagram .sim-node[data-participating=true][data-runtime-state=idle] .sim-role-state{color:#4b6c84}
+.studio-simulator .sim-diagram .sim-node[data-runtime-state=involved]{background:#eaf1f6;border-color:#89aac0;box-shadow:0 0 0 2px #7298b32e}
+.studio-simulator .sim-diagram .sim-node[data-runtime-state=involved] strong{color:#274965}
+.studio-simulator .sim-diagram .sim-node[data-runtime-state=involved] .sim-role-state{color:#4b6c84}
 .studio-simulator .sim-diagram .sim-node[data-runtime-state=paused]{background:#2a3a52;border-color:#6b96b4;box-shadow:0 0 0 2px #718c9c26}
 .studio-simulator .sim-diagram .sim-node[data-runtime-state=paused] strong,.studio-simulator .sim-diagram .sim-node[data-runtime-state=paused] .sim-role-state{color:#f3f9ff}
 .studio-simulator .sim-diagram .sim-node[data-runtime-state=paused] small{color:#bed0e1}
@@ -721,6 +722,8 @@
 .studio-simulator[data-run-state=complete] .sim-flow-edge,.studio-simulator[data-run-state=stopped] .sim-flow-edge{opacity:.75}
 .studio-simulator .sim-flow-edge[data-focus=muted]{opacity:.22}
 .sim-process-strip li:has(.sim-step-jump){padding:0}
+.sim-stage-navigation{margin:.22rem .1rem .05rem;font-size:.73rem;line-height:1.3;color:#4b6072}
+.sim-process-strip:focus-visible{outline:2px solid #4f7fb8;outline-offset:2px}
 .studio-simulator .sim-step-jump{display:flex;align-items:center;gap:.35rem;width:100%;min-width:0;min-height:44px;text-align:left;background:transparent;border:0;padding:.28rem .4rem;line-height:1.2;color:inherit;font-size:inherit;font-weight:inherit}
 .studio-simulator .sim-step-jump:hover:not(:disabled){background:#e4f0ec;color:#24655a}
 .studio-simulator .sim-step-jump:disabled{opacity:.7;cursor:not-allowed}

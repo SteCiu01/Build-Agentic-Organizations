@@ -59,7 +59,7 @@ And for recovery:
 Agents under pressure produce plausible causes. Guard against it.
 
 - Never blame another agent, process or session without evidence.
-- "No output" is not proof that a shell is stuck. Re-run once in a way that forces output.
+- A silent shell does not tell you whether the command started, failed or completed. Inspect the process, exit status, operation receipt and target with a read-only check. If a write remains uncertain, record `outcome unknown`; do not run it again to get better output.
 - A network failure on one machine is not evidence that a port is blocked everywhere. Classify: tool missing, authentication, or network.
 - A slow command is not evidence of a policy block.
 - Record who actually produced a piece of evidence. If the coordinator ran a test because the tester returned nothing, the record says so.

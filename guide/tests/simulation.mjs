@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {Simulation,scenarios,roles} from '../src/simulator.js';
+import {Simulation,scenarios,roles,roleRuntimeState} from '../src/simulator.js';
 assert.equal(scenarios.length,6);
 assert.equal(roles.length,8);
 assert.deepEqual(scenarios.map(s=>s.dispatches),[0,1,3,3,10,1]);
@@ -27,8 +27,17 @@ for(const reply of ['ok','APPROVE REQ-002','Approve everything','REVOKE REQ-001'
  assert(!m.decide(reply));assert(!m.next());
 }
 assert(m.decide('APPROVE REQ-001'));assert(!m.decide('ok'));assert(!m.decide('APPROVE REQ-001'));
-assert(m.next());assert(!m.decide('REVOKE REQ-001'));assert(m.next());
-assert.equal(m.approval,'consumed');assert(!m.next());
+assert(m.next()); // Dispatch is not execution or consumption.
+assert.equal(m.approval,'approved');
+assert(!m.decide('APPROVE REQ-001'));
+assert(!m.decide('REJECT REQ-001'));
+assert(!m.decide('REVOKE REQ-002'));
+assert(m.decide('REVOKE REQ-001'),'the owner can revoke a dispatched order before its simulated effect');
+assert.equal(m.approval,'revoked');assert.equal(m.index,2);assert(m.terminal);
+assert(!m.next());assert(!m.decide('REVOKE REQ-001'));assert(!m.decide('APPROVE REQ-001'));
+assert(m.back());assert.equal(m.index,1);assert.equal(m.approval,'pending');assert(!m.next());
+assert(m.decide('APPROVE REQ-001'));assert(!m.decide('REJECT REQ-001'));assert(m.next());assert(m.next());
+assert.equal(m.approval,'consumed');assert(!m.next());assert(!m.decide('REVOKE REQ-001'));
 assert(m.back());assert.equal(m.approval,'pending');assert(!m.next());
 assert(m.decide('REJECT REQ-001'));assert(!m.next());
 assert(m.back());assert.equal(m.approval,'pending');assert(m.next());assert(!m.next());
@@ -39,6 +48,18 @@ assert.equal(m.step.events.filter(e=>e.from==='coordinator').length,2);
 assert(m.next());assert(m.step.parallel);assert.equal(m.step.events.filter(e=>e.to==='coordinator').length,2);
 assert(m.next());assert(!m.step.parallel);assert(m.step.active.includes('backend-engineer'));assert(!m.step.active.includes('frontend-engineer'));
 m.select('widget');assert(m.next());assert(m.step.waiting.includes('frontend-engineer'));assert(m.next());assert(m.step.waiting.includes('frontend-engineer'));assert(m.next());assert(m.step.active.includes('frontend-engineer'));
+const intake=new Simulation('onboarding');
+assert.equal(roleRuntimeState(intake,'human-owner','playing'),'involved','sending a message does not imply processing');
+assert.equal(roleRuntimeState(intake,'coordinator','playing'),'processing');
+assert.equal(roleRuntimeState(intake,'backend-engineer','playing'),'idle');
+const gate=new Simulation('deploy');gate.next();
+assert.equal(roleRuntimeState(gate,'human-owner','awaiting-approval'),'approval');
+assert.equal(roleRuntimeState(gate,'coordinator','awaiting-approval'),'waiting');
+assert(gate.decide('APPROVE REQ-001'));assert(gate.next());
+assert.equal(roleRuntimeState(gate,'backend-engineer','paused'),'paused');
+assert.equal(roleRuntimeState(gate,'human-owner','paused'),'idle');
+assert(gate.decide('REVOKE REQ-001'));
+assert.equal(roleRuntimeState(gate,'backend-engineer','stopped'),'stopped');
 console.log('PASS all six scenario routes, role/dispatch counts, coherent step dependencies, parallel fan-out and join, terminal/restart, approval/invalid/revoke/reject/consume, strict replay and scenario reset.');
 import {planMessageRoutes} from '../src/simulator.js';
 function layout(width, height=440){

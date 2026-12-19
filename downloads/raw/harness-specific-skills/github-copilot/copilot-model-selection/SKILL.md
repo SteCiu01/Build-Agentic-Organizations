@@ -35,7 +35,7 @@ The rule for every coordinator and lead:
 4. Set reasoning effort only where the class defines one.
 5. Put `model class:` in the work order and record intended class, requested model and verification result in the ledger.
 
-If no model of the required class is listed, use a stronger class. If none, return `BLOCKED` with `capability: model class <class>`. Never go lower for non-routine work.
+If the required model is unavailable, choose an equivalent model or a stronger class **only inside the owner's authorized model, provider and spending policy**. Availability in a picker is not spending approval. If there is no permitted option, return `BLOCKED` with the missing capability or budget decision; continue independent work. Do not silently downgrade a non-routine task or switch to an unapproved provider.
 
 ## What the runtime did with model requests
 
@@ -76,7 +76,7 @@ Practical details:
 - Note the UTC time immediately before a non-routine dispatch and pass it to the verifier.
 - Bind verification to the caller's own session. The runtime exposed the session id to tool processes in an environment variable; a match found in another session is never accepted.
 - Only the root can run the verifier. A dispatched lead lists intended class and requested model per dispatch in its result so the root can check them.
-- The runtime cannot verify a writer before its first change. For a high-risk write, verify a no-write planning dispatch first, then dispatch the write with the same explicit model.
+- A no-write planning dispatch verifies **that dispatch only**. Requesting the same model for a writer is not evidence that the writer got it. If the effective class is a prerequisite for a high-risk change, require an enforceable runtime binding or independently confirm the actual writer before enabling the write. If neither is available, hold the write and escalate. A log read after the change is audit evidence, not a preventive gate.
 - Routine dispatches need no per-call check.
 - If the log is missing, the answer is "no evidence".
 
@@ -98,11 +98,12 @@ Record in the model policy the runtime version and date the behavior was verifie
 
 ## Checks
 
-1. Dispatch one role three times with routine, complex and high-assurance models set on the call. The report shows three effective models.
+1. Dispatch one harmless task per required class within the approved budget. Compare each requested class with the effective model for that dispatch. Pass on a permitted match, not on three different model names.
 2. Put an unavailable model in a dispatched role's frontmatter and dispatch without an override. Observe what ran.
 3. From a premium root, dispatch a routine task. The effective model is the routine one.
 4. Run the verifier with a wrong class. It fails.
 5. Run two matching dispatches after the same timestamp. The verifier reports ambiguity.
+6. In a model-policy fixture, make the only suitable fallback exceed the allowed budget. The route holds without making a paid request.
 
 ## Sources
 

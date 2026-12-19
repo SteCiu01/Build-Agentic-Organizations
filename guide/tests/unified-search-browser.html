@@ -17,8 +17,10 @@ async function run(){
  click('#quick-search-open');assert($('#quick-search').open&&d().activeElement.id==='quick-query','Accessible dialog autofocus '+width);
  input('#quick-query','adaptive orchestration');assert($$('.quick-result').length>0,'Search matches '+width);
  assert($('.quick-result').textContent.toLowerCase().includes('adaptive orchestration'),'Relevant first result '+width);
+ assert($('[role="group"][aria-label="Guide pages"]')&&$('[role="group"][aria-label="Source documents"]'),'Results clearly separate guide pages from original sources '+width);
  key('#quick-query','ArrowDown');assert(!!$('#quick-query').getAttribute('aria-activedescendant'),'Keyboard selection '+width);
  input('#quick-query','the biggest gap');assert($$('.quick-result').some(a=>a.href.includes('CONTRIBUTING.md!the-biggest-gap-other-harnesses')),'Exact heading deep link '+width);
+ assert(!$$('.quick-result').some(a=>a.getAttribute('href')==='#doc/CONTRIBUTING.md'),'A strong heading match suppresses the body-only duplicate parent '+width);
  input('#quick-query','zzz-no-match-fixture');assert($$('.quick-result').length===0&&!$('#quick-empty').hidden,'No results '+width);
  click('#quick-clear');assert($('#quick-query').value===''&&$$('.quick-result').length>0,'No-results recovery '+width);
  assert(noOverflow(),'Search layout '+width);

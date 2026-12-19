@@ -7,7 +7,9 @@ const click=s=>{const el=$(s);if(!el)throw Error('Missing '+s);el.click()};
 const input=(s,v)=>{const el=$(s);el.value=v;el.dispatchEvent(new (w().Event)('input',{bubbles:true}))};
 async function route(hash){w().location.hash=hash;await wait(250)}
 async function run(){
- const source=await fetch('./data.json').then(r=>r.json());
+ const release=await fetch('./release.json').then(r=>r.json());
+ const dataPath=Object.keys(release.artifact_hashes).find(p=>/^data\.[a-f0-9]{16}\.json$/.test(p));
+ const source=await fetch('./'+dataPath).then(r=>r.json());
  for(let i=0;i<30&&!$('#nav-filter');i++)await wait(150);
  for(const width of [320,375,390,768,1024,1440]){
  frame.width=width;await wait(150);await route('home');
@@ -35,6 +37,12 @@ async function run(){
  await route('library?scope=copilot');assert($$('.result').length===source.docs.filter(x=>x.skill&&x.path.startsWith('harness-specific-skills/github-copilot/')).length,'Copilot shortcut '+width);
  await route('library');assert($$('.result').length===source.docs.length&&!$('#onlyskill').checked&&$('#category').value==='','Default library resets scope '+width);
  input('#search','adaptive orchestration');click('.result p a');await wait(250);w().history.back();await wait(250);assert($('#search').value==='adaptive orchestration','Browser Back restores library filter '+width);
+ await route('doc/general-skills%2Fadaptive-orchestration%2FSKILL.md');
+ const title=$('.article h1');
+ assert(title?.closest('.doc-heading')&&title.getBoundingClientRect().top<w().innerHeight,'Skill title visible before overview '+width);
+ assert(title?.compareDocumentPosition($('.skill-reader-summary'))&w().Node.DOCUMENT_POSITION_FOLLOWING,'Overview follows original skill title '+width);
+ assert($$('.doc-heading a[download]').length===2,'Exact ZIP and SKILL.md actions by title '+width);
+ assert(noOverflow(),'Skill reader layout '+width);
  await route('illustrations');
  assert($$('.gallery-card').length===source.coverageImages.length,'All figures displayed '+width);
  assert($$('.gallery-section').length===4,'Grouped gallery '+width);
@@ -44,6 +52,10 @@ async function run(){
  assert($$('.download-card').length===source.downloads.filter(x=>x.skills>1).length,'Collections '+width);
  assert($$('.individual-row').length===source.downloads.filter(x=>x.skills===1).length,'All individual packages '+width);
  assert($$('.individual-row a[href^="#doc/"]').length===source.docs.filter(x=>x.skill).length,'Read-before-download links '+width);
+ assert($('.collection-grid').compareDocumentPosition($('#install-guide'))&w().Node.DOCUMENT_POSITION_FOLLOWING,'Collections appear before installation '+width);
+ click('#browse-individual');assert(d().activeElement?.id==='download-search','Individual shortcut focuses search '+width);
+ const revision=$('.download-intro-actions a[href*="/tree/"]');
+ assert(revision?.href.endsWith(source.revision)&&revision.textContent.length<source.revision.length,'Concise link retains exact source identity '+width);
  assert($('#install-guide').textContent.includes('Extract'),'Extraction guidance '+width);
  input('#download-search','zzz-no-match-fixture');assert(!!$('#clear-download-filters'),'Download recovery visible '+width);click('#clear-download-filters');
  assert($$('.individual-row').length===source.docs.filter(x=>x.skill).length,'Download recovery '+width);

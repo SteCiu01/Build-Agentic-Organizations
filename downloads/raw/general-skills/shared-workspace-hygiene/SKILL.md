@@ -56,7 +56,7 @@ Treat the shell as a single-user resource.
 - **Never while another agent may be using it.** In a parallel group, at most one child needs the terminal.
 - **Multi-statement work goes into a script** in the task folder, run by path with output redirected to a file beside it. Long one-liners are where variables get mangled and the shell is left waiting on an unclosed block.
 - **Do not rely on the current directory.** Another agent may have changed it. Use absolute paths, or a script that resolves its own location.
-- **No output is not proof of a hang.** Re-run once in a form that forces output before concluding anything.
+- **No output is not proof of a hang.** Check the process, its exit status and the target without changing it. Repeat a harmless read if needed. If a write may have run, reconcile it before any retry.
 - **Use the recorded path of a tool**, not whatever is first on `PATH`.
 - **Do not kill processes** you did not start. Stop and report.
 

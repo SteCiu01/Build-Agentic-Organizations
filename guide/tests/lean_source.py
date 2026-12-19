@@ -3,7 +3,7 @@ import base64, json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from build import ROOT,build,dump,sha,REPOSITORY_TOUR,tour_url
-from validate import validate
+from validate import validate, immutable_path
 with tempfile.TemporaryDirectory() as d:
     t=Path(d); source=t/'source'; shutil.copytree(ROOT/'content/source',source)
     files=source/'assets/site-tour.gif'
@@ -13,7 +13,7 @@ with tempfile.TemporaryDirectory() as d:
     rev='a'*64; manifest=t/'manifest.json'; out=t/'out'
     dump(manifest,{'revision':rev,'files':{p.relative_to(source).as_posix():{'sha256':sha(p.read_bytes()),'bytes':p.stat().st_size} for p in source.rglob('*') if p.is_file()}})
     build(source,manifest,out);validate(out,source,manifest)
-    assert tour_url(rev) in json.loads((out/'data.json').read_text())['docs'][0]['html'] or any(tour_url(rev) in doc['html'] for doc in json.loads((out/'data.json').read_text())['docs'])
+    assert tour_url(rev) in json.loads(immutable_path(out,'data.json').read_text())['docs'][0]['html'] or any(tour_url(rev) in doc['html'] for doc in json.loads(immutable_path(out,'data.json').read_text())['docs'])
     assert not (out/'media'/REPOSITORY_TOUR).exists()
     # Fresh checkout: sync.py must create missing guide/content, and reject dirty source.
     subprocess.run(['git','init','-q',str(source)],check=True)

@@ -40,10 +40,13 @@ For an organization, use workspace-root `.mcp.json` and nothing else. Leave `.vs
 | Field | Notes |
 | --- | --- |
 | `type` | `stdio`, `http`, or legacy `sse` |
-| `command`, `args`, `env`, `cwd` | stdio. Install the runtime where the harness runs. |
+| `command`, `args`, `env` | stdio. Install the runtime where the harness runs. |
+| `cwd` | stdio, **Copilot user configuration only**. Workspace-root `.mcp.json` does not support it. |
 | `url`, `headers` | http |
 | `tools` | The tools made available. `["*"]` is all of them. **List exact names.** |
 | `oauthClientId` | A flat field, for a pre-registered OAuth client |
+
+The example uses `<workspace>` as a placeholder, not a configuration variable. Resolve the launcher path during setup on the target machine. If the server needs files relative to the project, let the launcher resolve them from its own location rather than relying on the session's working directory.
 
 ## Two layers of tool restriction
 

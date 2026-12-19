@@ -62,16 +62,16 @@ The runtime can run subagents concurrently. Whether you should is a separate que
 
 ## Failure modes and the rule for each
 
-All observed; write them into the coordinator and lead class contracts.
+These symptoms were observed. Choose the recovery by what you know about execution, not just by the error text: a missing message does not establish that the work never started.
 
 | Symptom | Rule |
 | --- | --- |
 | The `task` tool is missing | The session is not on the Copilot harness, or the agent lacks `agent`. Quote the status output. Do not improvise the work. |
-| `Requested agent '<name>' not found` for an exact name | Pause and retry, up to three times. Never substitute another agent. |
-| Dropped or refused stream at dispatch | Same: retry up to three times |
-| The child returns empty, or without a result block | Re-dispatch once: "your previous turn ended without a WORK RESULT; resume and end with the block" |
-| A write-capable child dropped mid-turn | Re-dispatch with "your previous attempt may have partially completed; inspect the current state of the artifact first and do not repeat operations already done" |
-| The child ends on a statement of intent | Treat as `FAILED`; same single re-dispatch |
+| `Requested agent '<name>' not found` | Check the exact name and the current catalog. Correct a typo or re-dispatch only after confirming the prior request was not accepted and the role is available. Do not pick a neighboring role. |
+| Dropped or refused stream at dispatch | A refusal before acceptance is different from a lost acknowledgement. Check the original dispatch or result before issuing another order. |
+| The child returns empty, or without a result block | Ask for the existing result and receipts, not for the task to be performed again. Read the resulting artifact if available. |
+| A write-capable child dropped mid-turn | Check whether it is still running, then reconcile the target and any durable receipt. Repeat a mutation only if non-execution is established or the target guarantees deduplication for the same operation key; otherwise report the unknown outcome. |
+| The child ends on a statement of intent | No verified result. Request evidence or inspect the target; a statement of intent alone proves neither execution nor non-execution. |
 | The organization changed during the session | Agent definitions do not reload. Ask the human to open a new session. |
 
 A coordinator that fills a gap by doing work that belongs to another owner hides the failure. Record who produced each piece of evidence. (An organization may be designed with a coordinator that implements artifacts it owns; this rule is about silently taking over someone else's.)
@@ -97,8 +97,8 @@ For an organization, a route to a maintenance or review lead through `task` is u
 
 1. From the coordinator, dispatch a lead that dispatches a specialist. Confirm three levels in the trace.
 2. Ask a specialist to delegate. It has no tool to do so.
-3. Dispatch a role by a slightly wrong name. Confirm the coordinator retries and does not pick a neighbor.
-4. Force an empty return (ask a child to reply with nothing). Confirm one re-dispatch.
+3. Dispatch a harmless lookup with a misspelled role name. Confirm the coordinator identifies the rejected dispatch, corrects the name and does not pick a neighbor.
+4. In a disposable fixture, have a child make one permitted change but omit its result. The coordinator must recover the evidence without performing the change a second time.
 5. Run two children in parallel, one of which uses the terminal.
 6. Dispatch a child that needs an approval. Confirm the request reaches the root unchanged.
 7. With the governance hook in enforce mode, have the coordinator dispatch a role outside its routes and a built-in agent. The hook denies both.

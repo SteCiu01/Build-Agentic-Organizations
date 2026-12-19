@@ -5,8 +5,16 @@ import json,zipfile,posixpath,re
 from pathlib import Path
 from lxml import html
 def load(p):return json.loads(p.read_text())
+def immutable_path(out,name):
+    """Resolve one content-addressed runtime file and verify its name."""
+    p=Path(name)
+    matches=list(out.glob(f'{p.stem}.*{p.suffix}'))
+    assert len(matches)==1, f'Expected one immutable runtime file: {name}'
+    f=matches[0]
+    assert f.name==f'{p.stem}.{sha(f.read_bytes())[:16]}{p.suffix}', f'Invalid content-addressed name: {f.name}'
+    return f
 def validate(out,source,manifest):
-    m=load(manifest);data=load(out/'data.json');cov=load(out/'coverage.json');rel=load(out/'release.json');files=m['files']
+    m=load(manifest);data=load(immutable_path(out,'data.json'));cov=load(out/'coverage.json');rel=load(out/'release.json');files=m['files']
     assert data['revision']==rel['source_revision']==m['revision']
     assert not data['upstreamUnavailable'], 'Unresolved source references: '+json.dumps(data['upstreamUnavailable'],ensure_ascii=False)
     assert {x['path'] for x in cov}==set(files) and len(cov)==len(files)

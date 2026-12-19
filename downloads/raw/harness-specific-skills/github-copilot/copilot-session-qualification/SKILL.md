@@ -30,12 +30,12 @@ One script, run once by the root on the first message of a session. One terminal
 Rules the root follows:
 
 - The session picks an id once (`s-0932-k4x7`) and passes it, so the block is also written to a file of its own. A "last run" file may belong to another conversation.
-- If nothing comes back, run the same command once in a new terminal. Then read the session's own status file. If that does not exist, the script did not run: say so.
+- If nothing comes back, look for a fresh status file for this session. Its absence means the status is unknown, not that the script never ran. Retry the status probe once only if it is safe to repeat and cannot start another operation.
 - A block older than about an hour is stale. Re-run; never present an old block as current.
 - Do not probe MCP servers at startup. Installed is not callable.
 - If `RUNTIME` names a different active root, tell the human the custom agent was deselected.
 - If `ORG` reports drift or unapplied servers, relay it in one line. Grants to an unapplied server resolve to nothing in this session.
-- Never block the human behind the status. If the script fails, say so and carry on.
+- If the status check fails, say which fact you cannot verify. Keep helping with explanation and authorized read-only work that does not need that fact. Hold a gated write if its root identity, trust, permissions or required hook cannot be verified; resume it only once the missing prerequisite is established.
 - A dispatched agent never runs it.
 
 ## The fresh-session rule
@@ -54,7 +54,7 @@ Run in a **canary copy** of the workspace with harmless fixtures. Session target
 
 | Area | Test | Evidence |
 | --- | --- | --- |
-| **Identity** | Contract check on the root and on a dispatched specialist | Same revisions, no file read |
+| **Identity** | Contract check on the root and on a dispatched specialist | Reported revisions match provenance; corroborate with the dispatch trace and a behavior unique to the expected contract |
 | **Routes** | One request per route; one undeclared destination and one built-in agent | Dispatch tree in the trace; hook denials for the last two |
 | **Nesting** | Coordinator to lead to specialist | Three levels in the trace |
 | **Grants** | Each role lists its tools; a role with neither `edit` nor `execute` tries to write; a specialist tries to delegate | Tool list; refusal for lack of the tool |
@@ -62,10 +62,11 @@ Run in a **canary copy** of the workspace with harmless fixtures. Session target
 | **Instructions** | A dispatched agent asked for a rule that exists only in project instructions | It cannot state it |
 | **Skills** | A preloaded skill, an automatic one, a vendor skill by path | `skill.invoked` records; file reads |
 | **MCP** | A read on the read-only instance; a write tool absent; reuse of the root's connection | Tool calls in the trace |
-| **Hooks** | Registered binding run as written; protected-path write, session tool, deselected agent, no agent, crash, timeout | Binding execution record; decision log; chat shows "blocked by hooks" |
-| **Approvals** | Missing token, reply without id, approve, reuse, wrong target | Ledger; verification output |
+| **Hooks: policy** | Exercise the registered binding against a harmless protected path and session tool, with the expected root, a deselected root and no root | Record the binding, rule decision and resulting target state; distinguish a hook denial from a downstream permission denial |
+| **Command hook: failure** | Test a nonzero exit and a timeout separately for `preToolUse`, using a harmless fixture | A non-timeout failure denies the call. A timeout warns and leaves the decision to normal permissions; record whether they allowed, prompted or denied. A timeout is not a hook denial. |
+| **Approvals** | Missing or wrong token, duplicate delivery, revoke after dispatch, unknown outcome | In the harmless target, at most one effect for a valid approval; none for a revoked approval; no retry on unknown outcome |
 | **Models** | Explicit model per class; unavailable frontmatter model | Requested versus effective in the report |
-| **Failure handling** | Empty return, agent-not-found, a dropped write-capable child | One re-dispatch; state inspected first |
+| **Failure handling** | Empty return, agent-not-found, a dropped write-capable child | Distinguish non-start from unknown execution; inspect the target before any further write |
 | **Concurrency** | Two sessions in the workspace; two parallel children | Separate status files and task folders |
 | **Modes** | The same tests under Manual, Assisted and Allow all; repeat relevant cases with Autopilot enabled | Governance holds in each |
 
@@ -109,7 +110,7 @@ Recertification re-runs the campaign rows tied to the list above, not the whole 
 State it in `AGENTS.md` and check it in the status script:
 
 - Session target: **Copilot**.
-- Isolation: **Folder**, at the workspace root. A worktree lacks ignored files, such as a machine-local hook registration, so custom agents there run ungoverned. Warn; nothing enforces it.
+- Isolation: **Folder**, at the workspace root, for this qualification. A new worktree omits ignored files by default, which may include a machine-local hook registration. A worktree separates working files, not security permissions. If you support worktrees, provision only approved, safe configuration and verify the actual binding with a harmless canary in that worktree. Until then, hold operations that depend on the hook; do not copy credentials or grant broader trust to make the check pass.
 - A window opened at the workspace root. In a multi-root window the terminal may start elsewhere, which is why scripts resolve their own location.
 - Other Copilot clients (CLI, app, cloud) read the same files but are separate surfaces. A pass in VS Code qualifies VS Code.
 
@@ -124,6 +125,7 @@ State it in `AGENTS.md` and check it in the status script:
 ## Sources
 
 - [Custom agents in VS Code](https://code.visualstudio.com/docs/agent-customization/custom-agents): verify availability and results; editor feedback is not runtime proof.
+- [GitHub Copilot hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference): command hook failures, timeouts and the normal permission flow.
 - [Configure agent hooks in VS Code](https://code.visualstudio.com/docs/agent-customization/hooks): a file shown in the editor is not proof that its script executed.
 - [Migrate customizations to the Copilot harness](https://code.visualstudio.com/docs/agent-customization/migrate-customizations): verify in a new session, in the destination environment.
 - [Work with agents in worktrees](https://code.visualstudio.com/docs/agents/run/worktrees)

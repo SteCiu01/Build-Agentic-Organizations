@@ -37,7 +37,7 @@ async function run(){
  w().history.back();await wait(250);assert($('#search').value==='adaptive orchestration','Browser Back restores filters '+width);
  assert(noOverflow(),'Reader layout '+width);
  await route('doc/LICENSE');assert($('.article h1')?.textContent==='LICENSE'&&!$('.toc')&&$('.doc-layout').classList.contains('doc-no-toc'),'Plain reference heading and no empty TOC '+width);assert(noOverflow(),'Plain reference layout '+width);
- await route('downloads');assert($('.section-head').textContent.includes('their own reference files')&&$('.section-head a[href="#library"]'),'Download scope guidance '+width);
+ await route('downloads');assert($('.download-cross-references').textContent.includes('their own reference files')&&$('.download-cross-references a[href="#library"]'),'Download scope guidance '+width);
  await route('library?scope=general');assert(d().title.startsWith('Knowledge center ·'),'Filtered library title '+width);
  await route('simulation');assert($('.sim-intro h1').textContent==='Case study simulator','Semantic simulator title '+width);
  await route('invalid-page-v14');assert(d().title.startsWith('Page not found ·')&&!$('#nav [aria-current=page]'),'Unknown page title and current state '+width);

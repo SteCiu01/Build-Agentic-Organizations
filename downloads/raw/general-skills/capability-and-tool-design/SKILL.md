@@ -68,7 +68,7 @@ The distinction decides what an agent may do next.
 | Situation | Meaning | Agent does |
 | --- | --- | --- |
 | Tool not granted to this role | A privilege it does not hold | Return `BLOCKED`. Never reach the effect another way. |
-| Transport unavailable (server down, tool marked missing) | A route is closed | Take the next documented rung of the tool ladder and say so |
+| Transport unavailable before dispatch | No execution on that route | Use the next documented, independently authorized rung, if one exists. |
 | A denial, a consent prompt declined, a policy block | A refusal | Stop. A refusal is not an availability problem. |
 
 Each role gets a short **tool ladder**: first choice, documented fallback, last resort. Unsupported is not failed, and a failed command is not permission to hand-edit the underlying file.
@@ -78,7 +78,7 @@ A fallback rung is for a closed route only. It is eligible when it is supported,
 ## Working with live systems
 
 - Probe lazily: one cheap read on first use, not a sweep at startup.
-- Bound every call with a timeout. On breach, switch transport instead of looping.
+- Bound every call with a timeout. If a write times out after submission, query the operation id or the target's authoritative state. Do not switch transport and submit it again. A retry is safe only when nonexecution is confirmed or the service guarantees replay of the same idempotency key, with the original scope and authorization still valid.
 - An accepted asynchronous call is not success. Poll to a terminal state, then read back.
 - A successful save proves nothing. Read back, then run.
 - Discover tool names from the session's list each time. A remembered name may have been renamed.
@@ -96,7 +96,7 @@ A fallback rung is for a closed route only. It is eligible when it is supported,
 
 ## Acceptance checks
 
-- Lint: no missing or empty tool list, no wildcard, no bare server name, no unknown tool, no write tool on a read-only role, no dispatch tool on a specialist.
+- Lint: no missing tool list, no accidentally empty list (an intentionally empty grant must be authorized and runtime-qualified), no wildcard, no bare server name, no unknown tool, no write tool on a read-only role, no dispatch tool on a specialist.
 - A harmless read probe succeeds from a root and from a dispatched child.
 - A specialist asked to do something outside its grants returns `BLOCKED` and does not use the shell instead.
 - The status report distinguishes installed, configured and callable for each integration.

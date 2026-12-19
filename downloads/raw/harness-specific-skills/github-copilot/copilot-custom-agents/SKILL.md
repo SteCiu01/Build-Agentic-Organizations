@@ -15,7 +15,7 @@ General practice for the content of a role is in [agent-instruction-writing](../
 | --- | --- | --- |
 | `name` | Display name and **dispatch name** | Other agents invoke it by this exact string. Keep it stable. |
 | `description` | What it does and when to use it | Required by the Copilot schema. Coordinators choose from it. |
-| `tools` | The tools the agent may use | Omitted means all tools. `[]` means none. See below. |
+| `tools` | The tools the role requests | Omitted requests all available tools; `[]` requests no optional tools. Check what the runtime actually exposes. |
 | `user-invocable` | Show in the agent picker | Default `true`. `false` hides a dispatched-only role. |
 | `disable-model-invocation` | Prevent other agents from invoking it | Default `false`. Leave `false` for anything that must be dispatched. |
 | `model` | Preferred model, or an ordered list | First available wins. See [copilot-model-selection](../copilot-model-selection/SKILL.md). |
@@ -63,6 +63,8 @@ Take names from editor completions with the Copilot harness selected, and then *
 | `agent` | `task` and the tools that read and message dispatched agents |
 | `search` | **resolved to nothing** in that runtime, although it is a documented alias. `grep` and `glob` worked. Test before relying on it. |
 
+An empty list does not prove that the agent has no capabilities. The runtime can retain required tools, and VS Code does not forward `strict-tools-list` when it converts the agent file. Inspect the active session's tool inventory, then test the specific restriction with a harmless fixture. File permissions and service grants still apply.
+
 Two consequences worth stating in your own documentation:
 
 - **`execute` is write access.** A shell can write files and call APIs. Never describe an agent holding it as read-only.
@@ -70,12 +72,12 @@ Two consequences worth stating in your own documentation:
 
 ## Lint list
 
-Reject each of these before a session ever sees the file. Each has a matching negative fixture in a qualified organization's test suite.
+Flag these before a session sees the file. An intentionally tool-limited role can have an empty list; qualify its effective permissions instead of adding a tool just to satisfy lint.
 
 | Finding | Why it matters |
 | --- | --- |
 | `tools` missing | The agent gets every tool |
-| `tools: []` | The agent can do nothing, usually by accident |
+| `tools: []` on a role that needs a specific tool | The required grant is missing. Do not infer the effective tool inventory from this field alone. |
 | `'*'` | Everything, including tools added later |
 | `'<server>/*'` or a bare server name | The whole server, including tools added by an update |
 | A source wildcard such as `'mcp:*'` | Broad by construction, never an exact grant |
@@ -108,7 +110,7 @@ Two shortened rendered examples are in [references/agent-file-example.md](refere
 
 1. The agent appears under **Agents** in **Chat: Open Customizations** without file errors.
 2. Selectable roles are in the picker; dispatched-only roles are not.
-3. In a new session, ask the agent for a contract check. It reports its revisions without reading a file.
+3. In a new session, ask the agent for a contract check without reading a file. Compare the reported revisions with generated provenance and a harmless behavior unique to the expected contract. The reply alone is not proof of what loaded.
 4. Ask it to list the tools it can call and compare with the generated grants.
 5. Ask a role with neither `edit` nor `execute` to change a file, and a role without `agent` to delegate. Both must fail for lack of the tool, not by choice. A role that lacks `edit` but holds `execute` proves nothing here: whether it writes is then a matter of behavior, hooks and file permissions.
 6. Dispatch the same role from a coordinator and repeat checks 3 to 5.

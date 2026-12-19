@@ -3,12 +3,12 @@ import json,shutil,tempfile,hashlib,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from build import ROOT,build,dump,sha
-from validate import validate
+from validate import validate, immutable_path
 with tempfile.TemporaryDirectory(dir=ROOT/'tests') as td:
  t=Path(td); source=t/'source';shutil.copytree(ROOT/'content/source',source);manifest=t/'manifest.json';out=t/'build'
  def stamp(rev):
   dump(manifest,{'revision':rev,'files':{p.relative_to(source).as_posix():{'sha256':sha(p.read_bytes())} for p in source.rglob('*') if p.is_file()}})
- def run(rev):stamp(rev);build(source,manifest,out);validate(out,source,manifest);return json.loads((out/'data.json').read_text())
+ def run(rev):stamp(rev);build(source,manifest,out);validate(out,source,manifest);return json.loads(immutable_path(out,'data.json').read_text())
  first=run('fixture-1');tour=source/'assets/site-tour.gif';p=source/'general-skills/fixture-new/SKILL.md';p.parent.mkdir();p.write_text('# Fixture skill\n\nunique search marker')
  q=p.parent/'references'/'ref.md';q.parent.mkdir();q.write_text('# New reference')
  z=source/'harness-specific-skills/fake-harness/new-skill/SKILL.md';z.parent.mkdir(parents=True);z.write_text('# Another harness skill')

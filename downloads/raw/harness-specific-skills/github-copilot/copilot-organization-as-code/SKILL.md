@@ -47,7 +47,7 @@ Illustrative roster entries and policy excerpts are in [references/source-exampl
 ## What the generator does
 
 1. **Read** the authored sources and the machine-local environment record. Detect the environment when the record is missing: MCP server namespaces come from what is installed, never from a constant.
-2. **Resolve** every capability profile to exact grants: built-in aliases and `server/tool` names. Stop on an unknown profile, tool or model class, and on an empty tool list.
+2. **Resolve** every capability profile to exact grants: built-in aliases and `server/tool` names. Reject an unknown profile, tool or model class, a missing grant declaration, or a profile that unexpectedly resolves to zero tools. A role explicitly assigned no optional tools is a valid, distinct policy choice.
 3. **Derive routes.** Each role's destinations come from the route policy's from/to selectors. Refuse a policy that would let a specialist or QA dispatch, or a lead dispatch a lead.
 4. **Render** each agent:
    - frontmatter: `name`, `description`, `user-invocable`, `disable-model-invocation`, `model` (dispatched roles only), `skills`, `tools`;
@@ -62,7 +62,7 @@ Print a reminder at the end: open a new Copilot session, because a running one k
 ## Rendering rules specific to Copilot
 
 - **Single-line, canonical frontmatter.** Plain `key: value` lines, values in single quotes, lists as one-line flow lists. No quoted keys, no space before the colon, no inline comments. The reason is defensive: content the runtime does not recognize is ignored rather than reported, and an agent whose `tools` field is not read gets the documented default, which is all tools.
-- **Never emit an empty or missing `tools` list** for an organization role.
+- **Always emit `tools`.** Render an explicitly authorized no-optional-tool profile as `tools: []`; do not omit the field or add a tool just to satisfy lint. Qualify the effective tools in a fresh session before relying on the restriction.
 - **Exact grants only.** No `*`, no `server/*`, no bare server name.
 - **No `handoffs`, no agent-level `mcp-servers`.** See [copilot-custom-agents](../copilot-custom-agents/SKILL.md).
 - **`model` only on roles the human cannot select.** For entry-point roles the human's model choice stands.
@@ -76,7 +76,7 @@ Run it without a session, on every change:
 | Area | Checks |
 | --- | --- |
 | **Inventory** | Every roster role has a file, no extra files, invocation flags match the roster |
-| **Grants** | The lint list in [copilot-custom-agents](../copilot-custom-agents/SKILL.md): missing or empty tools, wildcards, bare servers, unknown tools, legacy names, write tools on read-only roles, the delegation tool on specialists |
+| **Grants** | The lint list in [copilot-custom-agents](../copilot-custom-agents/SKILL.md): missing `tools`, unexpected empty lists, wildcards, bare servers, unknown tools, legacy names, write tools on read-only roles, the delegation tool on specialists. Accept `tools: []` only when the authored role explicitly requires no optional tools |
 | **Obsolete fields** | `handoffs`, `mcp-servers`, `model` on a selectable role |
 | **Contracts** | Organization and class contract embedded verbatim, with current revisions |
 | **Routes** | Recomputed independently from the policy and compared |

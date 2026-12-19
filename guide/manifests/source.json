@@ -13,8 +13,8 @@
       "sha256": "0644e04cfac76e5fdbda6bba8567fcbaf17d661c65cb6a8a9e8bb433ff17568a"
     },
     "README.md": {
-      "bytes": 24286,
-      "sha256": "e47578e5077c59758f4e714baf6982658f71abc88a8db4b5c11446b61c20aac2"
+      "bytes": 25186,
+      "sha256": "ddb22ae693144c16d9cfc02578c067767f631b0d0f7694e1bcd2f7c0c2525626"
     },
     "SOURCES.md": {
       "bytes": 7033,
@@ -25,8 +25,8 @@
       "sha256": "b9345e29b825926bbc85d00698fb8a914ca5f514c1a898bc9e88851fcdfba104"
     },
     "assets/case-study/approval-and-release.png": {
-      "bytes": 379898,
-      "sha256": "883804b04e326c3889db4b4a70de003a294e049aec8251f4f7ad555d22248f38"
+      "bytes": 437345,
+      "sha256": "877aa62d13a6dfe693c73f3dbcdc388f7fdd17db482bdbba4f006850e7bb0cb4"
     },
     "assets/case-study/full-feature.png": {
       "bytes": 386230,
@@ -53,8 +53,8 @@
       "sha256": "bb134fa9013fc67c6f7b4eec5cfc2b2922fd44de9022a149afc60a68a1100af2"
     },
     "assets/case-study/when-things-go-wrong.png": {
-      "bytes": 385542,
-      "sha256": "48bfab3a04e7de55b50b386cbcd6a5d2ef5cc4bd9601ad0f549144af097772ec"
+      "bytes": 451860,
+      "sha256": "1c4674af5cf68484a77f99d236cc3db8fadce49bf71bbeca107576cf1b2577a6"
     },
     "assets/contracts.png": {
       "bytes": 185953,
@@ -81,8 +81,8 @@
       "sha256": "4513dd337c629ab67f27361d2969fde0f51618afc87b6e793a4e25dfef563f30"
     },
     "assets/diagram-source/case-study/approval-and-release.html": {
-      "bytes": 5199,
-      "sha256": "ef50e546ec3ad82463c4cf784e1ba97c532d78f7f9004f1f556892d0ba11a269"
+      "bytes": 5136,
+      "sha256": "2059537b8cc3306d00e6c307f94472a946ad412d0f5bbce718125d9a321939f4"
     },
     "assets/diagram-source/case-study/full-feature.html": {
       "bytes": 5145,
@@ -109,8 +109,8 @@
       "sha256": "7cd41b3d0dac64acc11ab90593e5c74b01ed82f73d1700d414ead1f39e012ee4"
     },
     "assets/diagram-source/case-study/when-things-go-wrong.html": {
-      "bytes": 4824,
-      "sha256": "d0350d46c40fe3b27079c07a29fc88bd35ae3899f6ee854e10624de54cab605e"
+      "bytes": 4834,
+      "sha256": "2f40ad90e246a10d0f67e9be383f723f887558cda5cdd178187707e137a89dd7"
     },
     "assets/diagram-source/contracts.html": {
       "bytes": 3293,
@@ -137,8 +137,8 @@
       "sha256": "7cde72703ec36b78ff2b72833b9591d0a1f0b2e853be6153fc66e2be74c4cc3d"
     },
     "assets/diagram-source/governance.html": {
-      "bytes": 3347,
-      "sha256": "1399667ebb6c1ef1cca19340c4c2e22ba60f31befbefba7f2c6c81b14b13f5b4"
+      "bytes": 3357,
+      "sha256": "49931552322e4b361f05d726d263f5207ef215a12e62066928dfb394b2b5f52a"
     },
     "assets/diagram-source/lifecycle.html": {
       "bytes": 3519,
@@ -161,8 +161,8 @@
       "sha256": "c3e91bd99a0c532fb8aac28ef03c3ecce0f9457bc124c0995599d2d642fbacdb"
     },
     "assets/governance.png": {
-      "bytes": 223150,
-      "sha256": "6f898c68aeb9ca1b23fe421cb4d048c0d17833797b1fb4645de527815bd4875e"
+      "bytes": 267674,
+      "sha256": "012a9796f222a7a225c0f32719d7d33a277004a63e27318591d7e31412ab7ea1"
     },
     "assets/lifecycle.png": {
       "bytes": 171089,
@@ -185,8 +185,8 @@
       "sha256": "4df7c2bd1b35fd4d7b9652bbaed02dc15ff1cfe6d8725b33789278c70879e349"
     },
     "case-study/README.md": {
-      "bytes": 27416,
-      "sha256": "c2d65f7ead1598ddeac3fd2c75dd06bd28e09cb06b71b274f208d01f47fbb21a"
+      "bytes": 28006,
+      "sha256": "09d441c3ef1427666478efb7679bf1c35609589720f8bed8f394a9de50f0e931"
     },
     "case-study/organization.json": {
       "bytes": 5710,
@@ -201,52 +201,52 @@
       "sha256": "55a94242b3b048f5a436c24a82891a816531bc67119147d8267792aea0c8f3dc"
     },
     "general-skills/adaptive-orchestration/SKILL.md": {
-      "bytes": 6394,
-      "sha256": "415b987025076015ecf50e7b7426b9a61fecb52471fa825bb837afea2d31c013"
+      "bytes": 6570,
+      "sha256": "e9389ede687a17995852566f3667a174e8dc67121de27053d4426169887ee8eb"
     },
     "general-skills/adaptive-quality-assurance/SKILL.md": {
-      "bytes": 6178,
-      "sha256": "28f57e7e05336653ea51b220d5f4c4552d5820afbb18c8d5fe2e0f94c1b30fa1"
+      "bytes": 6246,
+      "sha256": "bd2720fb221d42ec1b56a8033b1f84dbe0563d563f0f1398e32647bca45d7f62"
     },
     "general-skills/agent-instruction-writing/SKILL.md": {
       "bytes": 5924,
       "sha256": "6cf2b8dce958a8c74b556257ccd06212d68cda75c863c37596379840d43d8f8b"
     },
     "general-skills/capability-and-tool-design/SKILL.md": {
-      "bytes": 7572,
-      "sha256": "e633b0345a66778edb51269dad5242711b82b7bb8b7ec1edb2ac6e9aa3e4bcec"
+      "bytes": 7929,
+      "sha256": "abb85343becd9037fa5cfb5d883366cee880b770582ee2c01bbf183d1956242a"
     },
     "general-skills/context-engineering/SKILL.md": {
-      "bytes": 7199,
-      "sha256": "7589a71b4bc178d1f7b859037cbcf8583c3dad21e1532a1eedae97c51a85c52d"
+      "bytes": 7306,
+      "sha256": "836a287010d130f2fbeeecd4da3aefb379ec8506c43536c0c0eeef0da4e54139"
     },
     "general-skills/credit-aware-execution/SKILL.md": {
-      "bytes": 5506,
-      "sha256": "8bc2301ca181cf39ea6af7ac03453c60d2c409f5844df92898e055b0cfd6f1dc"
+      "bytes": 5787,
+      "sha256": "115279532f5dcc9b7f16efee5d653046f6427e7d38d03e5ed958a03516bd4a77"
     },
     "general-skills/dynamic-model-routing/SKILL.md": {
-      "bytes": 6034,
-      "sha256": "b89cfbcf77826c2f5d4e43bb20cd8f321b34a607e7943e14bf1fda12858d72f4"
+      "bytes": 6335,
+      "sha256": "8d7eb53f9e55ede68b1fabd19e8d3c276ae1de0db76c9b9c7b5377a2a434a5ee"
     },
     "general-skills/governance-and-authorization/SKILL.md": {
-      "bytes": 9846,
-      "sha256": "85813d124a4d6b83dfd2ead7cb453a02c8e14c4ccb6ad86d1c2fea5694dfafd9"
+      "bytes": 10951,
+      "sha256": "ac0ee4d7584bdbc8133cfedfce825a83775227f9ac0e9c234e51299409e2cd4c"
     },
     "general-skills/inter-agent-communication/SKILL.md": {
-      "bytes": 8225,
-      "sha256": "36839603dc1fcc9e2a76984aad123395685854a654be6a7887867b8b58e5e0df"
+      "bytes": 8226,
+      "sha256": "db8ea1501700c9878595a25b0f1177249288805e3ad1238345207b43d7d2571c"
     },
     "general-skills/observability-and-incident-handling/SKILL.md": {
-      "bytes": 6771,
-      "sha256": "899473a9409ccc81da64095bd018f7e2ffb93899e9e493d0f90b06f94c6bc76a"
+      "bytes": 6950,
+      "sha256": "bb96d05cbdd24e1082272873831ab61f881ac1232d9276153ba054ecf995b113"
     },
     "general-skills/organization-contracts/SKILL.md": {
-      "bytes": 7393,
-      "sha256": "d2cf47ba09315be039ab73b77d4b254711d382631b6197c325e7fbca871ae5ac"
+      "bytes": 7758,
+      "sha256": "10740887a729b38cabee6e9aef2624d94274b99c877cde4d1cf711b5c6d773d4"
     },
     "general-skills/organization-design/SKILL.md": {
-      "bytes": 6352,
-      "sha256": "4f4c4a03cbd6e9e7566899baf8be2acbf21f3612006007a66fcc1f073a61cd41"
+      "bytes": 6394,
+      "sha256": "3486bf6738ae73e94199fd377482a1b2643555f7a2fc67774998b20aa102f045"
     },
     "general-skills/organization-lifecycle/SKILL.md": {
       "bytes": 7747,
@@ -257,44 +257,44 @@
       "sha256": "788a2982001ae838bd07e451f1b5a5134116da7853f4c84434df6e99dbb5142d"
     },
     "general-skills/organization-validation/SKILL.md": {
-      "bytes": 6720,
-      "sha256": "755cf7710e441ca695878a7f92f624e0389ae11206ca1c7827e54b2ab664b813"
+      "bytes": 6942,
+      "sha256": "429ecee058168919a1b07065c4c952c9232647e5735e1a9703c4c3c0dce024c2"
     },
     "general-skills/shared-workspace-hygiene/SKILL.md": {
-      "bytes": 14055,
-      "sha256": "a288be516001f2dad05c77a6e869c3a34cead975c4554f555110f86ca96a111b"
+      "bytes": 14147,
+      "sha256": "4d780eea6042409fccb8f7ea76aabb38a41738d2f68e841482d443f681923e2e"
     },
     "harness-specific-skills/README.md": {
       "bytes": 2331,
       "sha256": "9de7ccd44b152e88452f24b36a91bc2dc186e82f544af141a5e880f602ea34c1"
     },
     "harness-specific-skills/github-copilot/README.md": {
-      "bytes": 6930,
-      "sha256": "44709470878628db1db0f40d1db0004e3d9a9a395bf915db2d091b4cd73b8314"
+      "bytes": 6946,
+      "sha256": "0b9f9ac918e7f65ef0758fe8bfd282872b490e395b53a9c2358c1a3e42c3d987"
     },
     "harness-specific-skills/github-copilot/copilot-approvals-and-authorization/SKILL.md": {
-      "bytes": 10175,
-      "sha256": "658586071dea2dee59cf9a3bca9c960f978032a06ce5eb2f616f9e68df46ca8b"
+      "bytes": 11294,
+      "sha256": "cadd020569ddc2453b16e626cf56bb2399c429ce796986e19c67e4e86e567b4c"
     },
     "harness-specific-skills/github-copilot/copilot-custom-agents/SKILL.md": {
-      "bytes": 8884,
-      "sha256": "67bfca9fe40af8fdf3dfdde2355c6f2c723491e39e72e6bee05c6e1a0cbdb578"
+      "bytes": 9552,
+      "sha256": "cac1b44f6be9689f9346507058ae4973efb1a1b8efd3c1be7225fcf5482863da"
     },
     "harness-specific-skills/github-copilot/copilot-custom-agents/references/agent-file-example.md": {
       "bytes": 6849,
       "sha256": "70f784d3d17496de4581a945be455370727d65673ce36930f804c8b136ead329"
     },
     "harness-specific-skills/github-copilot/copilot-delegation-and-subagents/SKILL.md": {
-      "bytes": 9329,
-      "sha256": "2d2e0396058ed6eb1fcbebf716ed4a4225220d5b3ec9a2fb9514617c25ffeaa6"
+      "bytes": 9995,
+      "sha256": "0f725a5ba7465403a5fa0e6df8c3e474b014270806199222c7a666d89af26f97"
     },
     "harness-specific-skills/github-copilot/copilot-harness-foundations/SKILL.md": {
-      "bytes": 8429,
-      "sha256": "5a73dfc83cc40aaa664d5924be55e391316e61306aa86150d29fbb4fd6dd1aa8"
+      "bytes": 8450,
+      "sha256": "adc19c0bf78db50edf0f237657f8aca879c39dee41514cd5fdbdb70e4a29f40e"
     },
     "harness-specific-skills/github-copilot/copilot-harness-migration/SKILL.md": {
-      "bytes": 13114,
-      "sha256": "b57aa402f6ae6da87a9276e64e460a3e8c1269c5780362580773d78f2e4815c7"
+      "bytes": 13142,
+      "sha256": "b00b3129937c98c505227011fa57c3355749e1099853a2a5940dbf34d57368d8"
     },
     "harness-specific-skills/github-copilot/copilot-hooks-and-governance/SKILL.md": {
       "bytes": 13649,
@@ -309,29 +309,29 @@
       "sha256": "c9b62d4745b40b565e4c835a86539c2827a7843e5fa25bf16a8aea3ebc64f319"
     },
     "harness-specific-skills/github-copilot/copilot-mcp-and-tool-grants/SKILL.md": {
-      "bytes": 11891,
-      "sha256": "4d623d8e19edcde2d12f56ced919465adf2752f17c2182f1a000f068789940d8"
+      "bytes": 12289,
+      "sha256": "ba3474ad22cc4bdb341272a68de75326e02b7b382c4a559025d3fbf4c5c230c7"
     },
     "harness-specific-skills/github-copilot/copilot-model-selection/SKILL.md": {
-      "bytes": 7731,
-      "sha256": "c3dbfd869a698cc30d7a1ef28e6c55f0e5c39be422c8326dcabf3529518fd45d"
+      "bytes": 8450,
+      "sha256": "b2e9050fbb711e56843b50b8410bd13829c466ba607fd83a13a0b532a70f324c"
     },
     "harness-specific-skills/github-copilot/copilot-organization-as-code/SKILL.md": {
-      "bytes": 8417,
-      "sha256": "19e7078189827b15e5448636f894a988cddcfeb338ed8ae3aa205ab89cebf151"
+      "bytes": 8821,
+      "sha256": "5ba2e65ea58c00ae4415ce4f537d091caeccaf906d97fad7c5344cf414aa87a3"
     },
     "harness-specific-skills/github-copilot/copilot-organization-as-code/references/source-examples.md": {
       "bytes": 5212,
       "sha256": "b1aae21d8f0a7eb3b5e1fc4241df6381d3abbbd023e317420913d50870131c9a"
     },
     "harness-specific-skills/github-copilot/copilot-session-qualification/SKILL.md": {
-      "bytes": 9640,
-      "sha256": "26be92bf8247bf57da2bf6a6147556d7b0157165efc199f06365ec9a0ee92be6"
+      "bytes": 11058,
+      "sha256": "bf53c35450194b3c6f6011a0b9045cbe373e060114caf284cc6a09f684f1bec1"
     },
     "harness-specific-skills/github-copilot/copilot-skills-and-knowledge/SKILL.md": {
       "bytes": 7607,
       "sha256": "0ced3357b7e260021887f9592fa98cb32415894f672df18234c8af4dbe0673fb"
     }
   },
-  "revision": "53c7dddade9df02ae23eb7808236aa6910bfef9505da6ee4637b4f5d42949dea"
+  "revision": "475b6d6e1818a5fac7399392c562b4798002200897974c84c43bbd04fd4e9f7a"
 }

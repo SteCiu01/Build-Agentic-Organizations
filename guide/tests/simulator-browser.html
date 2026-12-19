@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><title>Simulator regression harness</title><style>body{font:14px system-ui;margin:1rem}pre{white-space:pre-wrap}iframe{display:block;height:844px;border:1px solid #999;max-width:none}</style><h1>Simulator browser regression</h1><p>Serve the built site via HTTP; temporarily copy this file alongside its index.html. This harness exercises real DOM, layout, timers and handlers, not physical touch or native Safari.</p><pre id="result">Running…</pre><iframe title="Simulator under test"></iframe><script type="module">
-import {scenarios,STAGE_DWELL_MS,FINAL_DELIVERY_MS} from './simulator.js';
+const release=await fetch('./release.json').then(r=>r.json());
+const modulePath=Object.keys(release.artifact_hashes).find(p=>/^simulator\.[a-f0-9]{16}\.js$/.test(p));
+const {scenarios,STAGE_DWELL_MS,FINAL_DELIVERY_MS}=await import('./'+modulePath);
 const result=document.querySelector('#result'), frame=document.querySelector('iframe');
 let assertions=0, lines=[]; const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function assert(value,message){assertions++;if(!value)throw new Error(message)}
@@ -39,6 +41,9 @@ function inspect(s,index,width){
 try{
  for(const width of [320,360,375,390,420,768,1440]){
   await load(width);const graph=$('.sim-diagram').getBoundingClientRect();assert(graph.top<frame.contentWindow.innerHeight,`${width} graph begins below viewport: ${graph.top}`);
+  assert($('[data-role="human-owner"] .sim-role-state').textContent==='Involved','message-only sender appears idle');
+  assert($('.sim-legend').textContent.includes('Involved'),'message participation is missing from legend');
+  select('#sim-scenario','invitations');assert(visible($('.sim-stage-navigation')),'long scenario lacks stage navigation guidance');
   for(const s of scenarios){select('#sim-scenario',s.id);inspect(s,0,width);for(let i=1;i<s.steps.length;i++){
    if(s.steps[i-1].gate){assert(control('next').disabled&&control('play').disabled,'approval gate leaks');assert(visible(control('decision')),'decision shortcut absent');click('invalid');assert(control('next').disabled&&visible(control('decision')),'invalid approval unlocked');click('approve');assert(!visible(control('decision'))&&$('.sim-playback-status').textContent.includes('Approved')&&!control('play').disabled&&!control('next').disabled,'approved next step unclear')}
    click('next');inspect(s,i,width)
@@ -51,6 +56,12 @@ try{
  }
  click('play');select('#sim-scenario','widget');await sleep(STAGE_DWELL_MS/2+200);assert(stage()===1&&!state(),'stale timer advanced new scenario');
  select('#sim-scenario','deploy');click('next');click('reject');assert(control('next').disabled&&control('play').disabled&&!visible(control('decision')),'rejected release advanced');click('restart');click('next');click('approve');click('revoke');assert(control('next').disabled&&control('play').disabled&&!visible(control('decision')),'revoked release advanced');
+ click('restart');click('next');click('approve');click('next');assert(stage()===3&&visible(control('decision'))&&visible(control('revoke')),'dispatched order cannot be revoked');
+ click('play');click('decision');assert(!state()&&frame.contentDocument.activeElement===$('#sim-approval-heading'),'reviewing approval must pause pre-execution playback');
+ click('revoke');await sleep(STAGE_DWELL_MS/2+150);
+ assert(stage()===3&&control('next').disabled&&control('play').disabled&&!visible(control('decision')),'revoked order advanced or can still act');
+ assert($('.sim-outcome').textContent.includes('no deployment')&&$('.sim-history').textContent.includes('REVOKE REQ-001'),'revocation outcome or event missing');
+ click('back');assert(stage()===2&&control('next').disabled&&!$('.sim-history').textContent.includes('REVOKE REQ-001'),'rewind did not reset the simulated decision');
  // Focused .click() dispatches detail=0 like keyboard activation, allowing
  // deterministic verification of the focus-transfer handlers in a browser.
  click('restart');control('play').focus();click('play');assert(frame.contentDocument.activeElement===control('pause'),'keyboard Play did not transfer to Pause');

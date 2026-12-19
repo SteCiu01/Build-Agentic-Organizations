@@ -35,7 +35,7 @@ The model the human picked for the conversation they started is their choice. Ag
 ## Floors
 
 - Never substitute a lower class for non-routine work.
-- If no model of the required class is available, use a stronger class. If none is, stop and report `BLOCKED` with `capability: model class <class>`.
+- If no model in the required class is available, choose a stronger one only within the allowed model set and budget. Otherwise return `BLOCKED` with the missing capability; do not lower the floor or spend an unapproved allowance.
 - No quality, safety or release gate is weakened to get cheaper execution.
 - A failed attempt is not required before asking for stronger reasoning. Complexity, ambiguity, risk, new dependencies and failed acceptance are all valid triggers. Escalation keeps completed work and dispatches only the remainder.
 
@@ -47,10 +47,10 @@ Requested and effective are different facts. Depending on the harness, a request
 - Read the effective model from the harness's own record (session log, trace, usage report) where one exists. Never infer it from writing style or token counts.
 - If the effective model cannot be observed, write `unknown`. Do not guess.
 - A verification that matches more than one dispatch is ambiguous and counts as a failure.
-- A harness usually cannot verify a writer before its first change. For a high-risk write, verify a no-write planning dispatch first, then dispatch the write with the same explicit model.
+- A no-write planning run can diagnose model routing. It cannot prove which model will perform a later write. If the required class is a precondition for changing a high-risk target, use an enforceable pin or a runtime check tied to that write. If neither exists, hold the write and escalate; a log read afterwards is evidence, not a gate.
 - Configured reasoning effort is a request. Few harnesses expose the effective effort.
 
-Routine dispatches need no per-call check: there is no quality risk in a routine task running on a stronger model.
+Routine work need not have a model check on every call unless the budget or policy requires it. A stronger fallback can still exceed the allowed spend.
 
 ## Use a script instead of a model
 
@@ -66,7 +66,7 @@ For anything objectively decidable (schema validity, a naming rule, a hash, a te
 ## Acceptance checks
 
 - The same fixture dispatched as routine, complex and high-assurance records the intended class, requested model and effective model. Verify that each effective model satisfies the required class, allowing shared models and stronger fallbacks.
-- A non-routine dispatch with the required class unavailable ends in a stronger class or `BLOCKED`, never a weaker one.
+- A non-routine dispatch with the required class unavailable uses an authorized stronger class within budget or returns `BLOCKED`, never a weaker one.
 - A premium-model coordinator sends a routine task to a routine model.
 - Comparing models uses matched fixtures, a common rubric and repeated runs, and reports incorrect answers as well as correct ones.
 

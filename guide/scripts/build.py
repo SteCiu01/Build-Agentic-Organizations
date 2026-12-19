@@ -18,8 +18,8 @@ def allowed(p):
 def docurl(p,fragment=''): return '#doc/'+quote(p,safe='')+('!'+quote(fragment,safe='') if fragment else '')
 def fingerprint_runtime_assets(out):
     # Physical immutable names prevent query-insensitive CDN caches from
-    # mixing releases. Keep stable aliases for local validation and historic
-    # browser harnesses only; production entry points always use stamped files.
+    # mixing releases. Only index.html stays as a stable runtime entry.
+    # Tests resolve immutable assets from the release inventory.
     def stamp(name):
         p=out/name
         target=f'{p.stem}.{sha(p.read_bytes())[:16]}{p.suffix}'
@@ -41,6 +41,8 @@ def fingerprint_runtime_assets(out):
         raise ValueError('Missing or ambiguous brand references')
     entry.write_text(body.replace('"brand.svg"',f'"{brand}"'),encoding='utf-8')
     stamp('index.html') # direct, immutable HTML path for release-specific links
+    for name in ('app.js','brand.svg','data.json','style.css','learning.css','learning.js','simulator.css','simulator.js','skills-experience.css','skills-experience.js'):
+        (out/name).unlink()
 def build(source,manifest,out):
     expected=json.loads(manifest.read_text())
     rev=expected['revision']; files=expected['files']
