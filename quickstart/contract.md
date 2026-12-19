@@ -1,4 +1,4 @@
-# Minimal organization contract — revision 2
+# Minimal organization contract
 
 Objective: fix one synthetic calculation defect and deliver an accepted result.
 For finite Decimal prices within active Decimal precision and nonnegative

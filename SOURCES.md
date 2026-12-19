@@ -48,6 +48,6 @@ This is a reading list, not an endorsement. Observations from real sessions are 
 
 ## Field experience
 
-The pitfalls and historical observations come from engineering practice. Runtime-specific examples are scoped to the mechanism and version described in the corresponding skill. The public material is generalized; the original historical records are not included. Verify the behavior in your own runtime rather than treating a report or provider document as a guarantee.
+The pitfalls and historical observations come from engineering practice. Runtime-specific examples are scoped to the mechanism and version described in the corresponding skill. Verify the behavior in your own runtime rather than treating a report or provider document as a guarantee.
 
 The [public evidence register](evidence/REGISTER.md#evidence-classification) defines seven evidence categories: documented, historical author-reported, synthetic executed, independently reproduced, illustrative, hypothesis and unknown. Older labels such as "observed" describe historical author-reported behavior unless a specific public reproduction is identified; "simulated" is synthetic executed only when an actual execution is reported. The design-only Web App Studio examples are illustrative. Provider documentation is not proof of effective behavior in a particular session.

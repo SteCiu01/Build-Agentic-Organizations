@@ -74,6 +74,14 @@ Every static diagram in `assets/` is generated from an HTML page in [`assets/dia
 
 If your change alters something a figure shows, such as the number of skills, a skill name or a role in the case study, update the figure too. The README in that folder lists what each figure mirrors.
 
+## From pull request to the interactive guide
+
+Open a pull request from your fork to `main`, not to `site`. For a new harness, explain what you tested, on which version, and how someone else can reproduce it. If the change needs a figure, include its editable source and rendered image as described above.
+
+I’m the only maintainer who approves contributions for merge. We can discuss the changes in the pull request and I may ask for revisions before merging. Once I accept a contribution on `main`, I handle its integration into the interactive guide separately, including navigation, diagrams and downloads. A contribution does not publish to the site by itself. I’ll credit you with your public GitHub handle and link to your contribution.
+
+If you’d rather talk through an idea before opening a pull request, [message me on LinkedIn](https://www.linkedin.com/in/stefano-ciurlia/). I’m happy to brainstorm a contribution or talk about the project.
+
 ## Before you open a pull request
 
 - Links work, including the relative ones.

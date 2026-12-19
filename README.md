@@ -20,7 +20,7 @@ New here? Start with [the first studio request](case-study/README.md#4-six-reque
 
 ## Build your first organization
 
-Want to try the method before diving into the handbook? Run a [small harness-neutral Quickstart](quickstart/README.md): three roles, one intentionally broken calculation, four smoke tests, a deliberately flawed candidate and an independent QA rejection/correction cycle. The exercise has been run on Dot; adapt the role setup to your own harness.
+Want to try the method before diving into the handbook? Use the [Quickstart](quickstart/README.md) to set up a three-role team in your own harness. Give it a small task, watch independent QA reject a plausible fix, then see what it takes to accept the correction. The exercise was run on Dot; the role instructions are plain Markdown so you can adapt them to your harness.
 
 [**Start the Quickstart**](quickstart/README.md) | [Observed execution](quickstart/EVIDENCE.md) | [Blind-review exercise and route pilot](quickstart/BENCHMARK.md)
 
