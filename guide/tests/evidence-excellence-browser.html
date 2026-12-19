@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>Evidence excellence browser acceptance</title>
+<style>body{font:14px system-ui}iframe{display:block;border:1px solid #999}pre{white-space:pre-wrap}</style>
+<pre id="result">Running…</pre><iframe title="Evidence and reference downloads"></iframe>
+<script type="module">
+const frame=document.querySelector('iframe'),out=document.querySelector('#result'),pause=ms=>new Promise(r=>setTimeout(r,ms));let count=0;
+const d=()=>frame.contentDocument,w=()=>frame.contentWindow,$=s=>d().querySelector(s);
+const assert=(ok,label)=>{count++;if(!ok)throw Error(label)};
+async function waitFor(fn){for(let i=0;i<100;i++){if(fn())return;await pause(50)}throw Error('Timed out waiting for page')}
+async function route(hash,selector){w().location.hash=hash;await waitFor(()=>$(selector));await pause(120)}
+function overflow(label){assert(d().documentElement.scrollWidth<=w().innerWidth+1,label)}
+try{
+ for(const width of [390,1440]){
+  frame.width=width;frame.height=900;frame.src='index.html?evidence-excellence='+width+'#evidence';
+  await waitFor(()=>$('.evidence-decisions'));
+  assert($('.evidence-decisions').textContent.includes('Illustrative decision practice'),'exercise labeled illustrative');
+  assert(d().querySelectorAll('[data-decision]').length===4,'four controls');
+  for(const [id,answer] of Object.entries({effect:1,collector:2,boundary:0,resource:2})){
+   const box=$('[data-decision="'+id+'"]'),feedback=box.querySelector('[role=status]');
+   box.querySelector('input[value="'+((answer+1)%3)+'"]').click();
+   assert(feedback.dataset.correct==='false'&&feedback.textContent.startsWith('Not quite.'),id+' wrong answer');
+   box.querySelector('input[value="'+answer+'"]').click();
+   assert(feedback.dataset.correct==='true'&&feedback.textContent.startsWith('Correct.'),id+' correct answer');
+   assert(box.querySelector('input:checked').value===String(answer),id+' selected answer');
+   overflow(id+' no page overflow');
+  }
+  $('.doc-heading a').click();await waitFor(()=>$('.doc-source-path')?.textContent==='evidence/REGISTER.md');
+  overflow('register no page overflow');w().history.back();await waitFor(()=>$('.evidence-decisions'));
+  assert(!$('.evidence-decisions input:checked'),'decision state resets on navigation');
+  await route('#quickstart','.quickstart-cycle');
+  assert($('.quickstart-cycle-verdict').textContent==='Initial failure','original walkthrough retained');
+  const benchmark=[...d().querySelectorAll('.doc-heading a')].find(a=>a.textContent==='Blind review and route comparison');
+  assert(!!benchmark,'blind review link');benchmark.click();await waitFor(()=>$('.doc-source-path')?.textContent==='quickstart/BENCHMARK.md');
+  assert($('.article table')||$('.article').textContent.includes('Protocol'),'source-authored benchmark page rendered');
+  overflow('benchmark no page overflow');
+  await route('#downloads','#complete-handbook-download');
+  const full=$('#complete-handbook-download');assert(full.getAttribute('href')==='downloads/complete-handbook.zip','complete archive path');
+  const res=await fetch(new URL(full.getAttribute('href'),d().baseURI));const bytes=new Uint8Array(await res.arrayBuffer());
+  assert(res.ok&&bytes.length>4&&bytes[0]===80&&bytes[1]===75,'complete archive served as ZIP');
+  const deps=$('.archive-dependencies');assert(!!deps,'dependency instructions rendered');deps.querySelector('summary').click();
+  assert(deps.open&&deps.querySelector('a').href.includes('/tree/'),'pinned source dependency link visible');
+  $('#browse-individual').click();$('#download-search').value='context';$('#download-search').dispatchEvent(new (w().Event)('input',{bubbles:true}));
+  assert(d().querySelectorAll('.individual-row').length>0,'original search controls functional');
+  overflow('downloads no page overflow');out.textContent+='\nPASS '+width+'px';
+ }
+ out.textContent+='\nPASS '+count+' assertions';out.dataset.status='pass';
+}catch(e){out.textContent+='\nFAIL after '+count+' assertions: '+e.message;out.dataset.status='fail'}
+</script>

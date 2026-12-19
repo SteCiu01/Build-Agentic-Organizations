@@ -34,8 +34,8 @@ Use models for what scripts cannot judge: semantic errors, missing scenarios, ad
 
 ## The independent reviewer
 
-- Holds no edit tool. It reports defects and re-verifies fixes. It never becomes the author. If it runs tests, remember that a test runner executes code and can write: run its checks against a copy, a read-only checkout or a sandbox when its independence must be more than a rule.
-- Works from the artifact and the evidence. A confident summary is not evidence.
+- Do not grant the reviewer edit authority over the candidate. It reports defects and re-verifies fixes; it never becomes the author. An omitted native edit tool does not prove that all effective write capabilities are absent. Test runners can write: use a disposable copy, verified read-only access or an appropriate sandbox, and record which boundaries are enforced and which rely on instructions.
+- Works from the exact artifact and evidence. A confident summary is not evidence. For an independent defect-discovery test, give the reviewer the contract, immutable candidate, original tests, acceptance criteria and role instructions; exclude answer keys, previous findings and the author’s verdict. Verify the accessible fixture inventory and disclose any wider access or context-isolation limitation. Ordinary risk-based review need not be blind; see [review design](references/review-pitfalls.md#blind-review-and-evidence).
 - Does not repeat a deterministic check whose evidence is supplied and still valid. Re-runs it when the artifact changed.
 - Different review roles answer different questions. Keep them apart: *does it work* (tester), *can it be abused* (security reviewer), *is it right and on plan* (reviewer). One role told to do all three does none well.
 
@@ -58,8 +58,8 @@ remaining approvals: <or none>
 ## Evidence rules
 
 - Never claim a check you did not run, and never report a check at a higher level than it ran.
-- `PASS`, `FAIL` and `NOT RUN` are three states. A skipped or blocked check is `NOT RUN` with the reason.
-- A simulated run, a local check and a live observation are different kinds of evidence. Label them.
+- Record `PASS`, `FAIL`, `UNKNOWN`, `BLOCKED`, `DEFERRED` or `NOT RUN`. An unexecuted check is not a pass; a missing, ambiguous or unreliable receipt is `UNKNOWN` when the product result cannot be established. A gate can reject insufficient evidence without claiming a product failure.
+- Label evidence using the [classification framework](../../evidence/REGISTER.md): a documented behavior, historical author report, executed synthetic fixture, independent reproduction, illustrative example and hypothesis have different strength. Record environment and scope separately; an unavailable fact remains unknown.
 - A passing static check does not cancel a failing runtime check.
 - A response code is not proof of function. Check the effect.
 - Keep quality labels distinct: reviewed, built, tested in the real host, certified. Each is earned separately.
@@ -67,11 +67,11 @@ remaining approvals: <or none>
 
 ## Regression
 
-Every defect found in live use becomes a permanent test row: scenario, input, expected behavior, pass or fail, notes. Run the set after every change and keep a dated copy. Record known harness defects (a timeout, a sleeping machine) as "not counted" with an explanation, rather than waiving the test.
+Every defect found in live use becomes a permanent test row: scenario, input, expected behavior, pass or fail, notes. Run the affected set after each relevant change and keep a dated copy; run the full suite when shared behavior or a release requirement calls for it. Record known harness defects (a timeout, a sleeping machine) as "not counted" with an explanation, rather than waiving the test.
 
 ## Pitfalls seen in practice
 
-Persist findings. Fail a silently skipped test; only record a skip for an explicit environment refusal. Investigate missing local context before treating a validator finding as a defect; never delete references to make a validator pass. When investigating review or fixture failures, read [examples of review pitfalls](references/review-pitfalls.md#pitfalls-seen-in-practice).
+Persist findings. Reject a validation report that silently skips required checks; record unexecuted or blocked checks honestly instead of claiming the product failed. Investigate missing local context before treating a validator finding as a defect; never delete references to make a validator pass. When investigating review or fixture failures, read [examples of review pitfalls](references/review-pitfalls.md#pitfalls-seen-in-practice).
 
 ## Acceptance checks
 

@@ -2,16 +2,20 @@
   {
     "category": "Handbook",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "CHANGELOG.md",
     "section": "#doc/CHANGELOG.md",
-    "sha256": "fdd1bc96ce92a7f3a3f97642847b86aee32f946874fc02505bae62c0abf5d6e1",
+    "sha256": "fdca8d414d3892dc97ba9298383da760df2c0aee6a41537c8d370fdc534dcac3",
     "validation": "complete source represented"
   },
   {
     "category": "Handbook",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "CONTRIBUTING.md",
     "section": "#doc/CONTRIBUTING.md",
     "sha256": "20ef53c11d02dec1f82534b3a63aeca2fe7bdcc8ace11728b0c02e0fe62870e2",
@@ -51,7 +55,8 @@
       "downloads/general-skills.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
       "downloads/all-skills.zip",
-      "downloads/first-organization-quickstart.zip"
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "LICENSE",
     "section": "#doc/LICENSE",
@@ -61,25 +66,31 @@
   {
     "category": "Handbook",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "README.md",
     "section": "#doc/README.md",
-    "sha256": "a14a9ef390f7d60a288a9ca7d9ed294dce994e4b39ce2e12ebd6b1e478153ac1",
+    "sha256": "67397eb912e8b73328f0d422383bb13bf5624f31efdf5cfcfb8bacda651292bf",
     "validation": "complete source represented"
   },
   {
     "category": "Handbook",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "SOURCES.md",
     "section": "#doc/SOURCES.md",
-    "sha256": "a7d406158645cd7b030969f9152cb72d571262f8258ff455a935167ad8595e60",
+    "sha256": "58efaeba346ed5f7048ed65514e77b1a6685e4d91f4c276bf463b3fe59cdb0bd",
     "validation": "complete source represented"
   },
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/case-study-overview.png",
     "section": "media/assets/case-study-overview.png",
     "sha256": "b9345e29b825926bbc85d00698fb8a914ca5f514c1a898bc9e88851fcdfba104",
@@ -88,7 +99,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/case-study/approval-and-release.png",
     "section": "media/assets/case-study/approval-and-release.png",
     "sha256": "877aa62d13a6dfe693c73f3dbcdc388f7fdd17db482bdbba4f006850e7bb0cb4",
@@ -97,7 +110,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/case-study/full-feature.png",
     "section": "media/assets/case-study/full-feature.png",
     "sha256": "e811006c96892f3511d0dcb44e1455eb29173e4f6658453ea2e73fb70a990b02",
@@ -106,7 +121,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/case-study/models-at-work.png",
     "section": "media/assets/case-study/models-at-work.png",
     "sha256": "6ba27147ac75e09ddd65ed2b393aebc85aa5a50764e5c105bef9b6dfab7e83b8",
@@ -115,7 +132,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/case-study/request-map.png",
     "section": "media/assets/case-study/request-map.png",
     "sha256": "f9de230ed76970b2f390a6700e16fe2041d5acd390cacc2f0be076fa96824892",
@@ -124,7 +143,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/case-study/small-requests.png",
     "section": "media/assets/case-study/small-requests.png",
     "sha256": "3b3d3865ee95df29462c586cd9ebad508f943464c3a7e64328e4af00d46cbb86",
@@ -133,7 +154,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/case-study/studio-roster.png",
     "section": "media/assets/case-study/studio-roster.png",
     "sha256": "5aba087ffdce7fd78f5dcdd526a56d4469620e2f0c661477459d4c3193acfd84",
@@ -142,25 +165,31 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/case-study/team-and-parallel.png",
     "section": "media/assets/case-study/team-and-parallel.png",
-    "sha256": "bb134fa9013fc67c6f7b4eec5cfc2b2922fd44de9022a149afc60a68a1100af2",
+    "sha256": "bf23f3a4d941b4f3a7b1f8132e06841aceb2efc40c6531381391225810ab6169",
     "validation": "byte-identical native illustration"
   },
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/case-study/when-things-go-wrong.png",
     "section": "media/assets/case-study/when-things-go-wrong.png",
-    "sha256": "1c4674af5cf68484a77f99d236cc3db8fadce49bf71bbeca107576cf1b2577a6",
+    "sha256": "32676af7b11249c026ceaa2d5dce50f910d70953911da8c901465dd3907a5bc4",
     "validation": "byte-identical native illustration"
   },
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/contracts.png",
     "section": "media/assets/contracts.png",
     "sha256": "e0004d72d2493b76b5c5b3aa004d7be09e814f7725d8a2d01cc794c680ef7d16",
@@ -169,16 +198,20 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/copilot-harness-map.png",
     "section": "media/assets/copilot-harness-map.png",
-    "sha256": "218232eaac8be9bc57041ce4a4b17c999b9e117fa79bbead3ee125808d77fb07",
+    "sha256": "c684dd42135c5fe75ce85866905cfb84d692a6c4ad742bfe819bb0d8cc623d99",
     "validation": "byte-identical native illustration"
   },
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/cover.png",
     "section": "media/assets/cover.png",
     "sha256": "278c8026ff96f53d1506f52f87f6fb3704b97940274891e2ff5e6f0b34f7eb4d",
@@ -187,7 +220,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/README.md",
     "section": "#doc/assets%2Fdiagram-source%2FREADME.md",
     "sha256": "94eebf5ff9b63e4f80128dcd127a1a3e676c4ed95e060204a497cfbd029d6175",
@@ -196,7 +231,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/Render-Diagrams.ps1",
     "section": "#doc/assets%2Fdiagram-source%2FRender-Diagrams.ps1",
     "sha256": "639557e7c270c06490ba84dfd47f30c58e9e87379f601bc025ccdb892da41859",
@@ -205,7 +242,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/case-study-overview.html",
     "section": "#doc/assets%2Fdiagram-source%2Fcase-study-overview.html",
     "sha256": "4513dd337c629ab67f27361d2969fde0f51618afc87b6e793a4e25dfef563f30",
@@ -214,7 +253,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/case-study/approval-and-release.html",
     "section": "#doc/assets%2Fdiagram-source%2Fcase-study%2Fapproval-and-release.html",
     "sha256": "2059537b8cc3306d00e6c307f94472a946ad412d0f5bbce718125d9a321939f4",
@@ -223,7 +264,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/case-study/full-feature.html",
     "section": "#doc/assets%2Fdiagram-source%2Fcase-study%2Ffull-feature.html",
     "sha256": "e0ea283dc6904fdc9a678f31f7292b0642f7c2785f095c0c6e517718ee1a8b38",
@@ -232,7 +275,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/case-study/models-at-work.html",
     "section": "#doc/assets%2Fdiagram-source%2Fcase-study%2Fmodels-at-work.html",
     "sha256": "110bc707cc813c33779e5087024e4edebe4b38138d60456d1e7bae097bc0cdd9",
@@ -241,7 +286,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/case-study/request-map.html",
     "section": "#doc/assets%2Fdiagram-source%2Fcase-study%2Frequest-map.html",
     "sha256": "17c7791ccb1f361258a28e683f4fcb50158710e18f6388955f06536a4b6e72a8",
@@ -250,7 +297,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/case-study/small-requests.html",
     "section": "#doc/assets%2Fdiagram-source%2Fcase-study%2Fsmall-requests.html",
     "sha256": "2b8c6de622f3d3aee4789d416de5ab8e90d32fd7bbeef91b614d0f336ee6cf58",
@@ -259,7 +308,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/case-study/studio-roster.html",
     "section": "#doc/assets%2Fdiagram-source%2Fcase-study%2Fstudio-roster.html",
     "sha256": "4c391066280dd8dad07526a0561be77a0d5e52f7516da9a1121c04903ef4d1df",
@@ -268,25 +319,31 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/case-study/team-and-parallel.html",
     "section": "#doc/assets%2Fdiagram-source%2Fcase-study%2Fteam-and-parallel.html",
-    "sha256": "7cd41b3d0dac64acc11ab90593e5c74b01ed82f73d1700d414ead1f39e012ee4",
+    "sha256": "64a47a718857e4f34c6cb1a3e3120c1fb72e03adc2b2bfa767f1f03fef60ca6b",
     "validation": "complete source represented"
   },
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/case-study/when-things-go-wrong.html",
     "section": "#doc/assets%2Fdiagram-source%2Fcase-study%2Fwhen-things-go-wrong.html",
-    "sha256": "2f40ad90e246a10d0f67e9be383f723f887558cda5cdd178187707e137a89dd7",
+    "sha256": "50966b458c0fcd01c5f7e746bedadddf922d0cf92595cab437a3b18287514777",
     "validation": "complete source represented"
   },
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/contracts.html",
     "section": "#doc/assets%2Fdiagram-source%2Fcontracts.html",
     "sha256": "70c6eed4c8ce1d706ed8ad6157f24d56e6704cdc7a2c46c676755d7e93908592",
@@ -295,16 +352,20 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/copilot-harness-map.html",
     "section": "#doc/assets%2Fdiagram-source%2Fcopilot-harness-map.html",
-    "sha256": "8de5f5f6fbc6e558c0bcc81bb67610c2e62549de8e1db0fac1941eed596e840c",
+    "sha256": "05eb26ac53c5beabade360c4f61dccbc0ea22eb8ebe8fc3181ca376d5a3c0122",
     "validation": "complete source represented"
   },
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/cover.html",
     "section": "#doc/assets%2Fdiagram-source%2Fcover.html",
     "sha256": "5b727c959cb4488c281a0ce7e15b1e6b73c15cacdbf358a35cf5a81f60d83036",
@@ -313,7 +374,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/diagram.css",
     "section": "#doc/assets%2Fdiagram-source%2Fdiagram.css",
     "sha256": "8b2c8070ead6c617bac5be83ccca675941018fab6a5343b289d82827c7e8c9bc",
@@ -322,7 +385,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/diagram.js",
     "section": "#doc/assets%2Fdiagram-source%2Fdiagram.js",
     "sha256": "8c03340068a4b7a12b353f4f976c1d09aa4f4b046cacf9adcce8a65516786259",
@@ -331,7 +396,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/foundations.html",
     "section": "#doc/assets%2Fdiagram-source%2Ffoundations.html",
     "sha256": "7cde72703ec36b78ff2b72833b9591d0a1f0b2e853be6153fc66e2be74c4cc3d",
@@ -340,7 +407,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/governance.html",
     "section": "#doc/assets%2Fdiagram-source%2Fgovernance.html",
     "sha256": "49931552322e4b361f05d726d263f5207ef215a12e62066928dfb394b2b5f52a",
@@ -349,7 +418,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/lifecycle.html",
     "section": "#doc/assets%2Fdiagram-source%2Flifecycle.html",
     "sha256": "b38a203a256461490064de737cc41506cfcac3c3cd30a158e8608e000753d480",
@@ -358,25 +429,31 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/local-to-copilot-migration.html",
     "section": "#doc/assets%2Fdiagram-source%2Flocal-to-copilot-migration.html",
-    "sha256": "d98717af8faafae0acc1e0a5b153369f8c538e19e4f26f44c137163c30679cdb",
+    "sha256": "ab215ec1d90944f5e4dffa17374f4955b5b4d7811dd9cc1732086273e250873c",
     "validation": "complete source represented"
   },
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/protocol.html",
     "section": "#doc/assets%2Fdiagram-source%2Fprotocol.html",
-    "sha256": "1b7c5dd12550e74864da7f32f541aebc8453b09e3e32da88434a3b137029eb4d",
+    "sha256": "37e62ea838ff1e57d4b94286b0d8321631e30d50898da02a6da31439a754fe71",
     "validation": "complete source represented"
   },
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/diagram-source/routing.html",
     "section": "#doc/assets%2Fdiagram-source%2Frouting.html",
     "sha256": "007b8d6721f58113fe157e500315a1b562435a33dabff1508135cef6771ef658",
@@ -385,7 +462,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/foundations.png",
     "section": "media/assets/foundations.png",
     "sha256": "c3e91bd99a0c532fb8aac28ef03c3ecce0f9457bc124c0995599d2d642fbacdb",
@@ -394,7 +473,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/governance.png",
     "section": "media/assets/governance.png",
     "sha256": "012a9796f222a7a225c0f32719d7d33a277004a63e27318591d7e31412ab7ea1",
@@ -403,7 +484,9 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/lifecycle.png",
     "section": "media/assets/lifecycle.png",
     "sha256": "4877550f4156e71ab7dda0dec21513e2bcc2c1f911f4d9166b1dc8c2d4de7cf4",
@@ -412,25 +495,31 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/local-to-copilot-migration.png",
     "section": "media/assets/local-to-copilot-migration.png",
-    "sha256": "7963a71c0456f0c5b3d2e1f81565cde9dc53ca8cd16f38fa8c13bea331b7f8a9",
+    "sha256": "62544db2e0ddd2a83413c5bd1ce48a2f767fe22fdb1058742c4d9baeeb2f67ae",
     "validation": "byte-identical native illustration"
   },
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/protocol.png",
     "section": "media/assets/protocol.png",
-    "sha256": "bfafe1abbe929b68d5e9ed346963e715ac95d0914f35d033d743a94bad42059f",
+    "sha256": "28bc8527818c6b3f78d522f69a766f1ff88f8156d0677705592afd582e1bbc40",
     "validation": "byte-identical native illustration"
   },
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/routing.png",
     "section": "media/assets/routing.png",
     "sha256": "5b76834423728a9fbf5c7954cefa2f24d4a0323e35bf3e2c8a054616f89a70c0",
@@ -439,52 +528,86 @@
   {
     "category": "Illustrations",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "assets/site-tour.gif",
-    "section": "https://github.com/SteCiu01/Build-Agentic-Organizations/blob/46abb97b2555adece54cc04b43461b21d0c3e6bf4fcf461a1ba9c4ebbd09fc83/assets/site-tour.gif",
-    "sha256": "c9ea4d544aaef85bd76e2616e6be5e1ca1531cfb40f56e9e1e81049be59354e8",
+    "section": "https://github.com/SteCiu01/Build-Agentic-Organizations/blob/7b20d2705ee38577859b32d60a2ecf8675003bbfb67bdba4fdc845810b9d43d1/assets/site-tour.gif",
+    "sha256": "d6cc19b32b7eb7dc91e1a3068231f3b94be115804cebf475b688c744e44e49cf",
     "validation": "repository-only demo linked at exact source revision"
   },
   {
     "category": "Case study",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "case-study/README.md",
     "section": "#doc/case-study%2FREADME.md",
-    "sha256": "09d441c3ef1427666478efb7679bf1c35609589720f8bed8f394a9de50f0e931",
+    "sha256": "b4c2e9b370be1b9ef126215d95476c0588d499eae4546f1cbccaebbc595f2395",
     "validation": "complete source represented"
   },
   {
     "category": "Case study",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "case-study/organization.json",
     "section": "#doc/case-study%2Forganization.json",
-    "sha256": "bcf66011ddafc2fa6c178481f3c762f28a49b20f1cd97803efe977950dcc43e8",
+    "sha256": "f81002a30192313062ccc37851e56e12bd1aabff7741f4f75bc51ddedccf172a",
     "validation": "complete source represented"
   },
   {
     "category": "Case study",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "case-study/work-order-result.md",
     "section": "#doc/case-study%2Fwork-order-result.md",
-    "sha256": "e20a835305987b709454d10f44e0716ecaea1855ebef3a5ea067b7ac39ccd813",
+    "sha256": "a004bfd6cd5a6c356d36804878e44a63af60724578597800221062445f26467a",
     "validation": "complete source represented"
   },
   {
     "category": "Evidence",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "evidence/README.md",
     "section": "#doc/evidence%2FREADME.md",
-    "sha256": "ef89b02e11575456e9cd2e2a35861aae307efab288e77c556a759edb414d9af3",
+    "sha256": "fffa88e138c28b4e8c9aa7cf626464d944bfe5982ead96fa4280c322abd6ffce",
+    "validation": "complete source represented"
+  },
+  {
+    "category": "Evidence",
+    "complete": true,
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
+    "path": "evidence/REGISTER.md",
+    "section": "#doc/evidence%2FREGISTER.md",
+    "sha256": "b5737302d5df5e1872ee6ccbe97d47227bcc46e0be21a0c08d2151e20ffae882",
+    "validation": "complete source represented"
+  },
+  {
+    "category": "Evidence",
+    "complete": true,
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
+    "path": "evidence/fixtures.py",
+    "section": "#doc/evidence%2Ffixtures.py",
+    "sha256": "253e890c0fa8a9d748c52280f3e79ef87ba36ccde6d3d6162a5b5f3fd9037ba2",
     "validation": "complete source represented"
   },
   {
     "category": "General",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "general-skills/README.md",
     "section": "#doc/general-skills%2FREADME.md",
     "sha256": "55a94242b3b048f5a436c24a82891a816531bc67119147d8267792aea0c8f3dc",
@@ -496,11 +619,12 @@
     "download_membership": [
       "downloads/skill-general-skills--adaptive-orchestration.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/adaptive-orchestration/SKILL.md",
     "section": "#doc/general-skills%2Fadaptive-orchestration%2FSKILL.md",
-    "sha256": "31a3533ca25d70d325570680f8a70bd88b881513f6329c5266bee87b2feb74e5",
+    "sha256": "5244c1e1cd1d5ae2885b492c9ca411d3a3f25497be5b8f0b06bf5d08d971d06c",
     "validation": "complete source represented"
   },
   {
@@ -509,11 +633,12 @@
     "download_membership": [
       "downloads/skill-general-skills--adaptive-orchestration.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/adaptive-orchestration/references/routing-budgets-and-pitfalls.md",
     "section": "#doc/general-skills%2Fadaptive-orchestration%2Freferences%2Frouting-budgets-and-pitfalls.md",
-    "sha256": "078706f4c1bf8cbd0efb611a14a389f86b6fbf0e777333ca67d5ab0cabc59f90",
+    "sha256": "b59a90a62ae3950c774761aee07d3ad45fc6c41966ba6582efada25980795a53",
     "validation": "complete source represented"
   },
   {
@@ -522,11 +647,12 @@
     "download_membership": [
       "downloads/skill-general-skills--adaptive-quality-assurance.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/adaptive-quality-assurance/SKILL.md",
     "section": "#doc/general-skills%2Fadaptive-quality-assurance%2FSKILL.md",
-    "sha256": "6f480965c70dde7dac9ba7e59e1d4ad05d13924da87c5057fbb52712b8049e8a",
+    "sha256": "85f059ae8dd338e580e53c6d65a6c813bb61d1ce3455056c2ff239f26514ec95",
     "validation": "complete source represented"
   },
   {
@@ -535,11 +661,12 @@
     "download_membership": [
       "downloads/skill-general-skills--adaptive-quality-assurance.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/adaptive-quality-assurance/references/review-pitfalls.md",
     "section": "#doc/general-skills%2Fadaptive-quality-assurance%2Freferences%2Freview-pitfalls.md",
-    "sha256": "238cb0a3646935e44653fb83ca97f754a65c587fb4b299b710eb7fe3f788c6d0",
+    "sha256": "05119072b626a0b4c799e2accfd73fb2509279055374d54b708f40edd35999a4",
     "validation": "complete source represented"
   },
   {
@@ -548,11 +675,12 @@
     "download_membership": [
       "downloads/skill-general-skills--agent-instruction-writing.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/agent-instruction-writing/SKILL.md",
     "section": "#doc/general-skills%2Fagent-instruction-writing%2FSKILL.md",
-    "sha256": "b1c81be2f546019c99c8da472946f6a935b9798bb1de93643b624009ccf5e5b3",
+    "sha256": "390a54b8ee1accc110e98df00473eefe3cc8de67481be82f9e3b73913dadcfc6",
     "validation": "complete source represented"
   },
   {
@@ -561,11 +689,12 @@
     "download_membership": [
       "downloads/skill-general-skills--agent-instruction-writing.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/agent-instruction-writing/references/role-writing-and-refusals.md",
     "section": "#doc/general-skills%2Fagent-instruction-writing%2Freferences%2Frole-writing-and-refusals.md",
-    "sha256": "c0f687837120d3346580e2a8f734e7b36498a5402c087421c83129195b8729aa",
+    "sha256": "2bd059509ce0dd530dee0cc36b0e07b8785b986450cd5161d265dff59ffbe864",
     "validation": "complete source represented"
   },
   {
@@ -574,11 +703,12 @@
     "download_membership": [
       "downloads/skill-general-skills--capability-and-tool-design.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/capability-and-tool-design/SKILL.md",
     "section": "#doc/general-skills%2Fcapability-and-tool-design%2FSKILL.md",
-    "sha256": "54fd33048d8bca3c13a1257adff2ff687a734f2a70d91ca2bae67401f509e874",
+    "sha256": "b86e5781a15a29bbdd29a46da4efe7298849a03577ae90c053381db05f1d12c9",
     "validation": "complete source represented"
   },
   {
@@ -587,11 +717,12 @@
     "download_membership": [
       "downloads/skill-general-skills--capability-and-tool-design.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/capability-and-tool-design/references/capability-examples-and-pitfalls.md",
     "section": "#doc/general-skills%2Fcapability-and-tool-design%2Freferences%2Fcapability-examples-and-pitfalls.md",
-    "sha256": "930972f8e217ce7eb0148e39c5c43bf7b5c16913462836883a28c626abadf32e",
+    "sha256": "549e7dedb4083532d3d1408775ace3fea8249e9ba2a51856d6cd32a2099b6500",
     "validation": "complete source represented"
   },
   {
@@ -600,11 +731,12 @@
     "download_membership": [
       "downloads/skill-general-skills--context-engineering.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/context-engineering/SKILL.md",
     "section": "#doc/general-skills%2Fcontext-engineering%2FSKILL.md",
-    "sha256": "00e48e48e1bf860b052e34d899d5c83ee3aa725c4e79326b36cbbe7ae96a8a6f",
+    "sha256": "1da3a748c9509deafb1776a2b4de3460b92185721ebcd82658c1ced53fe07ba8",
     "validation": "complete source represented"
   },
   {
@@ -613,11 +745,12 @@
     "download_membership": [
       "downloads/skill-general-skills--context-engineering.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/context-engineering/references/vendor-libraries-and-pitfalls.md",
     "section": "#doc/general-skills%2Fcontext-engineering%2Freferences%2Fvendor-libraries-and-pitfalls.md",
-    "sha256": "d51108b76a58058f406a6e919a59871a1860b4c4027bb15d35946d9de93bcd9d",
+    "sha256": "d05eef5c6a984e96af772d13c069fe35231f9aae0654cfbffb6bd7f70d7c0ba8",
     "validation": "complete source represented"
   },
   {
@@ -626,11 +759,12 @@
     "download_membership": [
       "downloads/skill-general-skills--credit-aware-execution.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/credit-aware-execution/SKILL.md",
     "section": "#doc/general-skills%2Fcredit-aware-execution%2FSKILL.md",
-    "sha256": "c997f3dbd7d041ce9c2af01fa0916520d2ce0769fc1ee403f1556fe128fa5727",
+    "sha256": "c716ef9d22f312272bba0b9993c75d6230ebb5095507629cda8d7f2d20fb1045",
     "validation": "complete source represented"
   },
   {
@@ -639,11 +773,12 @@
     "download_membership": [
       "downloads/skill-general-skills--credit-aware-execution.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/credit-aware-execution/references/efficiency-checklists.md",
     "section": "#doc/general-skills%2Fcredit-aware-execution%2Freferences%2Fefficiency-checklists.md",
-    "sha256": "3a65a3cf52e8642d02ede8f425f9846b669ef79b0a2bd9ee7e9cf7cbeb18a8a7",
+    "sha256": "01bff5ac1db3e1826d8b0da4149f9f3a02e1b45e4e817b637c3e130dd2f44da5",
     "validation": "complete source represented"
   },
   {
@@ -652,11 +787,12 @@
     "download_membership": [
       "downloads/skill-general-skills--dynamic-model-routing.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/dynamic-model-routing/SKILL.md",
     "section": "#doc/general-skills%2Fdynamic-model-routing%2FSKILL.md",
-    "sha256": "8afce7d34549135c50bb42933106364bf463600f221dfd59a1cb443495878f40",
+    "sha256": "141b275ed8936ad4564a86aabc7f880f57fef7db42fa8f03e1e32a5e5850b669",
     "validation": "complete source represented"
   },
   {
@@ -665,11 +801,12 @@
     "download_membership": [
       "downloads/skill-general-skills--dynamic-model-routing.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/dynamic-model-routing/references/routing-pitfalls.md",
     "section": "#doc/general-skills%2Fdynamic-model-routing%2Freferences%2Frouting-pitfalls.md",
-    "sha256": "399ece5531ae7397d34b0ab680ec504ae9221c5357b1fd23ae0da71d57cab8bb",
+    "sha256": "f56febd095511f8fafdadbb14e5a82ed90982bc7d91306d491dd337c194f824f",
     "validation": "complete source represented"
   },
   {
@@ -678,11 +815,12 @@
     "download_membership": [
       "downloads/skill-general-skills--governance-and-authorization.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/governance-and-authorization/SKILL.md",
     "section": "#doc/general-skills%2Fgovernance-and-authorization%2FSKILL.md",
-    "sha256": "2dcd1884e89699b3c8da2e66d35f8b86e044160ca49d522c9c82dae66b6a350e",
+    "sha256": "2ac73bcea75afd771b900e59cf83bb4487a9e9246a9ad461874e4b499fadb0f8",
     "validation": "complete source represented"
   },
   {
@@ -691,11 +829,12 @@
     "download_membership": [
       "downloads/skill-general-skills--governance-and-authorization.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/governance-and-authorization/references/approval-and-runtime-details.md",
     "section": "#doc/general-skills%2Fgovernance-and-authorization%2Freferences%2Fapproval-and-runtime-details.md",
-    "sha256": "20ca2b8cff3f82c1990d91a50527a7590fae713a3eb5188f1a2b7166b07802bd",
+    "sha256": "0484675c76f8949ebc73ac28ba4b5d0798a976dd6dac46bc61f6a8751dfad484",
     "validation": "complete source represented"
   },
   {
@@ -704,11 +843,12 @@
     "download_membership": [
       "downloads/skill-general-skills--inter-agent-communication.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/inter-agent-communication/SKILL.md",
     "section": "#doc/general-skills%2Finter-agent-communication%2FSKILL.md",
-    "sha256": "92638f60346ac11409ce0f49b65c82a17775af2b2e4f714e8ece9584844a489f",
+    "sha256": "c0e362056c3651f7e2a9805a128b61766c2d5186f8c22b57a5424b11f41d100e",
     "validation": "complete source represented"
   },
   {
@@ -717,11 +857,12 @@
     "download_membership": [
       "downloads/skill-general-skills--inter-agent-communication.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/inter-agent-communication/references/message-patterns.md",
     "section": "#doc/general-skills%2Finter-agent-communication%2Freferences%2Fmessage-patterns.md",
-    "sha256": "1da3c013108ea83a6a497b58f7e2266750e2e87ea6e330360c53397d4db87647",
+    "sha256": "1d94976c079a4b5ccbf8245a904a3068f5925e43d8c565baf5f011d6b3b0444e",
     "validation": "complete source represented"
   },
   {
@@ -730,11 +871,12 @@
     "download_membership": [
       "downloads/skill-general-skills--observability-and-incident-handling.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/observability-and-incident-handling/SKILL.md",
     "section": "#doc/general-skills%2Fobservability-and-incident-handling%2FSKILL.md",
-    "sha256": "66c30886e76da8091bbf9b03a29a29ad759001dcc242f0b19f370940138bce0b",
+    "sha256": "4705daca60d30715c65029f52b9ae3eb0be24b2d269dfbf73f89482fd9eb2d2d",
     "validation": "complete source represented"
   },
   {
@@ -743,11 +885,12 @@
     "download_membership": [
       "downloads/skill-general-skills--observability-and-incident-handling.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/observability-and-incident-handling/references/status-and-failure-patterns.md",
     "section": "#doc/general-skills%2Fobservability-and-incident-handling%2Freferences%2Fstatus-and-failure-patterns.md",
-    "sha256": "15a0163e063e59c1e25bae18fae5bd51af4c0e749df91bed98e330e1701a0a3f",
+    "sha256": "45af033f130d57caabd76f6dd65010dd98d470280f3c4c701156d73b0267afca",
     "validation": "complete source represented"
   },
   {
@@ -756,11 +899,12 @@
     "download_membership": [
       "downloads/skill-general-skills--organization-contracts.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/organization-contracts/SKILL.md",
     "section": "#doc/general-skills%2Forganization-contracts%2FSKILL.md",
-    "sha256": "9de2dfd4e83ce8e66f0f9a4ae003a4b40ec7f31bb75b84d51cfc15efa5b105b9",
+    "sha256": "6c12110f08ce79233cceb4b8a3c67f89b9c16e5310e55b7ea93fd5405b25dc5c",
     "validation": "complete source represented"
   },
   {
@@ -769,7 +913,8 @@
     "download_membership": [
       "downloads/skill-general-skills--organization-contracts.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/organization-contracts/references/generation-failure-patterns.md",
     "section": "#doc/general-skills%2Forganization-contracts%2Freferences%2Fgeneration-failure-patterns.md",
@@ -782,11 +927,12 @@
     "download_membership": [
       "downloads/skill-general-skills--organization-design.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/organization-design/SKILL.md",
     "section": "#doc/general-skills%2Forganization-design%2FSKILL.md",
-    "sha256": "f7f63aa10710e2acfe0ccf5222b273aeb0895606ff9bbae12b47f70a71d70d1d",
+    "sha256": "4d2ed88c05ee9ef5a34c2c81499254f13f3410f7af087f84a7664cb47eb76bf9",
     "validation": "complete source represented"
   },
   {
@@ -795,11 +941,12 @@
     "download_membership": [
       "downloads/skill-general-skills--organization-design.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/organization-design/references/design-decisions.md",
     "section": "#doc/general-skills%2Forganization-design%2Freferences%2Fdesign-decisions.md",
-    "sha256": "82605258fa7bd02f8dec0e8cb7c0b588129f8ae667419e7b218b260351399bce",
+    "sha256": "0101ebd64c97f3410cb785df2abf47dd0c98d542eced9f317ad9729647d49f92",
     "validation": "complete source represented"
   },
   {
@@ -808,11 +955,12 @@
     "download_membership": [
       "downloads/skill-general-skills--organization-lifecycle.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/organization-lifecycle/SKILL.md",
     "section": "#doc/general-skills%2Forganization-lifecycle%2FSKILL.md",
-    "sha256": "f01c5390a0efafaf28e7e28f5b89e3509dfcd731312ac4b4dc89243ee15fb067",
+    "sha256": "edcd8b26f2287a95d968eb4b6cf4c5de3fdcbcb890f4e7de13db644cea38639e",
     "validation": "complete source represented"
   },
   {
@@ -821,7 +969,8 @@
     "download_membership": [
       "downloads/skill-general-skills--organization-lifecycle.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/organization-lifecycle/references/lifecycle-failure-patterns.md",
     "section": "#doc/general-skills%2Forganization-lifecycle%2Freferences%2Flifecycle-failure-patterns.md",
@@ -834,11 +983,12 @@
     "download_membership": [
       "downloads/skill-general-skills--organization-lifecycle.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/organization-lifecycle/references/migration-checklist.md",
     "section": "#doc/general-skills%2Forganization-lifecycle%2Freferences%2Fmigration-checklist.md",
-    "sha256": "788a2982001ae838bd07e451f1b5a5134116da7853f4c84434df6e99dbb5142d",
+    "sha256": "d73fb9ebaff75135f93b2c706ec6a4287bb160a840817098d7b1e088bafbe86a",
     "validation": "complete source represented"
   },
   {
@@ -847,11 +997,12 @@
     "download_membership": [
       "downloads/skill-general-skills--organization-validation.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/organization-validation/SKILL.md",
     "section": "#doc/general-skills%2Forganization-validation%2FSKILL.md",
-    "sha256": "31641c7c0a1ab39622be884e5f2c13875201f3425ed7057f1ef2d58ad7f5f3a3",
+    "sha256": "645ed29b285843f544bf90a54d9078f50ab91b8b921f46eb1c1177237a8df728",
     "validation": "complete source represented"
   },
   {
@@ -860,11 +1011,12 @@
     "download_membership": [
       "downloads/skill-general-skills--organization-validation.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/organization-validation/references/qualification-fixtures.md",
     "section": "#doc/general-skills%2Forganization-validation%2Freferences%2Fqualification-fixtures.md",
-    "sha256": "3d110d1800aea75ff081a0dfcdf910a1d1b256448f53efbcba4f13dfb7cbaf80",
+    "sha256": "3970527da83a31322af46542a20932585305b8f0b7caeec5e20c9027267ef793",
     "validation": "complete source represented"
   },
   {
@@ -873,11 +1025,12 @@
     "download_membership": [
       "downloads/skill-general-skills--shared-workspace-hygiene.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/shared-workspace-hygiene/SKILL.md",
     "section": "#doc/general-skills%2Fshared-workspace-hygiene%2FSKILL.md",
-    "sha256": "cca7e042290625b47e0bec8270d425d28eaaf72a90d5b019f7a48c1426aa6447",
+    "sha256": "b1e17fe1a60baf31e233194aa38e8a65365070401c3a53c628ecfe7042fa79e7",
     "validation": "complete source represented"
   },
   {
@@ -886,7 +1039,8 @@
     "download_membership": [
       "downloads/skill-general-skills--shared-workspace-hygiene.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/shared-workspace-hygiene/references/cleanup-policy.md",
     "section": "#doc/general-skills%2Fshared-workspace-hygiene%2Freferences%2Fcleanup-policy.md",
@@ -899,17 +1053,20 @@
     "download_membership": [
       "downloads/skill-general-skills--shared-workspace-hygiene.zip",
       "downloads/general-skills.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "general-skills/shared-workspace-hygiene/references/workspace-layouts-and-pitfalls.md",
     "section": "#doc/general-skills%2Fshared-workspace-hygiene%2Freferences%2Fworkspace-layouts-and-pitfalls.md",
-    "sha256": "9f3ebd0d0438e2765252dc017582eab6b13fa30672b487e38599cdaa3fde9ffa",
+    "sha256": "feaee1b25845d87c43ec475f14456d7e175332a0fea61d6b7eab83f364fd4960",
     "validation": "complete source represented"
   },
   {
     "category": "Harness",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "harness-specific-skills/README.md",
     "section": "#doc/harness-specific-skills%2FREADME.md",
     "sha256": "9de7ccd44b152e88452f24b36a91bc2dc186e82f544af141a5e880f602ea34c1",
@@ -918,10 +1075,12 @@
   {
     "category": "Harness",
     "complete": true,
-    "download_membership": [],
+    "download_membership": [
+      "downloads/complete-handbook.zip"
+    ],
     "path": "harness-specific-skills/github-copilot/README.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2FREADME.md",
-    "sha256": "0b9f9ac918e7f65ef0758fe8bfd282872b490e395b53a9c2358c1a3e42c3d987",
+    "sha256": "9f5cf1979dc24d1b519c87dff7c20e86c4520d6f2ff3bb81d94c54dfb69467dd",
     "validation": "complete source represented"
   },
   {
@@ -930,11 +1089,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-approvals-and-authorization.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-approvals-and-authorization/SKILL.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-approvals-and-authorization%2FSKILL.md",
-    "sha256": "4d4246baba5c8152d35ddd0a1f5a021d9e5b97316d2b885cbf8c2a33db935f04",
+    "sha256": "9c813dc0ebdf63a51e6e49fbbb4807bfba9971723459034a9296d84cfad12533",
     "validation": "complete source represented"
   },
   {
@@ -943,7 +1103,8 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-approvals-and-authorization.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-approvals-and-authorization/references/approval-reference.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-approvals-and-authorization%2Freferences%2Fapproval-reference.md",
@@ -956,11 +1117,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-custom-agents.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-custom-agents/SKILL.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-custom-agents%2FSKILL.md",
-    "sha256": "81f2f7ab8d4234c235e8318c6f9906cf718cef213222195962b55a8add30f0ad",
+    "sha256": "c21c0cdc47aea527c60cd8b34e089ad90f17a76898bb3d8fc477e4956d956a3e",
     "validation": "complete source represented"
   },
   {
@@ -969,11 +1131,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-custom-agents.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-custom-agents/references/agent-file-example.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-custom-agents%2Freferences%2Fagent-file-example.md",
-    "sha256": "70f784d3d17496de4581a945be455370727d65673ce36930f804c8b136ead329",
+    "sha256": "411102964483132ece01f13492b136d9e927ac1f22f9350f8c43fdf9540ae4bb",
     "validation": "complete source represented"
   },
   {
@@ -982,11 +1145,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-custom-agents.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-custom-agents/references/agent-frontmatter-and-grants.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-custom-agents%2Freferences%2Fagent-frontmatter-and-grants.md",
-    "sha256": "0022b8d28e575f43f43039ba22223667c993bad80954c233e7de0622f833a93d",
+    "sha256": "f535d549a662ddaa694180f25bc570a84c1a7805f2498ec85e89bc64143c4631",
     "validation": "complete source represented"
   },
   {
@@ -995,11 +1159,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-delegation-and-subagents.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-delegation-and-subagents/SKILL.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-delegation-and-subagents%2FSKILL.md",
-    "sha256": "4dac727646a9df41664118f14e4f57ef7306a0f0022eeec6d8c026dd13d05e90",
+    "sha256": "f8bf68d711cb136555374150f852ca3ef901b33915d94128c604148bc8fb3296",
     "validation": "complete source represented"
   },
   {
@@ -1008,11 +1173,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-delegation-and-subagents.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-delegation-and-subagents/references/delegation-recovery-and-observability.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-delegation-and-subagents%2Freferences%2Fdelegation-recovery-and-observability.md",
-    "sha256": "2413f39d1c9d43ccce5d11b53fa2266b62925ca91fc5efa628b62de4d879760a",
+    "sha256": "2cf407a5324ae2d1167ba395127acb4efc322bd8d056c77d8c2ce4ba99afd199",
     "validation": "complete source represented"
   },
   {
@@ -1021,11 +1187,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-harness-foundations.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-harness-foundations/SKILL.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-harness-foundations%2FSKILL.md",
-    "sha256": "ba3222d26717ead0ca86c4edfecf25f4d58d4b2eae5608cbdd131dadb0655d54",
+    "sha256": "7e3a6b0413b8f80735bc7d44faf6900b58bf90e5d38a673fb2ca752d4f196eca",
     "validation": "complete source represented"
   },
   {
@@ -1034,7 +1201,8 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-harness-foundations.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-harness-foundations/references/harness-locations.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-harness-foundations%2Freferences%2Fharness-locations.md",
@@ -1047,11 +1215,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-harness-migration.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-harness-migration/SKILL.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-harness-migration%2FSKILL.md",
-    "sha256": "725c7d474b9be05ccf66c44a0d3bcab3dac5f9a86ce34ecc1bc0f9b9363c0ad9",
+    "sha256": "bd9145c19513526fdd85b3c80be8498369820fec070ab237aaf4f4a58fc420ec",
     "validation": "complete source represented"
   },
   {
@@ -1060,11 +1229,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-harness-migration.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-harness-migration/references/migration-mapping-and-pitfalls.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-harness-migration%2Freferences%2Fmigration-mapping-and-pitfalls.md",
-    "sha256": "8e23fb17bb0540225301f64be0b1c8284175ee18e8ddb0aa321283d6a7eb299f",
+    "sha256": "fd899a48d2941403d1264ebb85368f344044b25ad5473a9f5b45133907011a6c",
     "validation": "complete source represented"
   },
   {
@@ -1073,11 +1243,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-hooks-and-governance.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-hooks-and-governance/SKILL.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-hooks-and-governance%2FSKILL.md",
-    "sha256": "875c38231496b47a89163c90e143b6da939ca78747fc777440086ccaa6ac0525",
+    "sha256": "a6ee2725c6a3fe84948585892cd7232686f96ea354e6fade466942971e4ae04e",
     "validation": "complete source represented"
   },
   {
@@ -1086,7 +1257,8 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-hooks-and-governance.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-hooks-and-governance/references/governance-hook.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-hooks-and-governance%2Freferences%2Fgovernance-hook.md",
@@ -1099,11 +1271,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-hooks-and-governance.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-hooks-and-governance/references/hook-configuration-and-events.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-hooks-and-governance%2Freferences%2Fhook-configuration-and-events.md",
-    "sha256": "6878980d698da2fe4d56de6f6cc21122823ce12576f57bdcc95b32581b9514d2",
+    "sha256": "195eb2944abfc96eb3c76a3d53a6fc775d6a6e88d831643011a02db5d77feafa",
     "validation": "complete source represented"
   },
   {
@@ -1112,11 +1285,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-instructions-and-context.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-instructions-and-context/SKILL.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-instructions-and-context%2FSKILL.md",
-    "sha256": "9ab99b50114d206967b2604eeccc651adfd1360e7104cbaac707cec840da41e4",
+    "sha256": "4e50b718f4ccbbb6a4079ce21b0b9820089892bff26f689ac42e899bcfa53d31",
     "validation": "complete source represented"
   },
   {
@@ -1125,11 +1299,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-instructions-and-context.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-instructions-and-context/references/instruction-surfaces-and-examples.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-instructions-and-context%2Freferences%2Finstruction-surfaces-and-examples.md",
-    "sha256": "707a67d8c56da7040a795a08299b539071724f7adfe9c9eab2f42c00363392e0",
+    "sha256": "ca0d3ec56e1cce4031b2c223a85c9846bb00951faef91b5474f5e9ca6b29a847",
     "validation": "complete source represented"
   },
   {
@@ -1138,11 +1313,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-mcp-and-tool-grants.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-mcp-and-tool-grants/SKILL.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-mcp-and-tool-grants%2FSKILL.md",
-    "sha256": "82318e5a5ea55ac26d4a4f47e5ade78f116ba2eefbc7c2af2fb90f3bc6ef94d1",
+    "sha256": "04630229f9c8041acbd41ae47b04a9314bcafe78217d50bc417e090b119b4828",
     "validation": "complete source represented"
   },
   {
@@ -1151,7 +1327,8 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-mcp-and-tool-grants.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-mcp-and-tool-grants/references/configuration-and-implementation.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-mcp-and-tool-grants%2Freferences%2Fconfiguration-and-implementation.md",
@@ -1164,11 +1341,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-model-selection.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-model-selection/SKILL.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-model-selection%2FSKILL.md",
-    "sha256": "3a8e91389634866b5c02dedc4b504203251fe2f4b08013d75b967efe146b7c0f",
+    "sha256": "7b4f106bb4b26728c53172fd0d5dc37508e32ad516165870415571652a81e0fd",
     "validation": "complete source represented"
   },
   {
@@ -1177,11 +1355,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-model-selection.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-model-selection/references/runtime-observations-and-verification.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-model-selection%2Freferences%2Fruntime-observations-and-verification.md",
-    "sha256": "9964a2d299f2a4c47694d3009643a1c5f19c79173c881e3f08b6afd3e64cdb29",
+    "sha256": "8c178329d24bb8f8e40a18cfc16cba97e3d6ad78561922995beba16664bf0dbd",
     "validation": "complete source represented"
   },
   {
@@ -1190,11 +1369,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-organization-as-code.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-organization-as-code/SKILL.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-organization-as-code%2FSKILL.md",
-    "sha256": "f7209e985d4c0d501b6dda2a887ff592bde51b37a7d973695f63f5bf8f2c8691",
+    "sha256": "98448347dbb66f8d3a27773ed6b16e3f08b610159b90ebd9cd1e3eb444c88188",
     "validation": "complete source represented"
   },
   {
@@ -1203,7 +1383,8 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-organization-as-code.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-organization-as-code/references/source-examples.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-organization-as-code%2Freferences%2Fsource-examples.md",
@@ -1216,7 +1397,8 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-organization-as-code.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-organization-as-code/references/source-layout-and-build-examples.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-organization-as-code%2Freferences%2Fsource-layout-and-build-examples.md",
@@ -1229,11 +1411,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-session-qualification.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-session-qualification/SKILL.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-session-qualification%2FSKILL.md",
-    "sha256": "2c7863aabd3b131004ef6a947420f948a081b19916d5ddac8a782107ad62e101",
+    "sha256": "87e4d2714788ccab5e61a507cc6b8f32d110cac8def6e59bc5fa54a889310f13",
     "validation": "complete source represented"
   },
   {
@@ -1242,11 +1425,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-session-qualification.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-session-qualification/references/session-status-and-qualification-matrix.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-session-qualification%2Freferences%2Fsession-status-and-qualification-matrix.md",
-    "sha256": "be56916c23ffa2b3c8b43cfef7137c1f5532ea4abeca2eae3326bb4f6c61304c",
+    "sha256": "8063c67575aeacdc382d93070469ffdf83018eaf6930a73d10591752872ac9ac",
     "validation": "complete source represented"
   },
   {
@@ -1255,11 +1439,12 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-skills-and-knowledge.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-skills-and-knowledge/SKILL.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-skills-and-knowledge%2FSKILL.md",
-    "sha256": "ffe9ba031f62b4246a4b97c69aca87472437807e3144a1bd72f156c5d003ea7f",
+    "sha256": "8a0ca9db042236bad6e97cd5fff734755ddbf5a9dfebb65a6dffeb5fbe2877eb",
     "validation": "complete source represented"
   },
   {
@@ -1268,18 +1453,32 @@
     "download_membership": [
       "downloads/skill-harness-specific-skills--github-copilot--copilot-skills-and-knowledge.zip",
       "downloads/harness-specific-skills--github-copilot.zip",
-      "downloads/all-skills.zip"
+      "downloads/all-skills.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "harness-specific-skills/github-copilot/copilot-skills-and-knowledge/references/skill-locations-frontmatter-and-pitfalls.md",
     "section": "#doc/harness-specific-skills%2Fgithub-copilot%2Fcopilot-skills-and-knowledge%2Freferences%2Fskill-locations-frontmatter-and-pitfalls.md",
-    "sha256": "c18287573e473c2f8a5e85c1f74c19053e9bafbce9e14f466ae8e746cdc4ed9b",
+    "sha256": "c93ad83d47349b0b4e1b346de128b0e83ee27aaad90c5b3a665bbef6acfe6285",
     "validation": "complete source represented"
   },
   {
     "category": "Quickstart",
     "complete": true,
     "download_membership": [
-      "downloads/first-organization-quickstart.zip"
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
+    ],
+    "path": "quickstart/BENCHMARK.md",
+    "section": "#doc/quickstart%2FBENCHMARK.md",
+    "sha256": "cbe9c048e20e7c692794219c5ebe982c03972dec6d6534afee851298822204bf",
+    "validation": "complete source represented"
+  },
+  {
+    "category": "Quickstart",
+    "complete": true,
+    "download_membership": [
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "quickstart/EVIDENCE.md",
     "section": "#doc/quickstart%2FEVIDENCE.md",
@@ -1290,18 +1489,104 @@
     "category": "Quickstart",
     "complete": true,
     "download_membership": [
-      "downloads/first-organization-quickstart.zip"
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "quickstart/README.md",
     "section": "#doc/quickstart%2FREADME.md",
-    "sha256": "ac8e5eb9d2c03d303ba7eee74dfd33ff8d59c287f153106b2dff662f44b02cea",
+    "sha256": "7dffc22533e85ee495c7516d1729a12903ef7f17e259c9620f8d7385b1ab9dae",
     "validation": "complete source represented"
   },
   {
     "category": "Quickstart",
     "complete": true,
     "download_membership": [
-      "downloads/first-organization-quickstart.zip"
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
+    ],
+    "path": "quickstart/blind/CONTRACT.md",
+    "section": "#doc/quickstart%2Fblind%2FCONTRACT.md",
+    "sha256": "64b801e61e9d410ad63e80ee64dbd92bfa7c0dae1d3e644db3249f48aa4cda34",
+    "validation": "complete source represented"
+  },
+  {
+    "category": "Quickstart",
+    "complete": true,
+    "download_membership": [
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
+    ],
+    "path": "quickstart/blind/REVIEW.md",
+    "section": "#doc/quickstart%2Fblind%2FREVIEW.md",
+    "sha256": "4100134ebcd459746564167930f09c6cf2ea8d6f6014b20e2aa38191ebc296d6",
+    "validation": "complete source represented"
+  },
+  {
+    "category": "Quickstart",
+    "complete": true,
+    "download_membership": [
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
+    ],
+    "path": "quickstart/blind/oracle.py",
+    "section": "#doc/quickstart%2Fblind%2Foracle.py",
+    "sha256": "a9b419185d7e0ea8b4ec5358767edb3023ceb405277584943c4637dda6d0e8cd",
+    "validation": "complete source represented"
+  },
+  {
+    "category": "Quickstart",
+    "complete": true,
+    "download_membership": [
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
+    ],
+    "path": "quickstart/blind/prepare.py",
+    "section": "#doc/quickstart%2Fblind%2Fprepare.py",
+    "sha256": "865d609b6c72ccc070a6ed0090ee7549169d65195bf0004369da93b2ade7795e",
+    "validation": "complete source represented"
+  },
+  {
+    "category": "Quickstart",
+    "complete": true,
+    "download_membership": [
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
+    ],
+    "path": "quickstart/blind/results.json",
+    "section": "#doc/quickstart%2Fblind%2Fresults.json",
+    "sha256": "1b7c8fc00353c430d406b62a277812f52c0c6fa37c23d102c2fbe5a71fc94370",
+    "validation": "complete source represented"
+  },
+  {
+    "category": "Quickstart",
+    "complete": true,
+    "download_membership": [
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
+    ],
+    "path": "quickstart/blind/test_windowing.py",
+    "section": "#doc/quickstart%2Fblind%2Ftest_windowing.py",
+    "sha256": "8d8c9776d2d5f7ca99df222e59ff44fe60bd1695d363fbf735db9fd8bb7f486a",
+    "validation": "complete source represented"
+  },
+  {
+    "category": "Quickstart",
+    "complete": true,
+    "download_membership": [
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
+    ],
+    "path": "quickstart/blind/windowing.py",
+    "section": "#doc/quickstart%2Fblind%2Fwindowing.py",
+    "sha256": "663db7298e52197df61ad166b5b7a70c57673751f43438581ac607bf2967e898",
+    "validation": "complete source represented"
+  },
+  {
+    "category": "Quickstart",
+    "complete": true,
+    "download_membership": [
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "quickstart/calculator.py",
     "section": "#doc/quickstart%2Fcalculator.py",
@@ -1312,7 +1597,8 @@
     "category": "Quickstart",
     "complete": true,
     "download_membership": [
-      "downloads/first-organization-quickstart.zip"
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "quickstart/contract.md",
     "section": "#doc/quickstart%2Fcontract.md",
@@ -1323,7 +1609,8 @@
     "category": "Quickstart",
     "complete": true,
     "download_membership": [
-      "downloads/first-organization-quickstart.zip"
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "quickstart/roles/coordinator.md",
     "section": "#doc/quickstart%2Froles%2Fcoordinator.md",
@@ -1334,7 +1621,8 @@
     "category": "Quickstart",
     "complete": true,
     "download_membership": [
-      "downloads/first-organization-quickstart.zip"
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "quickstart/roles/implementer.md",
     "section": "#doc/quickstart%2Froles%2Fimplementer.md",
@@ -1345,7 +1633,8 @@
     "category": "Quickstart",
     "complete": true,
     "download_membership": [
-      "downloads/first-organization-quickstart.zip"
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "quickstart/roles/independent-qa.md",
     "section": "#doc/quickstart%2Froles%2Findependent-qa.md",
@@ -1356,7 +1645,8 @@
     "category": "Quickstart",
     "complete": true,
     "download_membership": [
-      "downloads/first-organization-quickstart.zip"
+      "downloads/first-organization-quickstart.zip",
+      "downloads/complete-handbook.zip"
     ],
     "path": "quickstart/tests/test_calculator.py",
     "section": "#doc/quickstart%2Ftests%2Ftest_calculator.py",

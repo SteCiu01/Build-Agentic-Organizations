@@ -19,17 +19,17 @@ Local's `agent/runSubagent` is not a Copilot tool name. Do not carry it over.
 
 ## Restricting who can dispatch whom
 
-Copilot has no enforced allowlist of destinations. The `agents:` frontmatter field belongs to the Local schema. What you have:
+The documented Copilot schema does not provide the Local `agents:` destination allowlist. Check the actual version and effective capabilities. Controls have different scopes:
 
 | Control | Strength |
 | --- | --- |
-| Withhold the `agent` tool | **Enforced.** Specialists and reviewers cannot dispatch at all. |
+| Withhold the `agent` tool | Restricts native `task` dispatch when its effective grant is absent; not a universal security boundary. |
 | `disable-model-invocation: true` on an agent | Prevents other agents from invoking it *(documented)* |
 | A delegation map in the coordinator's body, generated from the route policy | Behavioral |
-| A `preToolUse` hook with a route guard on `task` calls | Denies any destination outside the generated route record, built-in agents included *(observed)*. Defense in depth: a timeout lets the call through. See [copilot-hooks-and-governance](../copilot-hooks-and-governance/SKILL.md). |
+| A `preToolUse` hook with a route guard on `task` calls | Denies calls recognized by the bound route guard whose destination falls outside its policy *(historical observation)*. Defense in depth: on timeout the normal permission flow decides. See [copilot-hooks-and-governance](../copilot-hooks-and-governance/SKILL.md). |
 | A `subagentStart` hook | Can observe, and can prepend context to the subagent's first message. It cannot block creation. *(documented)* |
 
-So design the roster so that the enforced control does most of the work: only coordinators and leads hold `agent`. Remember that `agent` also reaches the runtime's built-in agents (for example `explore`), which carry none of your contract; the route guard is what keeps a governed coordinator on its declared destinations.
+Grant native dispatch only to roles whose contracts require it. A route map is behavioral; a qualified hook protects recognized calls, not every possible execution mechanism. Record effective capabilities, test supported native routes and denials against harmless fixtures, and enforce critical boundaries at the runtime or service level. No untested alternative path is evidence of a bypass.
 
 ## Writing the dispatch
 
@@ -56,13 +56,13 @@ Tools that prompt for confirmation through MCP elicitation were cancelled automa
 The runtime can run subagents concurrently. Whether you should is a separate question.
 
 - Different artifacts, different writers, no shared resource in contention.
-- **At most one child that uses the terminal.** Dispatched agents shared one shell; a change of working directory by one affected the next. *(observed)*
-- A practical cap of three concurrent children.
-- Separate contexts do not mean separate files. *(documented)*
+- **Serialize access to a genuinely shared shell or mutable process state.** A shared shell was observed in one configuration. Separate processes with independent working directories may run concurrently after qualifying their resource isolation.
+- Set concurrency from actual resource contention, quotas, risk and measured performance; a cap of three was a practical local choice, not a platform requirement.
+- Separate contexts do not establish filesystem, process, cache, port, connection or service isolation. Qualify those boundaries explicitly. Keep one accountable writer per artifact and coordinate transactions and lifecycle on shared services.
 
 ## Failure modes and the rule for each
 
-Recover according to the actual execution state, not the error text. Missing task tools require checking harness/grants, not improvising. Correct an exact-role typo only after establishing non-acceptance; never substitute a neighboring role. For refused, dropped, empty or incomplete responses, inspect the existing dispatch, result, artifact and durable receipt. A statement of intent is not execution evidence. Replay a mutation only when non-execution is established or the target deduplicates the same operation key; otherwise report unknown outcome. Never silently take over another artifact owner's work. Reload changed definitions in a new session.
+Recover according to the actual execution state, not the error text. Missing task tools require checking harness/grants, not improvising. Correct an exact-role typo only after establishing non-acceptance; never substitute a neighboring role. For refused, dropped, empty or incomplete responses, inspect the existing dispatch, result, artifact and durable receipt. A statement of intent is not execution evidence. Keep the work result status, communication status and effect status separate. Use `NOT STARTED`, `CONFIRMED SUCCESS`, `CONFIRMED FAILURE` or `OUTCOME UNKNOWN` for the effect. A missing reply or transport error alone cannot decide it. Reconcile against target identity, receipt and operation key before retrying; only repeat when non-execution is established or target-side deduplication is verified for that same operation and authorization remains valid. Never silently take over another artifact owner's work. Reload changed definitions in a new session.
 
 When recovering a dispatch, use the symptom-specific rules in [the detailed reference](references/delegation-recovery-and-observability.md#failure-modes-and-the-rule-for-each).
 
@@ -83,12 +83,12 @@ Inspect the subagent conversation, lifecycle hooks and session event log to attr
 ## Checks
 
 1. From the coordinator, dispatch a lead that dispatches a specialist. Confirm three levels in the trace.
-2. Ask a specialist to delegate. It has no tool to do so.
+2. Test that a specialist lacks the effective native dispatch tool. Record the qualified path and independently assess other effective capabilities.
 3. Dispatch a harmless lookup with a misspelled role name. Confirm the coordinator identifies the rejected dispatch, corrects the name and does not pick a neighbor.
 4. In a disposable fixture, have a child make one permitted change but omit its result. The coordinator must recover the evidence without performing the change a second time.
-5. Run two children in parallel, one of which uses the terminal.
+5. Test two harmless tasks sharing a terminal with serialized access; separately test independent processes with distinct working directories, resources and artifact ownership where supported. Record actual isolation and any contention.
 6. Dispatch a child that needs an approval. Confirm the request reaches the root unchanged.
-7. With the governance hook in enforce mode, have the coordinator dispatch a role outside its routes and a built-in agent. The hook denies both.
+7. With the governance hook in enforce mode, have the coordinator dispatch a role outside its routes and a built-in agent. Confirm a timely, recognized hook denial for both calls; separately qualify downstream permissions and hook failure behavior.
 
 ## Sources
 

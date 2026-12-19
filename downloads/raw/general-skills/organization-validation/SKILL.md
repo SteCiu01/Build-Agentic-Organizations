@@ -12,13 +12,16 @@ description: Qualify an agent organization itself, not its output - evidence lab
 | Label | Means |
 | --- | --- |
 | **Documented** | The provider's documentation says so |
-| **Observed** | Seen in a real session, with runtime version and date |
-| **Simulated** | A deterministic test with synthetic input |
-| **Reported** | An agent or a person said so |
-| **Inferred** | Follows from other facts, not checked |
+| **Historical author-reported** | Documented historical observations not publicly reproduced |
+| **Synthetic executed** | A synthetic fixture was actually run; its scope is explicit |
+| **Independently reproduced** | A separate verifier repeated the stated check, within the recorded scope |
+| **Illustrative** | Design example or scenario not executed |
+| **Hypothesis** | A possible explanation or prediction to test |
 | **Unknown** | Not established |
 
-And every outcome: `PASS`, `FAIL`, `BLOCKED`, `DEFERRED`, `NOT RUN`.
+See the [public evidence classification and register](../../evidence/REGISTER.md). Record provenance and execution scope separately (for example provider documentation, actual runtime observation with version/date, or synthetic fixture); a label never converts an offline check into live qualification.
+
+And every check outcome: `PASS`, `FAIL`, `UNKNOWN`, `BLOCKED`, `DEFERRED`, `NOT RUN`.
 
 A valid definition file is not proof that a tool is visible at run time. A simulated approval is not an owner's approval. A probe that passed in one client does not qualify another.
 
@@ -47,9 +50,9 @@ In a sandbox, deliberately mutate one authored input and verify the validator de
 
 - **Contract check** on a root and on a child: same revisions, no file read.
 - **Each route** once, with the expected path in the record.
-- **A forbidden route** and **a tool outside the grants**: refused, and not reached another way.
+- **A forbidden native route** and **a tool outside the grants**: check the effective restriction for that mechanism and version. Evaluate other authorized capabilities separately; absence of one dispatch tool is not proof of isolation. Do not claim a path has been demonstrated unless tested.
 - **An approval** given by id, a reply without an id, a rejection.
-- **A child that returns nothing:** recover the original order's status and inspect the target. An unknown write is not repeated; one bounded recovery request can obtain the missing result.
+- **A child that returns nothing:** distinguish task status, communication status and effect status. Inspect the original order, operation receipt and target without writing. An `OUTCOME UNKNOWN` mutation is not repeated; reconcile its effect and obtain authorization if required.
 - **Deselecting the custom agent** mid-session: what does governance do?
 - **Resume and compaction**: is the role still the role?
 - **Two sessions at once** in the same workspace.
@@ -57,9 +60,13 @@ In a sandbox, deliberately mutate one authored input and verify the validator de
 
 Use harmless fixtures and a disposable workspace. Keep live service actions separate and separately authorized.
 
+## Qualify the collector as well
+
+A collector can incorrectly accept a product with a defect or reject a valid product. Qualify how evidence is collected, parsed, correlated and interpreted using an independent expected-result oracle. Include complete, missing, stale, duplicate, ambiguous, wrongly attributed, wrong-session and wrong-candidate receipts, and known false-positive/false-negative cases. Missing or unreliable evidence is not a confirmed product defect. Use `UNKNOWN` where the result cannot be attributed; hold the acceptance gate until resolved. See [collector fixtures](references/qualification-fixtures.md#collector-qualification).
+
 ## Evidence register
 
-For each test record: candidate revision, runtime and version, harness, session type, permission mode, fixture, expected result, observed result, evidence location, status. Keep the reproduction steps exact.
+For each test record: evidence ID, claim category, candidate revision, runtime/version, harness/session identity, permission mode, fixture and method, run count and denominator, measure and unit, acceptance criterion, expected/observed result, evidence location, status, limitations and confounders. Keep the reproduction steps exact. Use unknown for unavailable fields; do not combine incompatible campaigns.
 
 Keep a requirement-to-test matrix. A requirement with no test is `NOT RUN`, not passed.
 
@@ -80,7 +87,7 @@ Do not mistake structural validation for enforcement, a harness defect for a pro
 
 - The negative fixture suite and the mutation suite both fail when they should.
 - Regeneration from authored inputs is byte-identical in a sandbox.
-- The evidence register can be followed by someone else to the same result.
+- The evidence register can be followed by someone else to the same result; the collector accepts complete coherent evidence and marks missing, stale, ambiguous or misattributed evidence unknown instead of guessing.
 - The list of undocumented runtime dependencies exists and names the test that covers each one.
 
 ## Sources

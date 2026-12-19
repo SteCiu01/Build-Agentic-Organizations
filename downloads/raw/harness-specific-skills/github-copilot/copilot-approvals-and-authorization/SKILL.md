@@ -26,7 +26,7 @@ Only the root could talk to the owner in the sessions observed, so approvals are
 5. The owner replies `APPROVE REQ-001` (several ids allowed), `REJECT REQ-001`, or for a question `ANSWER REQ-001: <text>`.
 6. The root binds only the ids named, writes each token to `<task folder>/authorization-ledger.md`, runs the verification script, and on a pass re-dispatches the **same agent** with the token in `approvals granted` and `context: resume REQ-001; completed: <ids>; inspect the current state first`.
 7. Dispatch is not execution. Immediately before a gated effect, the executor checks the current authorization against the session, action, environment, exact target, candidate and expiry. It must win a single atomic claim against the same authoritative state used for revocation. A revocation that wins before the claim prevents the effect; a duplicate delivery cannot also claim. A Markdown ledger alone cannot supply this guarantee. If the executor cannot enforce it, do not run the protected action unattended.
-8. Record the receipt and verify the target before releasing dependants. A timeout after a claim is an unknown outcome: retain the claim, reconcile against the target and do not replay the mutation on another transport. Never report success from the claim itself.
+8. Record the receipt and verify the target before releasing dependants. A timeout after a claim is `OUTCOME UNKNOWN` unless the target proves its effect. Keep task and communication status separate: retain the claim, reconcile against the target and do not replay the mutation on another transport. Never report success from the claim itself.
 
 A reply without an id authorizes nothing. The root says what was missing and shows the request again.
 

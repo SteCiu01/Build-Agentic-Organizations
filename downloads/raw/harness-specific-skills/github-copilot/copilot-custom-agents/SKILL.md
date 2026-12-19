@@ -23,8 +23,8 @@ Do not rely on `agents`, Local `handoffs`, `argument-hint`, `advancedOptions`, `
 
 Grant exact names only: built-in aliases, qualified server tools and qualified client/extension tools. Never grant `*` or `<server>/*`. Take names from editor completion and qualify the effective session; unsupported names are silently ignored. On observed runtime 1.0.x, `search` resolved to nothing; `grep` and `glob` worked. An empty list can retain required tools; verify effective permissions with harmless fixtures and enforce real restrictions at file/service level.
 
-- **`execute` is write access:** a shell can write files and call APIs.
-- **`agent` is the delegation switch:** withhold from roles that cannot dispatch.
+- **Treat `execute` as potentially write-capable:** a shell may modify files or reach services. Claim read-only behavior only after qualifying effective sandbox, filesystem and service restrictions for the relevant target.
+- **`agent` grants native dispatch:** omit it from roles not authorized to delegate. Confirm the effective native tool is absent; the grant alone does not establish a general execution boundary.
 
 Read [the detailed reference](references/agent-frontmatter-and-grants.md#the-tools-list) for the exact alias mappings and examples when constructing grants.
 
@@ -54,7 +54,7 @@ Two shortened rendered examples are in [references/agent-file-example.md](refere
 2. Selectable roles are in the picker; dispatched-only roles are not.
 3. In a new session, ask the agent for a contract check without reading a file. Compare the reported revisions with generated provenance and a harmless behavior unique to the expected contract. The reply alone is not proof of what loaded.
 4. Ask it to list the tools it can call and compare with the generated grants.
-5. Ask a role with neither `edit` nor `execute` to change a file, and a role without `agent` to delegate. Both must fail for lack of the tool, not by choice. A role that lacks `edit` but holds `execute` proves nothing here: whether it writes is then a matter of behavior, hooks and file permissions.
+5. Use harmless fixtures to test the specific denied native operation, not merely a model refusal. Record the effective grant, mechanism and denial. Inspect other granted capabilities and qualify file/service boundaries separately; omission of `edit`, `execute` or `agent` is not proof of global inability to write or delegate.
 6. Dispatch the same role from a coordinator and repeat checks 3 to 5.
 
 ## Sources

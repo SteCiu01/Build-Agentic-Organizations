@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Verify complete source, coverage, archive membership, release hash and referential integrity."""
-from build import ROOT,sha,allowed,REPOSITORY_TOUR,tour_url,QUICKSTART_FILES
+from build import ROOT,sha,allowed,REPOSITORY_TOUR,tour_url,expected_quickstart,markdown_node,markdown_references,missing_dependencies,REPOSITORY
 import json,zipfile,posixpath,re
 from pathlib import Path
 from lxml import html
@@ -33,14 +33,41 @@ def validate(out,source,manifest):
     quickstart=data.get('quickstart')
     assert bool(quickstart_paths)==bool(quickstart), 'Quickstart archive missing or stale'
     if quickstart:
-        assert quickstart_paths==QUICKSTART_FILES
+        assert quickstart_paths==expected_quickstart(quickstart_paths)
         assert quickstart['skills']==0 and quickstart['path']=='downloads/first-organization-quickstart.zip'
         assert set(quickstart['members'])==quickstart_paths|{'LICENSE'}
-    for d in data['downloads']+([quickstart] if quickstart else []):
+    handbook=data['completeHandbook']
+    assert handbook['path']=='downloads/complete-handbook.zip' and handbook['skills']==len(skills)
+    assert set(handbook['members'])==set(files) and not handbook['missingDependencies']
+    references=set()
+    for path in files:
+        assert allowed(path), path
+        if path.endswith('.md'):
+            references.update(markdown_references(path,markdown_node((source/path).read_text(encoding='utf-8-sig'))))
+    archives=data['downloads']+([quickstart] if quickstart else [])+[handbook]
+    required_members={'downloads/all-skills.zip':allfiles,'downloads/complete-handbook.zip':set(files)}
+    for prefix in ('general-skills/','harness-specific-skills/github-copilot/'):
+        required_members['downloads/'+prefix.strip('/').replace('/','--')+'.zip']={p for p in allfiles if p.startswith(prefix)}|{'LICENSE'}
+    for skill in skills:
+        prefix=skill.rsplit('/',1)[0]+'/'
+        required_members['downloads/skill-'+prefix.strip('/').replace('/','--')+'.zip']={p for p in files if p.startswith(prefix)}|{'LICENSE'}
+        if skill.startswith('harness-specific-skills/') and not skill.startswith('harness-specific-skills/github-copilot/'):
+            harness=skill.split('/')[1];prefix='harness-specific-skills/'+harness+'/'
+            required_members['downloads/harness-'+harness+'.zip']={p for p in allfiles if p.startswith(prefix)}|{'LICENSE'}
+    if quickstart:required_members[quickstart['path']]=quickstart_paths|{'LICENSE'}
+    assert {d['path']:set(d['members']) for d in archives}==required_members
+    assert len({d['path'] for d in archives})==len(archives)
+    assert {d['path'] for d in archives}=={p.relative_to(out).as_posix() for p in (out/'downloads').glob('*.zip')}
+    for c in cov:
+        assert sorted(c['download_membership'])==sorted(d['path'] for d in archives if c['path'] in d['members'])
+    for d in archives:
+        assert d['sourceRevision']==m['revision'] and d['sourceUrl']==REPOSITORY+'/tree/'+m['revision']
+        assert d['missingDependencies']==missing_dependencies(references,d['members'],files)
         zpath=out/d['path'];assert sha(zpath.read_bytes())==d['sha256'] and zpath.stat().st_size==d['bytes']
         with zipfile.ZipFile(zpath) as z:
             assert set(z.namelist())==set(d['members']) and len(z.namelist())==len(set(z.namelist()))
-            assert all(p in files and z.read(p)==(source/p).read_bytes() for p in z.namelist())
+            assert z.namelist()==sorted(d['members']) and z.testzip() is None
+            assert all(p in files and z.read(p)==(source/p).read_bytes() and z.getinfo(p).date_time==(1980,1,1,0,0,0) for p in z.namelist())
             assert sum(p.endswith('/SKILL.md') for p in z.namelist())==d['skills']
             if d['path']=='downloads/all-skills.zip':assert set(z.namelist())==allfiles
     for p in skills:
@@ -52,5 +79,5 @@ def validate(out,source,manifest):
         for e in node.xpath('.//*[@src]'):
             assert e.get('src').startswith('media/') and (out/e.get('src')).is_file()
     assert not any('/.git/' in p or p.startswith('.git/') for p in actual)
-    print(f'PASS: {len(files)} source identities, {len(skills)} complete skills, {len(data["downloads"])+int(quickstart is not None)} extracted archives, {len(actual)} release assets.')
+    print(f'PASS: {len(files)} source identities, {len(skills)} complete skills, {len(archives)} extracted archives, {len(actual)} release assets.')
 if __name__=='__main__':validate(ROOT/'dist',ROOT/'content/source',ROOT/'manifests/source.json')

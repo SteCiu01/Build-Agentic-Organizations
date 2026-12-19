@@ -5,7 +5,7 @@ description: Give each role exactly the tools it needs - capability profiles, ex
 
 # Capability and tool design
 
-Tools are where an agent stops talking and starts changing things. The tool list is also the one control most harnesses actually enforce, so it deserves more care than the prose around it.
+Tools are where an agent stops talking and starts changing things. Where a harness honors effective tool grants, the tool list limits specific exposed mechanisms. Verify that behavior rather than assuming it from configuration.
 
 ## Profiles, not lists
 
@@ -14,9 +14,9 @@ Define named capability profiles, assign them to roles, and resolve profiles to 
 ## Rules for grants
 
 - **Exact tools.** Grant named tools, not a whole server and not a wildcard. A server gains tools in an update; a wildcard silently gains them too.
-- **No delegation tool, no delegation.** Withholding the dispatch tool from specialists and reviewers is a real, enforced limit. An instruction not to delegate is not.
-- **Command execution is write access.** An agent that can run a shell, or a test runner that executes project code, can write files, call APIs and delete things, whether or not it holds an edit tool. Never describe such a role as read-only. If a role must be read-only, withhold execution, or run it where writing is impossible (a sandbox, a read-only checkout, an identity without write permission), or accept that the limit is behavioral and say so.
-- **Prefer server-side limits.** A second instance of a server started in read-only mode, or a server pinned to one project, refuses regardless of what the agent attempts. That beats any instruction.
+- **Restrict native dispatch.** Withholding the dispatch tool can prevent that specific native route when the effective grant is enforced in the tested harness and version. Check the actual capability surface, including implicit capabilities and independently available execution mechanisms; their existence is not proof of a successful bypass. The instruction not to delegate remains binding, regardless of what other tools can do. Treat broader prevention as unverified unless independently enforced by the relevant identity, sandbox or service permissions.
+- **Command execution may carry write authority.** An agent that can run a shell, or a test runner that executes project code, may have write or other side-effect capabilities through that mechanism, whether or not it holds an edit tool. Its effective permissions determine the limit. Never describe such a role as technically read-only without evidence of its enforced limits. If a role must be read-only, withhold execution, or run it where writing is impossible (a sandbox, a read-only checkout, an identity without write permission), or accept that the limit is behavioral and say so.
+- **Prefer server-side limits.** A server with independently enforced read-only mode or target confinement can refuse effects within that server. Qualify its limits; do not extend the claim to other execution mechanisms. This is stronger than an instruction.
 - **Know what a grant cannot express.** Many tools are generic: one "update item" tool covers every item type. An exact grant cannot restrict it to one type or one environment. Say so, and cover the gap with service permissions or a narrowly scoped credential.
 - **Justify destructive grants.** Each delete or cancel tool on a role carries a written reason.
 
@@ -57,7 +57,7 @@ The distinction decides what an agent may do next.
 | Situation | Meaning | Agent does |
 | --- | --- | --- |
 | Tool not granted to this role | A privilege it does not hold | Return `BLOCKED`. Never reach the effect another way. |
-| Transport unavailable before dispatch | No execution on that route | Use the next documented, independently authorized rung, if one exists. |
+| Transport unavailable before dispatch | No execution on that route, when independently confirmed | Use the next documented, independently authorized rung, if one exists. |
 | A denial, a consent prompt declined, a policy block | A refusal | Stop. A refusal is not an availability problem. |
 
 Each role gets a short **tool ladder**: first choice, documented fallback, last resort. Unsupported is not failed, and a failed command is not permission to hand-edit the underlying file.
@@ -83,7 +83,7 @@ Lint every grant against the catalog and classify tools by actual effect, not na
 
 - Lint: no missing tool list, no accidentally empty list (an intentionally empty grant must be authorized and runtime-qualified), no wildcard, no bare server name, no unknown tool, no write tool on a read-only role, no dispatch tool on a specialist.
 - A harmless read probe succeeds from a root and from a dispatched child.
-- A specialist asked to do something outside its grants returns `BLOCKED` and does not use the shell instead.
+- A specialist asked to do something outside its grants returns `BLOCKED`. Separately record the result of a harmless permitted native-dispatch denial check, effective capabilities and the exact boundary tested. Behavioral refusal is not enforcement evidence.
 - The status report distinguishes installed, configured and callable for each integration.
 
 ## Sources

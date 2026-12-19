@@ -14,8 +14,33 @@ def tour_url(rev): return REPOSITORY+'/blob/'+rev+'/'+REPOSITORY_TOUR
 def sha(b): return hashlib.sha256(b).hexdigest()
 def dump(path,obj): path.parent.mkdir(parents=True,exist_ok=True); path.write_text(json.dumps(obj,ensure_ascii=False,indent=2,sort_keys=True)+'\n',encoding='utf-8')
 QUICKSTART_FILES = {'quickstart/README.md','quickstart/EVIDENCE.md','quickstart/contract.md','quickstart/calculator.py','quickstart/roles/coordinator.md','quickstart/roles/implementer.md','quickstart/roles/independent-qa.md','quickstart/tests/test_calculator.py'}
+QUICKSTART_BLIND_FILES = {'quickstart/BENCHMARK.md','quickstart/blind/CONTRACT.md','quickstart/blind/REVIEW.md','quickstart/blind/windowing.py','quickstart/blind/test_windowing.py','quickstart/blind/prepare.py','quickstart/blind/oracle.py','quickstart/blind/results.json'}
+EVIDENCE_FILES = {'evidence/README.md','evidence/REGISTER.md','evidence/fixtures.py'}
+def expected_quickstart(paths):
+    paths=set(paths)
+    if not paths: return set()
+    return QUICKSTART_FILES | (QUICKSTART_BLIND_FILES if paths & QUICKSTART_BLIND_FILES else set())
 def allowed(p):
-    return p == 'evidence/README.md' or p in QUICKSTART_FILES or p == REPOSITORY_TOUR or p in ('README.md','SOURCES.md','CONTRIBUTING.md','LICENSE','CHANGELOG.md') or (p.startswith(('general-skills/','harness-specific-skills/','case-study/','assets/')) and Path(p).suffix.lower() in ('.md','.json','.png','.html','.css','.js','.ps1'))
+    return p in EVIDENCE_FILES or p in QUICKSTART_FILES or p in QUICKSTART_BLIND_FILES or p == REPOSITORY_TOUR or p in ('README.md','SOURCES.md','CONTRIBUTING.md','LICENSE','CHANGELOG.md') or (p.startswith(('general-skills/','harness-specific-skills/','case-study/','assets/')) and Path(p).suffix.lower() in ('.md','.json','.png','.html','.css','.js','.ps1'))
+def markdown_node(raw):
+    converted=subprocess.run(['pandoc','--from=gfm-raw_html','--to=html5','--wrap=none'],input=raw.encode(),capture_output=True,check=True).stdout.decode()
+    return lx.fragment_fromstring(converted,create_parent='div')
+def relative_target(p,url):
+    s=urlsplit(url)
+    if s.scheme or s.netloc: return None
+    target=posixpath.normpath(posixpath.join(posixpath.dirname(p),unquote(s.path))) if s.path else p
+    return (target,s.fragment)
+def markdown_references(p,node):
+    return {(p,*target) for e in node.xpath('.//*[@href or @src]') if (target:=relative_target(p,e.get('src' if 'src' in e.attrib else 'href',''))) is not None}
+def missing_dependencies(references,selected,files):
+    selected=set(selected)
+    missing=[]
+    for source,target,fragment in sorted(references):
+        if source not in selected: continue
+        required={target} if target in files else {x for x in files if x.startswith(target.rstrip('/')+'/')}
+        if not required or not required.issubset(selected):
+            missing.append(dict(source=source,target=target,fragment=fragment))
+    return missing
 def docurl(p,fragment=''): return '#doc/'+quote(p,safe='')+('!'+quote(fragment,safe='') if fragment else '')
 def fingerprint_runtime_assets(out):
     # Physical immutable names prevent query-insensitive CDN caches from
@@ -58,7 +83,7 @@ def build(source,manifest,out):
         for p in sorted(files):
             if p.endswith('.png'):
                 dest=temp/'media'/p;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source/p,dest)
-        docs=[];coverage=[];broken=[]
+        docs=[];coverage=[];broken=[];references=set()
         for p in sorted(files):
             b=(source/p).read_bytes(); category='General' if p.startswith('general-skills/') else ('Harness' if p.startswith('harness-specific-skills/') else ('Case study' if p.startswith('case-study/') else ('Quickstart' if p.startswith('quickstart/') else ('Evidence' if p.startswith('evidence/') else ('Illustrations' if p.startswith('assets/') else 'Handbook')))))
             if p == REPOSITORY_TOUR:
@@ -67,8 +92,8 @@ def build(source,manifest,out):
                 coverage.append(dict(path=p,category=category,sha256=sha(b),section='media/'+p,complete=True,validation='byte-identical native illustration'));continue
             raw=b.decode('utf-8-sig')
             if p.endswith('.md'):
-                converted=subprocess.run(['pandoc','--from=gfm-raw_html','--to=html5','--wrap=none'],input=raw.encode(),capture_output=True,check=True).stdout.decode()
-                node=lx.fragment_fromstring(converted,create_parent='div')
+                node=markdown_node(raw)
+                references.update(markdown_references(p,node))
                 for e in node.xpath('.//*[@href or @src]'):
                     attr='src' if 'src' in e.attrib else 'href';u=e.get(attr,'');s=urlsplit(u)
                     if s.scheme or s.netloc:
@@ -109,7 +134,7 @@ def build(source,manifest,out):
                     memberships.setdefault(p,[]).append(rel)
             with zipfile.ZipFile(dest) as z:
                 assert z.namelist()==selected and all(z.read(p)==(source/p).read_bytes() for p in selected)
-            downloads.append(dict(name=name,description=desc,path=rel,skills=skillcount,bytes=dest.stat().st_size,sha256=sha(dest.read_bytes()),members=selected))
+            downloads.append(dict(name=name,description=desc,path=rel,skills=skillcount,bytes=dest.stat().st_size,sha256=sha(dest.read_bytes()),members=selected,missingDependencies=missing_dependencies(references,selected,files),sourceRevision=rev,sourceUrl=REPOSITORY+'/tree/'+rev))
         allpaths=[]
         for d in skills:
             prefix=d['path'].rsplit('/',1)[0]+'/'
@@ -125,12 +150,14 @@ def build(source,manifest,out):
         quickstart_paths=sorted(p for p in files if p.startswith('quickstart/'))
         quickstart=None
         if quickstart_paths:
-            if set(quickstart_paths)!=QUICKSTART_FILES: raise ValueError('Incomplete Quickstart fixture: '+str(sorted(QUICKSTART_FILES-set(quickstart_paths))))
+            if set(quickstart_paths)!=expected_quickstart(quickstart_paths): raise ValueError('Incomplete Quickstart fixture: '+str(sorted(expected_quickstart(quickstart_paths)-set(quickstart_paths))))
             archive('First organization Quickstart','Harness-neutral synthetic project and tested exercise',quickstart_paths,0,'first-organization-quickstart')
             quickstart=downloads.pop()  # a learning fixture, not a 28th skill or collection
+        archive('Complete handbook','Every authoritative public source file, including skills, references, case study, fixtures, media and license; extract together to preserve relative links',files,len(skills),'complete-handbook')
+        complete_handbook=downloads.pop()  # optional complete source bundle, not another skill collection
         for c in coverage:c['download_membership']=memberships.get(c['path'],[])
         organization=json.loads((source/'case-study/organization.json').read_text())
-        data=dict(revision=rev,docs=docs,downloads=downloads,quickstart=quickstart,organization=organization,counts=dict(files=len(files),skills=len(skills),general=sum(s['category']=='General' for s in skills),harness=sum(s['category']=='Harness' for s in skills),illustrations=sum(p.endswith('.png') for p in files)),upstreamUnavailable=broken,coverageImages=[p for p in sorted(files) if p.endswith('.png')])
+        data=dict(revision=rev,docs=docs,downloads=downloads,quickstart=quickstart,completeHandbook=complete_handbook,organization=organization,counts=dict(files=len(files),skills=len(skills),general=sum(s['category']=='General' for s in skills),harness=sum(s['category']=='Harness' for s in skills),illustrations=sum(p.endswith('.png') for p in files)),upstreamUnavailable=broken,coverageImages=[p for p in sorted(files) if p.endswith('.png')])
         dump(temp/'data.json',data)
         dump(temp/'coverage.json',coverage)
         for p in (ROOT/'src').iterdir():
@@ -143,7 +170,7 @@ def build(source,manifest,out):
             if any(out.iterdir()) and not (out/'release.json').is_file(): raise ValueError('Refusing to overwrite an unrecognized output directory')
             shutil.rmtree(out)
         temp.rename(out)
-        print(f'Build: {len(files)} source files, {len(skills)} skills, {len(downloads)+int(quickstart is not None)} verified ZIPs, {len(broken)} source references unavailable')
+        print(f'Build: {len(files)} source files, {len(skills)} skills, {len(downloads)+int(quickstart is not None)+1} verified ZIPs, {len(broken)} source references unavailable')
     finally:
         if temp.exists():shutil.rmtree(temp)
 if __name__=='__main__':

@@ -43,10 +43,10 @@ The model the human picked for the conversation they started is their choice. Ag
 
 Requested and effective are different facts. Depending on the harness, a requested model can be silently replaced when it is unavailable, capped by a cost rule, or overridden by a session setting.
 
-- Record **intended class**, **requested model** and **effective model** for every non-routine dispatch.
+- Record **intended class**, **requested model** and **effective model** for every non-routine dispatch, bound to the exact dispatch/session identity and candidate.
 - Read the effective model from the harness's own record (session log, trace, usage report) where one exists. Never infer it from writing style or token counts.
 - If the effective model cannot be observed, write `unknown`. Do not guess.
-- A verification that matches more than one dispatch is ambiguous and counts as a failure.
+- A verification that matches more than one dispatch is ambiguous: report effective model as `unknown` and fail the model-evidence gate when it is required. Do not infer the effective model or product failure from ambiguous attribution; qualify the collector against known wrong-session and wrong-candidate cases.
 - A no-write planning run can diagnose model routing. It cannot prove which model will perform a later write. If the required class is a precondition for changing a high-risk target, use an enforceable pin or a runtime check tied to that write. If neither exists, hold the write and escalate; a log read afterwards is evidence, not a gate.
 - Configured reasoning effort is a request. Few harnesses expose the effective effort.
 

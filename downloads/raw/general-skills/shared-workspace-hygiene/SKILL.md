@@ -5,7 +5,7 @@ description: Design an agent working-files home and keep shared workspaces clean
 
 # Shared workspace hygiene
 
-Agents may have separate contexts, but they usually share one working folder, one terminal and one set of live connections. Most collisions in a multi-agent run happen there, not in the reasoning.
+Separate agent contexts do not imply isolated resources. Depending on the harness, agents may share working directories, shells, mutable caches, ports, connections or services. Map the actual resources before permitting parallel work.
 
 ## Design the working-files home
 
@@ -25,26 +25,34 @@ The coordinator owns closeout, not unrestricted filesystem access. Assign a main
 
 ## The shared terminal
 
-Treat the shell as a single-user resource.
+Treat a genuinely shared, stateful shell as a single-user resource. For separate processes or shells, establish independent working directories and resource ownership before allowing concurrent use.
 
 - **One simple command per call**, run synchronously.
-- **Never while another agent may be using it.** In a parallel group, at most one child needs the terminal.
+- **One holder per shared shell.** Isolated shells or processes may run in parallel when their artifacts and dependencies cannot collide, or when their concurrency controls have been qualified.
 - **Multi-statement work goes into a script** in the task folder, run by path with output redirected to a file beside it. Long one-liners are where variables get mangled and the shell is left waiting on an unclosed block.
-- **Do not rely on the current directory.** Another agent may have changed it. Use absolute paths, or a script that resolves its own location.
+- **Do not rely on an inherited current directory.** In a shared shell another agent may have changed it. Use absolute paths, or a script that resolves its own location.
 - **No output is not proof of a hang.** Check the process, its exit status and the target without changing it. Repeat a harmless read if needed. If a write may have run, reconcile it before any retry.
 - **Use the recorded path of a tool**, not whatever is first on `PATH`.
 - **Do not kill processes** you did not start. Stop and report.
 
 Know your shell's quirks and write them into one skill instead of rediscovering them: chaining operators that an older shell lacks, success messages printed on the error stream, how the shell flattens a single-element array, path-length limits.
 
+## Shared resource decisions
+
+- One writer per artifact; separate scratch directories and independent process identities. A shared mutable build cache or temporary directory needs isolation, a qualified lock or serialization.
+- Qualify port allocation, shared configuration, quotas and process contention. Do not equate separate processes with separate permissions.
+- For a shared database or external service, use the actual authorization, transaction and concurrency guarantees; qualify conflicting updates and readback freshness. If these guarantees are unknown, hold conflicting operations or serialize access.
+
+See [resource decision examples](references/workspace-layouts-and-pitfalls.md#resource-decisions-illustrative).
+
 ## Live connections
 
 A connection opened in one agent's turn may be visible to all of them.
 
-- Only the root opens and closes connections, because it is the one agent certain to be able to answer a sign-in.
+- Assign each connection an explicit lifecycle owner. Where only the root can answer sign-in or consent, it owns that step. Keep authentication and permissions within existing authorization.
 - Every call names the connection it uses. A call without a name may reach whichever connection was used last.
 - Close by name. An unnamed disconnect can close everyone's.
-- A connection holds a snapshot. Validate a written state only on a connection opened after the last write.
+- A connection may cache or hold a snapshot. Establish its actual visibility and consistency semantics; verify written state with an authoritative fresh read or a qualified refresh/reconnect when necessary.
 
 ## Concurrent sessions
 
@@ -77,12 +85,12 @@ Use a read-only preview within configured roots, with no link traversal and cano
 
 ## Pitfalls seen in practice
 
-Separate reusable scripts from scratch; retain task and session identifiers; minimize shared-terminal holders and check write boundaries. Keep paths short. For workspace-collision examples, consult [failure patterns](references/workspace-layouts-and-pitfalls.md#pitfalls-seen-in-practice).
+Separate reusable scripts from scratch; retain task and session identifiers; serialize genuinely shared stateful shells and check write boundaries. Keep paths short. For workspace-collision examples, consult [failure patterns](references/workspace-layouts-and-pitfalls.md#pitfalls-seen-in-practice).
 
 ## Acceptance checks
 
 - After a task, no new working files exist outside the configured working-files home or the approved durable evidence store.
-- Two parallel children: at most one used the terminal, and neither depended on the current directory.
+- Test two parallel children with separate processes and isolated resources; verify no collisions. Separately test shared-shell serialization and protection of a shared mutable artifact, cache or port. Neither depends on an inherited current directory.
 - The configured root is resolved on the target machine; ignored workspace-local and external layouts both avoid writing scratch into deliverable or tracked paths.
 - A successful, failed and interrupted work order each report closeout; the last two preserve required resume state. A closed task retains only intentional files and recorded outstanding actions.
 - The isolated test lab is torn down only within its verified boundary with the required authorization; the candidate is unchanged and evidence remains accessible.

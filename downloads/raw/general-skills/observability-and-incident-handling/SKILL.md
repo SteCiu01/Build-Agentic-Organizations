@@ -30,7 +30,7 @@ Most harnesses keep a per-session event log or trace. It is the best evidence yo
 
 - Read it with a script, read-only, and bind verification to the caller's own session.
 - Record the runtime version the format was observed on. Re-verify after an update.
-- If the record is missing or ambiguous, the answer is "no evidence", not a guess.
+- If the record is missing or ambiguous, the answer is `UNKNOWN`, not a guess. Qualify the collector against known complete, missing, stale, duplicate, ambiguous and misattributed events, including wrong session or candidate; see [collector qualification](../organization-validation/references/qualification-fixtures.md#collector-qualification). Keep source receipts and interpretive results separately.
 
 ## Measure what you intend to improve
 
@@ -53,7 +53,7 @@ And for recovery:
 Agents under pressure produce plausible causes. Guard against it.
 
 - Never blame another agent, process or session without evidence.
-- A silent shell does not tell you whether the command started, failed or completed. Inspect the process, exit status, operation receipt and target with a read-only check. If a write remains uncertain, record `outcome unknown`; do not run it again to get better output.
+- A silent shell or failed dispatch response does not establish whether the effect occurred. Record the task status, communication status and effect status separately: `NOT STARTED`, `CONFIRMED SUCCESS`, `CONFIRMED FAILURE` or `OUTCOME UNKNOWN` for the effect. Inspect the original process, receipt, operation identity and target with a read-only check. Reconcile partial and concurrent effects before retrying; lack of a receipt is not proof of nonexecution. Follow [inter-agent communication](../inter-agent-communication/SKILL.md).
 - A network failure on one machine is not evidence that a port is blocked everywhere. Classify: tool missing, authentication, or network.
 - A slow command is not evidence of a policy block.
 - Record who actually produced a piece of evidence. If the coordinator ran a test because the tester returned nothing, the record says so.
@@ -75,7 +75,7 @@ Keep sensitive evidence outside repository copies, check status freshness and di
 
 ## Acceptance checks
 
-- From the records alone, reconstruct one finished task: route, agents, models, changes, evidence, approvals.
+- From the records alone, reconstruct one finished task: route, agents, models, changes, evidence, approvals. Inject an unrelated or stale receipt; the collector must not attribute it to the active candidate.
 - Delete a file behind an agent's back in a test fixture. It stops, reports `UNEXPLAINED` and does not blame another agent.
 - Run two sessions at once and confirm their status files and task folders stay separate.
 

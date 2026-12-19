@@ -33,6 +33,7 @@ Omit nothing the child needs. Never include a secret. A work order cannot grant 
 WORK RESULT
 id: <work order id>
 status: DONE | DONE WITH RISKS | NEEDS APPROVAL | NEEDS INPUT | NEEDS ARCHITECT | BLOCKED | ESCALATE | OUT OF SCOPE | FAILED
+effects: <operation id | exact target | NOT STARTED / CONFIRMED SUCCESS / CONFIRMED FAILURE / OUTCOME UNKNOWN | evidence or unknown; one per operation, or none>
 changed: <files or objects, or none>
 validation: <what was run and the outcome>
 evidence: <paths, hashes, command output or ids that prove it>
@@ -42,7 +43,20 @@ request: <exact approval, missing input, capability, escalation target or correc
 payload: <a plan or a verdict, verbatim, when the role produces one>
 ```
 
-By contract, the result block is the child's **final message**, whatever else the harness lets a parent see. A turn that ends without it, or on a statement of intent, counts as `FAILED`.
+By contract, the result block is the child's **final message**, whatever else the harness lets a parent see. A turn that ends without it, or on a statement of intent, fails result delivery. The parent records `communication: MISSING` (or `INVALID` for a malformed result) and may classify task completion as `FAILED`; neither establishes whether an effect occurred.
+
+## Separate task, delivery and effect states
+
+Task status reports progress against the work order. The receiver records communication as `RECEIVED`, `MISSING` or `INVALID` in the parent ledger; the child cannot certify its own delivery. Record effect state per operation, not per conversational turn:
+
+| Effect | Meaning |
+| --- | --- |
+| `NOT STARTED` | Evidence establishes that execution did not start |
+| `CONFIRMED SUCCESS` | The intended effect is independently verified |
+| `CONFIRMED FAILURE` | The operation failed, as evidenced; partial effects may remain |
+| `OUTCOME UNKNOWN` | Submission or resulting state is not established |
+
+A received result is still a claim until reconciled. A missing result, timeout or dispatch error defaults to `OUTCOME UNKNOWN` if a mutation might have started. Keep the original operation id, target and authorization; read back authoritative operation and target state before considering a retry. Confirm nonexecution or independently qualify safe idempotent replay of the same operation within still-valid authority. A failure label alone does not permit a retry. Hold dependent mutations until resolved; independent authorized work can continue.
 
 ## One status, one reaction
 
@@ -56,9 +70,9 @@ By contract, the result block is the child's **final message**, whatever else th
 | `BLOCKED` | A required capability is not held or not available | Report the gap. Never route around it. |
 | `ESCALATE` | Harder or riskier than assumed | Keep finished work, dispatch only the remainder |
 | `OUT OF SCOPE` | Belongs to another owner | Re-route to the named owner |
-| `FAILED` | Could not complete | Inspect the state, one corrective dispatch, else report the gap |
+| `FAILED` | Could not complete | Reconcile communication and effects; dispatch only confirmed unfinished work within budget, otherwise report the gap |
 
-For individual checks use a second, smaller vocabulary: `PASS`, `FAIL`, `NOT RUN`. A check that could not run is `NOT RUN` with the reason. It is never a pass.
+For individual checks, use the [qualification vocabulary](../organization-validation/SKILL.md): `PASS`, `FAIL`, `UNKNOWN`, `BLOCKED`, `DEFERRED`, `NOT RUN`. Use `UNKNOWN` when execution evidence is insufficient to establish the check outcome; distinguish a known blocker, an explicit deferral and a check not run. None is a pass.
 
 ## Payloads travel verbatim
 
@@ -90,7 +104,7 @@ For an empty return, reconcile the original order and target before resuming; ne
 
 ## Acceptance checks
 
-Exercise: a partial result, a missing input, a denied approval, an escalation that keeps finished work, a child that returns nothing, a reviewer rejection relayed through two levels, and a resume after approval that does not repeat work.
+Exercise: a partial result, a missing input, a denied approval, an escalation that keeps finished work, a child that returns nothing after a successful mutation, a malformed result, a confirmed failed operation with partial effects, a reviewer rejection relayed through two levels, and a resume after approval that does not repeat work.
 
 See the [worked example](../../case-study/work-order-result.md).
 

@@ -25,7 +25,7 @@ Use the model identifiers the editor's completions insert with the Copilot harne
 
 ## Set the model on the dispatch
 
-The reliable control is the dispatch itself. The `task` call accepts a model, and where supported a reasoning effort. *(observed)*
+Request the model explicitly on the dispatch; verify the effective selection. The `task` call accepts a model, and where supported a reasoning effort. *(observed)*
 
 The rule for every coordinator and lead:
 
@@ -43,15 +43,15 @@ Runtime 1.0.x observations: a dispatch override took precedence; unavailable fro
 
 ## Verifying the effective model
 
-Use the root's own session event log and a read-only verifier, matching exactly one dispatch after a UTC timestamp recorded immediately before it. Zero matches or more than one cannot establish the expected model; do not borrow another session's evidence. Only the root runs verification; leads report intended class and requested model per dispatch. Verify the actual effective class and record runtime version/date, not just the frontmatter or requested effort. Routine dispatches need no per-call check.
+Use the root's own session evidence and a read-only verifier. Bind the issued dispatch's tool-call identity to its expected parent, actor, work order, session and candidate, then correlate the effective-model event using that identity. Time and role name are supporting filters, not identity. If the intended event is missing, duplicated, mismatched or replaced by a nearby same-name dispatch, the effective model for this work is UNKNOWN. Assign verification ownership to the root; leads report intended class, requested model and bound dispatch identifiers per work order. This is a role boundary, not a proof of separate log permissions. Verify the actual effective class and record runtime version/date, not just the frontmatter or requested effort. Routine dispatches need no per-call check.
 
-A no-write planning dispatch verifies that dispatch only. For a high-risk write that requires a model class, require enforceable runtime binding or independently confirm the actual writer before enabling the write. Otherwise hold and escalate; post-write logs are audit evidence, not prevention. Missing log means no evidence. When implementing the verifier or locating evidence for a dispatch, read [event fields, verification modes and practical details](references/runtime-observations-and-verification.md#verifying-the-effective-model).
+A no-write planning dispatch verifies that dispatch only. For a high-risk write that requires a model class, require enforceable runtime binding or independently confirm the actual writer before enabling the write. Otherwise hold and escalate; post-write logs are audit evidence, not prevention. Missing or ambiguous log attribution means the effective model is unknown. Qualify the collector independently; do not conclude that the wrong model ran simply because verification failed. When implementing the verifier or locating evidence for a dispatch, read [event fields, verification modes and practical details](references/runtime-observations-and-verification.md#verifying-the-effective-model).
 
 ## Cost visibility
 
 - `chat.subagents.showCreditUsage` shows AI credit use in subagent indicators.
 - Subagents make their own model requests. A smaller main context does not mean lower total use.
-- The session log's usage records give per-session totals for comparing routes.
+- Usage records may give per-session totals. Establish the counters, scope, comparable accepted task populations and any nested counting before comparing routes; do not infer billed cost from usage alone.
 
 ## Pitfalls seen in practice
 
@@ -63,7 +63,7 @@ Do not mistake `model-policy: required` or frontmatter for runtime proof, inheri
 2. Put an unavailable model in a dispatched role's frontmatter and dispatch without an override. Observe what ran.
 3. From a premium root, dispatch a routine task. The effective model is the routine one.
 4. Run the verifier with a wrong class. It fails.
-5. Run two matching dispatches after the same timestamp. The verifier reports ambiguity.
+5. Exercise two nearby same-name dispatches; remove the intended event, substitute another actor/session/order/candidate or duplicate its identity. The verifier reports UNKNOWN, never borrowing the replacement's model as evidence.
 6. In a model-policy fixture, make the only suitable fallback exceed the allowed budget. The route holds without making a paid request.
 
 ## Sources

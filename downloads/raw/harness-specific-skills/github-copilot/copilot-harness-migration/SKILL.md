@@ -13,7 +13,7 @@ If you are starting a new organization on Copilot, skip this and begin with [cop
 
 ## What actually changes
 
-The architecture carries over unchanged: roles, ownership, routes, work orders/results, approval tokens and one writer per artifact. Rebuild the runtime mechanisms: replace Local delegation with native `task` via `agent`; remove Local nesting, allowlists and handoffs as enforcement; use exact runtime tool/MCP grants, native `.mcp.json` and skill paths, convert prompts and user assets, replace `#file:`/`#tool:`, use runtime model IDs, rewrite hook contracts and account for sessions outliving the editor. Withhold `agent` to enforce nondelegation; use a generated route map and hook guard as defense in depth. Do not rely on unsupported or unforwarded frontmatter. Before mapping any item, read [the detailed reference](references/migration-mapping-and-pitfalls.md#what-actually-changes); it contains the exact migration matrix and unsupported fields.
+Preserve the architecture as a hypothesis, not a guarantee: retain roles, ownership, routes, work orders/results, approval tokens and one writer per artifact only where the destination demonstrates equivalent required properties. Rebuild the runtime mechanisms: replace Local delegation with native `task` via `agent`; remove Local nesting, allowlists and handoffs as enforcement; use exact runtime tool/MCP grants, native `.mcp.json` and skill paths, convert prompts and user assets, replace `#file:`/`#tool:`, use runtime model IDs, rewrite hook contracts and account for sessions outliving the editor. Withhold `agent` to restrict the qualified native dispatch path; use a generated route map and hook guard as defense in depth. Do not rely on unsupported or unforwarded frontmatter. Before mapping any item, read [the detailed reference](references/migration-mapping-and-pitfalls.md#what-actually-changes); it contains the exact migration matrix and unsupported fields.
 
 ## New things Copilot gives you
 
@@ -63,7 +63,9 @@ Work in a copy of the workspace, never in the live one.
 
 Run the campaign in [copilot-session-qualification](../copilot-session-qualification/SKILL.md) in new Copilot sessions. Then repeat the baseline tasks and compare result, tool activity and approvals with what you recorded.
 
-Move the hook from `observe` to `enforce` only after reading its log.
+Move the hook from `observe` to `enforce` only after qualifying its recognized decisions and failures.
+
+**Architectural equivalence gate.** Compare ownership, authorization/revocation, resource and context isolation, identity, routing, preventive controls, effective capabilities and evidence provenance against the baseline. For each property record its required behavior, source and destination mechanism, positive and negative checks, observed limitations and disposition (equivalent, redesigned and qualified, or unresolved). Equivalent outputs alone do not pass. If a necessary property is unsupported, redesign roles, grants, resource boundaries or approval flow and requalify before cutover; if still unresolved, hold that workflow. See [migration details](references/migration-mapping-and-pitfalls.md#what-actually-changes).
 
 ### 6. Cut over and retire
 
@@ -87,7 +89,7 @@ Use the [migration checklist](../../../general-skills/organization-lifecycle/ref
 1. No agent file contains `agents:`, `handoffs:`, `runSubagent`, `#file:` or `#tool:`.
 2. No organization server remains in `.vscode/mcp.json`, and no `.mcp.json` server lists `*`.
 3. No requirement on `chat.subagents.allowInvocationsFromSubagents` or `chat.agentSkillsLocations` remains in documents or scripts.
-4. The baseline tasks give equivalent results in a new Copilot session without restating guidance.
+4. The baseline tasks give equivalent results in a new Copilot session without restating guidance, and the architectural equivalence register has no unresolved required property.
 5. Three-level delegation works with the editor's nesting setting off.
 6. The old setup is removed, and the backup is kept until the owner accepts.
 
