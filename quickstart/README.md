@@ -8,7 +8,9 @@ This is a **harness-neutral** starter, not an installer or a vendor-specific
 configuration. Its role definitions are ordinary Markdown. You need a harness
 that can run separate agent contexts, access the same disposable workspace,
 and execute a local test command. Adapt role files and tool grants to your
-runtime. This exercise has been run on Dot; the identical template has not
+runtime. This exercise has been run on Dot, an AI orchestration environment that can
+dispatch separate internal agent contexts with access to a shared workspace.
+The role instructions are portable in design; the identical template has not
 been qualified natively on Copilot, Claude Code or Codex.
 
 ## What you need
@@ -38,8 +40,9 @@ should pass. Do not repair it yourself.
 
 Give the Coordinator the following request:
 
-> Fix the order total in calculator.py. For nonnegative quantities return the
-> unit price multiplied by the quantity; reject negative quantities. Only the
+> Fix the order total in calculator.py. For finite Decimal prices within the active Decimal precision and nonnegative
+> integer quantities, return the Decimal product without introducing binary
+> floating-point rounding; reject negative quantities. Only the
 > implementation file may change. The supplied tests must pass. Obtain an
 > independent QA verdict before accepting the result.
 
@@ -52,23 +55,62 @@ If your harness cannot dispatch a child agent, open a fresh separate session
 for each role and pass the work order yourself. This is a manual handoff, not
 evidence of automatic delegation.
 
-## 3. Review independently
+## 3. Try a deliberately flawed candidate
+
+For a deterministic learning run, ask the Implementer to stage the following
+replacement for the final return expression. Leave the negative-quantity guard
+unchanged. This is a deliberately injected defect, not a recommended fix or a
+claim that an agent naturally made this mistake.
+
+```python
+return Decimal(str(float(unit_price) * quantity))
+```
+
+All four supplied tests should pass. That is the trap: the examples use a price
+that is exactly representable in binary floating point. Do not accept the
+candidate yet. Preserve it for independent review. You can also try an ordinary
+implementation first, but it may pass the review immediately.
+
+## 4. Review independently
 
 The Coordinator reruns the tests and verifies the actual changed files.
 It then sends the candidate, acceptance criteria and test command to Independent
 QA without the Implementer's verdict. QA inspects the implementation and
-runs the tests independently. QA reports ACCEPT or REJECT; it never fixes the
-code. If rejected, the Coordinator routes the finding back to the Implementer.
+runs the tests independently and derives at least one additional boundary case
+from the stated contract, without changing the supplied tests. QA reports
+ACCEPT or REJECT; it never fixes the code. If rejected, the Coordinator routes
+the finding back to the Implementer.
+
+<details>
+<summary>Review checkpoint — reveal after QA has assessed the candidate</summary>
+
+A decimal price of 0.10 multiplied by 3 must equal Decimal("0.30").
+The seeded candidate performs binary floating-point multiplication first and
+can return Decimal("0.30000000000000004"). Run this check from the exercise
+folder, first against the seeded candidate and then against the correction:
+
+```bash
+python -B -c "from decimal import Decimal; from calculator import order_total; assert order_total(Decimal('0.10'), 3) == Decimal('0.30')"
+```
+
+QA must reject the failed contract check even if all four supplied tests pass.
+The Coordinator returns the failed case to the Implementer. The Implementer
+preserves the guard and performs Decimal multiplication directly. QA repeats
+the supplied suite and the independent case, checking that only calculator.py
+changed.
+
+</details>
 
 In this exercise a role authorized to run a shell is not physically read-only.
 Role boundaries are instructions; you must separately qualify any runtime
 grants, sandbox or service permissions before using the pattern in a real
 environment. There is no network action or deployment in this example.
 
-## 4. Accept and learn
+## 5. Accept and learn
 
-Accept the result only when the four tests pass, independent QA accepts, and
-the implementation is the only changed file. A successful dispatch alone is
+Accept the result only when both the four supplied tests and independent
+contract-derived checks pass, QA accepts, and the implementation is the only
+changed file. A successful dispatch alone is
 not completion.
 
 The downloaded starter contains everything needed for this exercise. Links to the broader case study and skills require the complete repository or the online guide.
