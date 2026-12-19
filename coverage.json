@@ -5,7 +5,7 @@
     "download_membership": [],
     "path": "CHANGELOG.md",
     "section": "#doc/CHANGELOG.md",
-    "sha256": "9e618c8f7057b95cbee4d8ae7a3fdf883cb20665fc5df5b18fcabecbc553c5f6",
+    "sha256": "fdd1bc96ce92a7f3a3f97642847b86aee32f946874fc02505bae62c0abf5d6e1",
     "validation": "complete source represented"
   },
   {
@@ -64,7 +64,7 @@
     "download_membership": [],
     "path": "README.md",
     "section": "#doc/README.md",
-    "sha256": "f378a538398bc41c01cbd90015ca1450544bb27f22a7149576a7dabc1e7e1f47",
+    "sha256": "a14a9ef390f7d60a288a9ca7d9ed294dce994e4b39ce2e12ebd6b1e478153ac1",
     "validation": "complete source represented"
   },
   {
@@ -441,8 +441,8 @@
     "complete": true,
     "download_membership": [],
     "path": "assets/site-tour.gif",
-    "section": "https://github.com/SteCiu01/Build-Agentic-Organizations/blob/608a939d892e0e9403a48240db23d3ce00dfc5be89b5cf38af40a5f0a183e912/assets/site-tour.gif",
-    "sha256": "7c114bf7d56f84fa577ea2313f20e2ba37e06b9f8cf146c6027d4582f4f62a86",
+    "section": "https://github.com/SteCiu01/Build-Agentic-Organizations/blob/46abb97b2555adece54cc04b43461b21d0c3e6bf4fcf461a1ba9c4ebbd09fc83/assets/site-tour.gif",
+    "sha256": "c9ea4d544aaef85bd76e2616e6be5e1ca1531cfb40f56e9e1e81049be59354e8",
     "validation": "repository-only demo linked at exact source revision"
   },
   {
@@ -478,7 +478,7 @@
     "download_membership": [],
     "path": "evidence/README.md",
     "section": "#doc/evidence%2FREADME.md",
-    "sha256": "58d2d371ff81fa855f31761695c39dc8711e843c853b1a6d211a3b222d3e48a6",
+    "sha256": "ef89b02e11575456e9cd2e2a35861aae307efab288e77c556a759edb414d9af3",
     "validation": "complete source represented"
   },
   {
@@ -1283,7 +1283,7 @@
     ],
     "path": "quickstart/EVIDENCE.md",
     "section": "#doc/quickstart%2FEVIDENCE.md",
-    "sha256": "d075c89fc0583471c9b86a660f1c2c4ba395a9c2c3a4aeec145414fae272c9cf",
+    "sha256": "f9480304135d7d34e0ba1aad4f20c00b57a8936ff688c6453a7bfd1b72df66fa",
     "validation": "complete source represented"
   },
   {
@@ -1294,7 +1294,7 @@
     ],
     "path": "quickstart/README.md",
     "section": "#doc/quickstart%2FREADME.md",
-    "sha256": "10a9e562eceef3016bcfbe8061308d83b87f1c20a0b2a048677223163e78f56b",
+    "sha256": "ac8e5eb9d2c03d303ba7eee74dfd33ff8d59c287f153106b2dff662f44b02cea",
     "validation": "complete source represented"
   },
   {
@@ -1316,7 +1316,7 @@
     ],
     "path": "quickstart/contract.md",
     "section": "#doc/quickstart%2Fcontract.md",
-    "sha256": "e1c9674294b23568a95abd674f3be1207a13cca17491370c2eca8720ac1caac0",
+    "sha256": "e07513b9c868754124fd27e248f43ef7b6d952b73fab8ed013ccaa2c6d9461b4",
     "validation": "complete source represented"
   },
   {
@@ -1327,7 +1327,7 @@
     ],
     "path": "quickstart/roles/coordinator.md",
     "section": "#doc/quickstart%2Froles%2Fcoordinator.md",
-    "sha256": "03620fc3ad043479f40b5d4ccefb9770ac033cfe1c17747d51d0b6f7d45584e4",
+    "sha256": "49385d863bc3548d7d39aed5e0ab86c4e00c708cc2b2c03ea48f86230f09340b",
     "validation": "complete source represented"
   },
   {
@@ -1349,7 +1349,7 @@
     ],
     "path": "quickstart/roles/independent-qa.md",
     "section": "#doc/quickstart%2Froles%2Findependent-qa.md",
-    "sha256": "833afd1ffc8f693eecd020d1cbcf8767e193d817120fd67271eb5ebdd1f4a2d7",
+    "sha256": "e8e8019cb7bc17635073bc2fe759b23deb48355473766567d4f0859229096873",
     "validation": "complete source represented"
   },
   {

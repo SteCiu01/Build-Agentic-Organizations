@@ -15,12 +15,26 @@ try{
   assert($('.doc-heading h1').textContent==='Build your first agentic organization','source-derived title');
   assert($('#nav a[data-nav=quickstart]').getAttribute('aria-current')==='page','active route');
   assert(d().documentElement.scrollWidth<=w().innerWidth+1,'no page overflow');
+  const cycle=$('.quickstart-cycle'),back=cycle.querySelector('[data-cycle-back]'),next=cycle.querySelector('[data-cycle-next]'),reset=cycle.querySelector('[data-cycle-reset]');
+  assert(!!cycle&&back.disabled&&!next.disabled,'cycle starts at first stage');
+  assert(cycle.querySelector('.quickstart-cycle-card').textContent.includes('Initial failure'),'baseline stage');
+  for(const [i,label] of ['Supplied tests pass','REJECT','REWORK','Ready for recheck','ACCEPT'].entries()){
+   next.click();
+   assert(cycle.querySelector('.quickstart-cycle-verdict').textContent===label,'stage '+(i+2)+' verdict');
+   assert(cycle.querySelector('.quickstart-cycle-progress li[aria-current=step] span:not(.sr)').textContent===String(i+2),'stage progress '+(i+2));
+   assert(d().documentElement.scrollWidth<=w().innerWidth+1,'cycle no overflow '+(i+2));
+  }
+  assert(next.disabled&&!back.disabled,'terminal stage cannot advance');
+  back.click();assert(cycle.querySelector('.quickstart-cycle-verdict').textContent==='Ready for recheck','back step');
+  reset.click();assert(back.disabled&&cycle.querySelector('.quickstart-cycle-verdict').textContent==='Initial failure','restart returns to baseline');
+  next.click();assert(cycle.querySelector('.quickstart-cycle-verdict').textContent==='Supplied tests pass','replay advances');
   const a=$('.doc-heading a[download]');assert(a?.getAttribute('href')==='downloads/first-organization-quickstart.zip','direct ZIP link');
   const res=await fetch(new URL(a.getAttribute('href'),d().baseURI));assert(res.ok&&(await res.arrayBuffer()).byteLength>0,'ZIP reachable');
   $('.doc-heading a[href^="#doc/"]').click();await waitFor(()=>$('.doc-heading h1')?.textContent==='Quickstart: observed execution');
-  assert($('.article').textContent.includes('4 of 4 passed'),'actual evidence present');
+  assert($('.article').textContent.includes('REJECT')&&$('.article').textContent.includes('ACCEPT'),'actual evidence present');
   w().history.back();await waitFor(()=>$('.doc-heading h1')?.textContent==='Build your first agentic organization');
   assert($('#nav a[data-nav=quickstart]').getAttribute('aria-current')==='page','back returns to quickstart');
+  assert($('.quickstart-cycle-verdict').textContent==='Initial failure','route resets cycle');
   out.textContent+='\nPASS '+width+'px';
  }
  out.textContent+='\nPASS '+count+' assertions';out.dataset.status='pass';

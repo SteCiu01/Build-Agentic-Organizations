@@ -242,6 +242,41 @@ function downloads(){
  const update=()=>{const q=$('#download-search').value.toLowerCase().trim(),c=$('#download-category').value;const rows=individual.filter(x=>(!q||x.name.toLowerCase().includes(q))&&(!c||cat(x)===c));$('#download-result-count').textContent=rows.length+' of '+individual.length+' individual skills';$('#individual-list').innerHTML=rows.map(x=>{const doc=data.docs.find(d=>d.download===x.path);return `<article class="individual-row"><div class="individual-icon">${icon('downloads')}</div><div><h3>${esc(x.name)}</h3><p class="muted">${cat(x)==='general'?'General engineering':cat(x)==='copilot'?'GitHub Copilot':'Harness-specific'} · ${(x.bytes/1024).toFixed(1)} KiB</p></div><div class="download-actions">${doc?`<a class="secondary" href="${link(doc.path)}">Read skill</a>`:''}<a class="secondary" download href="${esc(x.path)}">Download ZIP</a></div></article>`}).join('')||'<p class="notice">No skills match this filter. Try a different name or category. <button class="secondary" type="button" id="clear-download-filters">Show all skills</button></p>';const clear=$('#clear-download-filters');if(clear)clear.onclick=()=>{$('#download-search').value='';$('#download-category').value='';update();$('#download-search').focus()}};
  ['download-search','download-category'].forEach(id=>$('#'+id).addEventListener('input',update));update()
 }
+// A compact educational replay of the source Quickstart's review cycle.
+function mountQuickstartCycle(header){
+ const stages=[
+  {role:'Coordinator',title:'Establish the baseline',verdict:'Initial failure',tone:'neutral',detail:'Read the contract, run the supplied tests, and assign calculator.py to the Implementer.'},
+  {role:'Implementer',title:'A plausible first candidate',verdict:'Supplied tests pass',tone:'neutral',detail:'The exercise deliberately seeds a multiplication fix that converts Decimal to float. This is a training defect, not an accidental implementation failure.'},
+  {role:'Independent QA',title:'Challenge the candidate',verdict:'REJECT',tone:'reject',detail:'An independent precision check reveals that a passing supplied suite does not establish exact decimal arithmetic.'},
+  {role:'Coordinator',title:'Return the finding',verdict:'REWORK',tone:'neutral',detail:'Route the evidence and the acceptance requirement back to the Implementer. The Coordinator does not edit the implementation.'},
+  {role:'Implementer',title:'Correct the defect',verdict:'Ready for recheck',tone:'neutral',detail:'Use Decimal arithmetic directly and retain the original negative-quantity guard. Return the corrected file and test evidence.'},
+  {role:'Independent QA',title:'Verify before accepting',verdict:'ACCEPT',tone:'accept',detail:'Recheck the supplied tests, precision case, and file ownership. The Coordinator reconciles the evidence before closing the work.'}
+ ];
+ const panel=document.createElement('section');
+ panel.className='quickstart-cycle';
+ panel.setAttribute('aria-label','Educational review cycle');
+ panel.innerHTML=`<p class="eyebrow">Interactive walkthrough</p><h4>From a green test suite to an accepted result</h4>
+ <p class="quickstart-cycle-intro">Explore a deliberately seeded training defect and the independent review loop. <a href="${link('quickstart/EVIDENCE.md')}">Read observed execution</a>.</p>
+ <ol class="quickstart-cycle-progress" aria-label="Review stages">${stages.map((s,i)=>`<li><span class="sr">Stage ${i+1}: ${esc(s.title)}</span><span aria-hidden="true">${i+1}</span></li>`).join('')}</ol>
+ <div class="quickstart-cycle-card" aria-live="polite" aria-atomic="true"></div>
+ <div class="quickstart-cycle-controls"><button type="button" class="secondary" data-cycle-back>Previous</button><button type="button" class="secondary" data-cycle-reset>Restart</button><button type="button" class="primary" data-cycle-next>Next stage</button></div>`;
+ header.after(panel);
+ const card=panel.querySelector('.quickstart-cycle-card'),back=panel.querySelector('[data-cycle-back]'),next=panel.querySelector('[data-cycle-next]'),reset=panel.querySelector('[data-cycle-reset]');
+ let index=0;
+ function render(){
+  const s=stages[index];
+  panel.querySelectorAll('.quickstart-cycle-progress li').forEach((el,i)=>{
+   el.classList.toggle('is-done',i<index);
+   if(i===index)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+  });
+  card.innerHTML=`<div class="quickstart-cycle-meta"><span>Stage ${index+1} of ${stages.length} · ${esc(s.role)}</span><strong class="quickstart-cycle-verdict ${s.tone}">${esc(s.verdict)}</strong></div><p class="quickstart-cycle-title">${esc(s.title)}</p><p>${esc(s.detail)}</p>`;
+  back.disabled=index===0;next.disabled=index===stages.length-1;
+ }
+ back.addEventListener('click',()=>{if(index>0){index--;render();if(back.disabled)next.focus()}});
+ next.addEventListener('click',()=>{if(index<stages.length-1){index++;render();if(next.disabled)reset.focus()}});
+ reset.addEventListener('click',()=>{index=0;render();next.focus()});
+ render();
+}
 function documentPage(raw,standaloneRoute=null){
  let p;try{[p]=raw.split('!').map(decodeURIComponent)}catch{main.innerHTML='<h1>Invalid resource address</h1><a href="#library">Return to knowledge center</a>';return}
  const d=data.docs.find(x=>x.path===p);
@@ -253,6 +288,7 @@ function documentPage(raw,standaloneRoute=null){
  const sourceTitle=article.querySelector('h1');
  if(sourceTitle)header.prepend(sourceTitle);else header.insertAdjacentHTML('afterbegin','<h1>'+esc(d.title)+'</h1>');
  if(p==='quickstart/README.md'&&data.quickstart)header.insertAdjacentHTML('beforeend','<div class="actions"><a class="primary" download href="'+esc(data.quickstart.path)+'">Download Quickstart ZIP</a><a class="secondary" href="'+link('quickstart/EVIDENCE.md')+'">Observed execution</a></div>');
+ if(p==='quickstart/README.md'&&data.quickstart)mountQuickstartCycle(header);
  if(d.skill)header.insertAdjacentHTML('afterend','<section class="skill-reader-summary" aria-label="Skill overview">'+renderSkillSummary(d,data,{compact:false})+'</section>');
  if(p==='CONTRIBUTING.md'){
   (article.querySelector(':scope > p')||header).insertAdjacentHTML('afterend',contributionCard());
