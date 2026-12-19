@@ -39,7 +39,7 @@ Climb in order. Each rung is cheaper than the next and catches what it can.
 
 For every rule the validator enforces, keep a small file that breaks exactly that rule, plus one valid file. The suite passes when each negative is rejected for the right reason and the positive is accepted.
 
-Useful negatives for agent definitions: missing tool list, empty tool list, a wildcard, a whole server instead of named tools, a misspelled tool, an unknown server, an obsolete name, a field the target harness ignores, a model set where the policy forbids it, a malformed metadata line.
+Useful negatives for agent definitions: missing tool list, an unintentionally empty tool list (test an explicitly authorized empty grant separately against the effective runtime), a wildcard, a whole server instead of named tools, a misspelled tool, an unknown server, an obsolete name, a field the target harness ignores, a model set where the policy forbids it, a malformed metadata line.
 
 ## Mutation tests
 
@@ -51,7 +51,7 @@ Change one thing in the authored sources inside a sandbox and confirm the valida
 - **Each route** once, with the expected path in the record.
 - **A forbidden route** and **a tool outside the grants**: refused, and not reached another way.
 - **An approval** given by id, a reply without an id, a rejection.
-- **A child that returns nothing**: one re-dispatch, not improvisation.
+- **A child that returns nothing:** recover the original order's status and inspect the target. An unknown write is not repeated; one bounded recovery request can obtain the missing result.
 - **Deselecting the custom agent** mid-session: what does governance do?
 - **Resume and compaction**: is the role still the role?
 - **Two sessions at once** in the same workspace.

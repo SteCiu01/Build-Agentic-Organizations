@@ -54,9 +54,9 @@ APPROVED:<ACTION>:<target>
    Reply APPROVE REQ-001 to authorize this operation only (REJECT REQ-001 to drop it).
    ```
 
-5. **Bind.** The human's reply authorizes only the ids it names. "Yes", "ok" and "approve all" authorize nothing. The root writes the token to an authorization ledger in the task folder with the request id and time.
-6. **Resume.** The root re-dispatches the same agent with the token and a resume note. Dependants are released only after that operation returns `DONE`.
-7. **Close.** The token is marked closed. An expired, revoked, closed or mismatched id authorizes nothing.
+5. **Bind.** Only the named ids are approved. Record the owner's reply, request and session id, action, exact target, environment, candidate where applicable, time and expiry. `APPROVED` means eligible to run, not already executed. Sending a work order does not consume it.
+6. **Claim at execution.** Immediately before the effect, the executor checks the binding, expiry and independent service permissions. The trusted executor must atomically change `APPROVED` to `CLAIMED` for one operation id. Revocation competes for the same transition: if `REVOKED` wins, no call is made; if the claim wins, a later revocation cannot promise cancellation. A second worker cannot use the same approval. An editable task-folder ledger alone cannot enforce that rule.
+7. **Reconcile.** Read back the service's operation and target. Record success, confirmed failure or `OUTCOME UNKNOWN` against the claim. A lost response never reopens the token. If state is unknown, hold dependent work and investigate the existing operation; fresh approval is not proof that the old effect did not happen. Close the record with evidence, not merely a successful dispatch. Release dependent work only on verified success.
 
 The root never waits, polls or loops for an answer. It ends the turn.
 
@@ -101,6 +101,8 @@ The clearest trend across organizations that matured: prose rules were progressi
 ## Acceptance checks
 
 Test each of these with harmless fixtures: an allowed call, a denied call, a missing approval, an approval for a different target, a reply without an id, an expired or revoked token, a declined consent prompt, an attempt to reach a denied effect another way, an edit to a protected file, and the check itself timing out. Record what the runtime did in each case, including when it failed open.
+
+For a one-use action, give two workers the same approved request and verify that only one can claim it. Revoke a dispatched but unclaimed order and verify zero effects. Drop the reply after a harmless effect in a disposable target: the second submission must not run, and the original claim must remain available for readback. A fixture verifies the fixture, not a production service.
 
 ## Sources
 

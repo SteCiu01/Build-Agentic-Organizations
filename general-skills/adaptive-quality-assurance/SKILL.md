@@ -25,7 +25,7 @@ These are defaults. A stricter rule from your organization wins. Independent QA 
 
 ## The layers
 
-1. **Deterministic checks.** Scripts and validators for anything objectively decidable. Run once; reuse the evidence while the artifact's hash is unchanged.
+1. **Deterministic checks.** Scripts and validators for anything objectively decidable. Run once; reuse evidence only when the artifact, relevant test inputs, dependencies, environment and covered behavior remain equivalent.
 2. **Self-validation.** Each role's guidance lists the validation it must run before reporting. Reading back after a save belongs here.
 3. **Lead validation.** The lead checks the returned work against the work order, itself or through a read-only validation specialist. It never signs off unreviewed output.
 4. **Independent QA.** A role that did not write the artifact verifies it from files and evidence, not from claims.

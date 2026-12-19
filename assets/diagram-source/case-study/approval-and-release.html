@@ -38,7 +38,7 @@ only (REJECT REQ-001 to drop it).</i></div>
     <div class="stack" style="gap:7px">
       <div class="card rp"><div><code>Looks good, go ahead.</code><span>No request id. The request is shown again.</span></div><span class="tag" style="--c:var(--rose); justify-self:end; margin:0">authorizes nothing</span></div>
       <div class="card rp"><div><code>Approve everything.</code><span>An approval never covers "everything".</span></div><span class="tag" style="--c:var(--rose); justify-self:end; margin:0">authorizes nothing</span></div>
-      <div class="card rp"><div><code>REJECT REQ-001</code><span>Closed. Nothing that depends on it runs. REVOKE does the same until the release has run.</span></div><span class="tag" style="--c:var(--slate); justify-self:end; margin:0">dropped</span></div>
+      <div class="card rp"><div><code>REJECT REQ-001</code><span>REJECT closes a request. REVOKE cancels an approved order until the executor claims it.</span></div><span class="tag" style="--c:var(--slate); justify-self:end; margin:0">dropped</span></div>
       <div class="card rp" style="background:#f5faf6"><div><code>APPROVE REQ-001</code><span>This build, to PROD, once.</span></div><span class="tag" style="--c:var(--green); justify-self:end; margin:0">authorizes REQ-001</span></div>
     </div>
   </div>
@@ -46,13 +46,13 @@ only (REJECT REQ-001 to drop it).</i></div>
 
 <div class="sec"><b>After APPROVE REQ-001</b><span>Four steps, and the approval cannot be used twice</span></div>
 <div class="flow">
-  <div class="card step" style="--c:var(--slate)"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-list"/></svg></div>1 Record</div><p>The coordinator writes the token to the authorization ledger in the task folder, with the request id, the candidate, the environment and the time.</p></div>
+  <div class="card step" style="--c:var(--slate)"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-list"/></svg></div>1 Record and dispatch</div><p>Bind the request to this build and PROD. The queued work order can still be revoked.</p></div>
   <div class="right"></div>
-  <div class="card step" style="--c:var(--green)"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-rocket"/></svg></div>2 Release</div><p>A work order to the backend engineer carries the token. It checks the build against the token, then runs the release script once.</p><span class="mb r">routine</span> <span class="mb s">release script</span></div>
+  <div class="card step" style="--c:var(--green)"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-rocket"/></svg></div>2 Claim and release</div><p>At execution, match the build and claim the live approval atomically. Only the winner starts the release.</p><span class="mb r">routine</span> <span class="mb s">release script</span></div>
   <div class="right"></div>
   <div class="card step" style="--c:var(--green)"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-eye"/></svg></div>3 Verify</div><p>The engineer reads back the deployed version and returns DONE with the evidence.</p></div>
   <div class="right"></div>
-  <div class="card step" style="--c:var(--amber)"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-lock"/></svg></div>4 Close</div><p>The token is marked closed. A second deployment or a rebuilt candidate needs a new request.</p></div>
+  <div class="card step" style="--c:var(--amber)"><div class="hd"><div class="tile sm"><svg class="ic"><use href="#i-lock"/></svg></div>4 Close</div><p>Close on evidence. Lost reply? Check the original operation. Never reuse the spent approval.</p></div>
 </div>
 
 <div class="grid g3" style="margin-top:14px">

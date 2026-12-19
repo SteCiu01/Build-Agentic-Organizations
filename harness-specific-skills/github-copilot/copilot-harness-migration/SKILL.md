@@ -1,11 +1,11 @@
 ---
 name: copilot-harness-migration
-description: Migrate an existing agent organization from the deprecated VS Code Local harness to the Copilot harness - inventory, an item-by-item mapping for delegation, agent frontmatter, tool names, MCP configuration, skills, prompt files, instructions, hooks and settings, a canary procedure and retirement of the old setup. Use when an organization built with runSubagent, agents allowlists, handoffs, .vscode/mcp.json or chat.agentSkillsLocations must run on the Copilot harness before Local is removed in February 2027.
+description: Migrate an existing agent organization from the deprecated VS Code Local harness to the Copilot harness - inventory, an item-by-item mapping for delegation, agent frontmatter, tool names, MCP configuration, skills, prompt files, instructions, hooks and settings, a canary procedure and retirement of the old setup. Use when an organization built with runSubagent, agents allowlists, handoffs, .vscode/mcp.json or chat.agentSkillsLocations must run on the Copilot harness ahead of Local's planned removal in February 2027.
 ---
 
 # Local to Copilot harness migration
 
-The Local harness is deprecated and is removed by **February 2027**. Selecting **Copilot** as the session target converts nothing by itself: an organization written for Local will load, look plausible, and behave differently. This skill is the path from one to the other.
+Microsoft has deprecated the Local harness and plans to remove it in **February 2027**. Selecting **Copilot** as the session target converts nothing by itself: an organization written for Local will load, look plausible, and behave differently. This skill is the path from one to the other.
 
 If you are starting a new organization on Copilot, skip this and begin with [copilot-harness-foundations](../copilot-harness-foundations/SKILL.md).
 

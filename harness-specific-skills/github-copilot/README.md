@@ -2,7 +2,7 @@
 
 Twelve skills for building an agentic organization on the **Copilot harness** in VS Code: the shared runtime that also powers GitHub Copilot CLI and the GitHub Copilot app. They are the technical counterpart of the [general skills](../../general-skills/README.md).
 
-They do not cover the older **Local** harness, which is deprecated and is removed in February 2027, except to migrate away from it.
+They do not cover the older **Local** harness, which Microsoft has deprecated and plans to remove in February 2027, except to migrate away from it.
 
 ![Where an organization lives in the Copilot harness](../../assets/copilot-harness-map.png)
 

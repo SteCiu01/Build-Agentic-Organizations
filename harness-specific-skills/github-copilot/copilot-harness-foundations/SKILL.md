@@ -14,7 +14,7 @@ The harness is the software that runs an agent session: it prepares the model's 
 | Term | Meaning |
 | --- | --- |
 | **Copilot harness** | The shared runtime (Copilot SDK) used by VS Code, GitHub Copilot CLI and the GitHub Copilot app |
-| **Local harness** | The older editor-specific implementation. Deprecated, removed in February 2027. "Local" is its name, not a statement about where code runs. |
+| **Local harness** | The older editor-specific implementation. Deprecated; Microsoft plans to remove it in February 2027. "Local" is its name, not a statement about where code runs. |
 | **Agent Host** | The process that runs Copilot sessions. Sessions outlive the editor window while the application stays running. |
 | **Root** | The agent the human selected for the conversation. Everything else is dispatched. |
 

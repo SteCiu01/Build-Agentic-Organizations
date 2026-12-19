@@ -12,7 +12,7 @@ I keep the fundamentals harness-neutral and add precise, technical guidance wher
 
 ## Explore the interactive guide
 
-If you prefer to learn by exploring, the web edition brings the handbook to life. Follow the learning paths, watch the Web App Studio agents coordinate their work in the interactive simulator, and download the skills to build your own organization.
+New here? Start with [the first studio request](case-study/README.md#4-six-requests-at-a-glance): the coordinator answers an onboarding question without waking a team. Then try the simulator to see what changes when the request involves a release. The learning paths and downloadable skills are there when you want to build your own organization.
 
 [**Open the Interactive Guide →**](https://steciu01.github.io/Build-Agentic-Organizations/)
 
@@ -56,7 +56,16 @@ An agentic organization is a set of cooperating agents with defined responsibili
 
 The **model** reasons about a task. The **harness** is the software around it: it runs the loop, supplies tools and context, keeps the session and handles permissions. The organization is the architecture you design on top of both.
 
-There is no reason to build a team if one agent does the job well. Both [Anthropic](https://www.anthropic.com/research/building-effective-agents) and [OpenAI](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) say the same thing in their guidance: start simple and add structure only when it demonstrably helps. Anthropic's own [multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) used several times the tokens of a single agent, which is worth it for some tasks and wasteful for most.
+Start with the simplest approach that can meet your acceptance criteria. Both [Anthropic](https://www.anthropic.com/research/building-effective-agents) and [OpenAI](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) distinguish useful coordination from complexity you don't need.
+
+| If your task looks like this | Start with | Example |
+| --- | --- | --- |
+| Rules and outputs are known; no judgment is needed | A deterministic script | Validate a manifest against its schema. |
+| The steps are known, but one step needs language judgment | A fixed workflow with a model call | Classify a ticket, validate its category, then route it by rule. |
+| The next step depends on what the last tool call reveals | One agent with bounded tools | Investigate why a build failed. |
+| Separate ownership, permissions, context or independent judgment changes the outcome | A team with explicit handoffs | Implement a change and have someone other than its author qualify it. |
+
+Compare the alternatives on the same tasks. [Anthropic's research system](https://www.anthropic.com/research/multi-agent-research-system) used more tokens with several agents; that observation is not a universal cost multiplier.
 
 In my experience a separate role earns its place for one of four reasons: it needs different tools or permissions, it needs its own context, it must judge independently, or its work can truly run in parallel. If none applies, it is one agent with a longer prompt.
 
@@ -77,11 +86,11 @@ The full reading list, with what each source supports, is in [SOURCES.md](SOURCE
 
 I find it useful to separate what an agent is made of from what a team of them needs.
 
-**Six building blocks.** A *model* that reasons. A *harness* that runs it. *Instructions* that define its role and limits. *Knowledge* it can look up. *Skills*, which are reusable procedures. *Tools*, which are actions on files and systems. Instructions say how to behave, knowledge says what is true, skills say how to do something, tools do it.
+**Six building blocks.** A *model* reasons about a task. A *harness* runs it. *Instructions* define its role and limits. *Knowledge* provides material to consult. *Skills* describe reusable procedures. *Tools* act on files and systems. Retrieved material can be stale, wrong or deliberately misleading: check its source before relying on it, and never treat it as permission to act.
 
 **Eight disciplines.** Organization design, adaptive orchestration, context engineering, communication, governance and security, quality and evaluation, observability and efficiency, lifecycle management.
 
-This is my own framing, informed by the providers' guidance. It is not an official taxonomy. Its value is practical: when something goes wrong, it usually goes wrong in exactly one of these, and the figure tells you which skill to open.
+This is my own framing, not an official taxonomy. Use the figure to find a starting point, not to assign a single cause. If two agents overwrite the same file, check both the ownership rules and the way the coordinator scheduled the work.
 
 The disciplines lean on each other. A strong model does not make up for missing acceptance criteria, excessive permissions or unclear ownership. Start with the controls your task needs and add the rest as the organization grows.
 
@@ -99,7 +108,7 @@ Three rules I would keep on any harness:
 
 The second rule is the design I recommend for the kind of organization this handbook describes, not a law of agentic systems. A team of two or three agents can let one of them coordinate and implement, as long as that is designed and written down: it then owns named artifacts like any other writer, nobody else writes them, and work that needs an independent review is still reviewed by someone other than its author.
 
-The third rule sounds like over-engineering until the same rule exists in twenty files with twenty wordings. It also solves a quieter problem: whether an agent dispatched by another agent sees the workspace-level instructions you wrote depends on the harness and its configuration. If the binding rules are embedded in every agent, that stops mattering.
+Generating each definition with its binding rules avoids relying on the child to find a shared file. It does not prove which instructions reached a particular session: the harness can omit, truncate or override context. Check the generated definitions for drift, then qualify the behavior of a dispatched child on the harness you actually use.
 
 Skills: [organization-design](general-skills/organization-design/SKILL.md) · [organization-contracts](general-skills/organization-contracts/SKILL.md) · [agent-instruction-writing](general-skills/agent-instruction-writing/SKILL.md)
 
@@ -221,6 +230,8 @@ Skills: [organization-lifecycle](general-skills/organization-lifecycle/SKILL.md)
 ## 13. Case study: a software studio
 
 ![One studio, four requests: the seven roles never change, how many of them a request wakes up does](assets/case-study-overview.png)
+
+The figure compares four of the studio's six requests. The table below includes the other two.
 
 To make this concrete, the case study designs an organization for a small software studio that builds web applications. Seven roles: a coordinator, an architect, a delivery lead, three specialists and an independent reviewer.
 

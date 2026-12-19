@@ -18,7 +18,7 @@ Start with one agent and a representative set of tasks. Add a role only when at 
 | **Independent judgment** | The agent that accepts work is not the one that wrote it. |
 | **Genuinely parallel work** | Independent tasks with different artifacts run at the same time. |
 
-A department in a human company is not automatically an agent role. A multi-agent run costs several times more than a single agent, and coordination has its own failure modes. If one agent with good tools does the job, stop there.
+A department in a human company is not automatically an agent role. Coordination adds calls and handoffs, but the cost depends on the work, model and rework avoided. Compare cost per accepted result on the same tasks. If one agent with good tools does the job, stop there.
 
 ## Procedure
 

@@ -25,7 +25,7 @@ Report tokens, provider credits and money separately. A proxy is not a bill. Mea
 | **Oversized always-on context** | Every agent pays for the embedded contract on every task. Keep it to binding rules; move procedures into on-demand skills. |
 | **Premium models on routine work** | Set the model explicitly at dispatch. See [dynamic-model-routing](../dynamic-model-routing/SKILL.md). |
 | **A model call for an objective check** | Use a script. |
-| **Repeating a deterministic check** | Reuse its evidence while the artifact's hash is unchanged. |
+| **Repeating a deterministic check** | Reuse evidence only while the artifact, relevant inputs, dependencies, environment and covered behavior remain equivalent. |
 | **Startup probing** | One status call at session start. Probe an integration on first use, not in advance. |
 | **Retry loops** | Classify the failure first. Retry only when something can reasonably have changed. |
 | **Review of trivial work** | Add independent QA by risk, not by habit. |
@@ -43,11 +43,11 @@ Before any retry, name the cause:
 
 | Cause | Retry? |
 | --- | --- |
-| Transient transport error | Once |
+| Transient transport error | One bounded retry for a harmless read or proven nonexecution. After a submitted write, reconcile its outcome before deciding. |
 | Missing input | No. Ask for it. |
 | Missing capability or permission | No. Report it. |
 | Wrong approach | Not the same way. Change the premise or escalate. |
-| Environment (tool absent, network block) | No. Use the documented fallback. |
+| Environment (tool absent, network block) | Only use a documented, independently authorized fallback if no effect was submitted; otherwise reconcile the original operation. |
 
 An identical retry of a deterministic failure buys the same failure twice.
 
