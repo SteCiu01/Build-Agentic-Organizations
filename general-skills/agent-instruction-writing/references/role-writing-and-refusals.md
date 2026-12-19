@@ -11,7 +11,7 @@
 | **Validation** | Checks it must run before reporting | Name the command or the observable condition. |
 | **Tool order** | Which way to do something first, and the fallback | "Use A. If A is unavailable, use B and say so." |
 | **Avoid** | The mistakes this role has actually made | Add an entry when a failure recurs, not in advance. |
-| **Return** | The exact final block | See [inter-agent-communication](../../inter-agent-communication/SKILL.md). |
+| **Return** | The exact final block | Report task, communication and effect status separately, with evidence. See [inter-agent-communication](../../inter-agent-communication/SKILL.md). |
 
 Shared rules do not belong here. They belong in the organization and class contracts, composed in by the generator. See [organization-contracts](../../organization-contracts/SKILL.md).
 

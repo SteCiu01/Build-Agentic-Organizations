@@ -26,7 +26,7 @@
 
 <div class="heads"><div>Local harness (editor)</div><div></div><div>Copilot harness (shared runtime)</div></div>
 <div class="stack" style="gap:8px">
-  <div class="m"><div class="side old"><b>Delegation with <code>runSubagent</code></b><span>An <code>agents:</code> allowlist and an editor setting for nesting</span></div><div class="right"></div><div class="card side new"><b>Native <code>task</code> tool</b><span>Nesting built in. No allowlist: withhold the <code>agent</code> tool instead.</span></div></div>
+  <div class="m"><div class="side old"><b>Delegation with <code>runSubagent</code></b><span>An <code>agents:</code> allowlist and an editor setting for nesting</span></div><div class="right"></div><div class="card side new"><b>Native <code>task</code> tool</b><span>Nesting built in. No Local allowlist: qualify the native <code>agent</code> grant.</span></div></div>
   <div class="m"><div class="side old"><b><code>handoffs:</code> buttons</b><span>Draft or send, shown after a reply</span></div><div class="right"></div><div class="card side new"><b><code>request_agent_handoff</code> tool</b><span>Opt-in setting, top-level interactive chats only, always sends</span></div></div>
   <div class="m"><div class="side old"><b><code>.vscode/mcp.json</code> with <code>servers</code></b><span>Input prompts, <code>envFile</code>, <code>${env:NAME}</code></span></div><div class="right"></div><div class="card side new"><b><code>.mcp.json</code> with <code>mcpServers</code></b><span>A <code>tools</code> list per server, <code>${NAME}</code> references, no prompted secrets</span></div></div>
   <div class="m"><div class="side old"><b>Tool names and tool sets</b><span>Editor tool names, user-defined sets, <code>server/*</code> grants</span></div><div class="right"></div><div class="card side new"><b>Runtime aliases and qualified names</b><span>Take names from the session's inventory. Tool sets are not supported.</span></div></div>
@@ -39,10 +39,10 @@
   <div class="card cell" style="--c:var(--blue)"><div class="tile sm"><svg class="ic"><use href="#i-db"/></svg></div><b>1 Inventory</b><span>Every agent, tool, server, hook and setting in use</span></div>
   <div class="card cell" style="--c:var(--amber)"><div class="tile sm"><svg class="ic"><use href="#i-swap"/></svg></div><b>2 Map</b><span>Keep, convert, replace or retire each item</span></div>
   <div class="card cell" style="--c:var(--teal)"><div class="tile sm"><svg class="ic"><use href="#i-flask"/></svg></div><b>3 Canary</b><span>A copy of the workspace, a new Copilot session</span></div>
-  <div class="card cell" style="--c:var(--green)"><div class="tile sm"><svg class="ic"><use href="#i-check"/></svg></div><b>4 Compare and retire</b><span>Same task on both, then remove the old copy</span></div>
+  <div class="card cell" style="--c:var(--green)"><div class="tile sm"><svg class="ic"><use href="#i-check"/></svg></div><b>4 Equivalence gate</b><span>Compare effects, ownership, permissions and evidence before retirement</span></div>
 </div>
 
-<div class="note"><svg class="ic"><use href="#i-info"/></svg>Selecting Copilot as the session target converts nothing by itself. Never leave the old and the new copy active together.</div>
+<div class="note"><svg class="ic"><use href="#i-info"/></svg>Selecting Copilot converts nothing by itself. Redesign if required properties are not equivalent, and qualify before retiring the old copy.</div>
 <script src="diagram.js"></script>
 </body>
 </html>

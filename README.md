@@ -16,17 +16,17 @@ New here? Start with [the first studio request](case-study/README.md#4-six-reque
 
 [**Open the Interactive Guide →**](https://steciu01.github.io/Build-Agentic-Organizations/)
 
-![A one-minute walkthrough of the Quickstart, engineering evidence, interactive case studies, learning experience and downloads](assets/site-tour.gif)
+![A 56-second walkthrough of the Quickstart, blind review pilot, evidence decisions, interactive case studies, learning and complete downloads](assets/site-tour.gif)
 
 ## Build your first organization
 
 Want to try the method before diving into the handbook? Run a [small harness-neutral Quickstart](quickstart/README.md): three roles, one intentionally broken calculation, four smoke tests, a deliberately flawed candidate and an independent QA rejection/correction cycle. The exercise has been run on Dot; adapt the role setup to your own harness.
 
-[**Start the Quickstart**](quickstart/README.md) | [Observed execution](quickstart/EVIDENCE.md)
+[**Start the Quickstart**](quickstart/README.md) | [Observed execution](quickstart/EVIDENCE.md) | [Blind-review exercise and route pilot](quickstart/BENCHMARK.md)
 
 ## Evidence & field lessons
 
-What did the approach demonstrate, and where did it fail? The [evidence and field lessons](evidence/README.md) cover bounded engineering observations, their limitations, and the practical lessons that helped shape these skills.
+What did the approach demonstrate, and where did it fail? The [evidence and field lessons](evidence/README.md) cover bounded engineering observations, their limitations, and practical lessons. The [evidence register](evidence/REGISTER.md) identifies what was documented, historically reported, executed, independently reproduced or remains unknown.
 
 ## Index
 
@@ -140,7 +140,7 @@ The route is chosen from complexity, risk and how objective the acceptance is. N
 
 When a task turns out bigger than expected, the agent keeps what it finished and hands back the rest. Nobody redoes accepted work.
 
-Parallel work is only worth it when tasks are truly independent: different files, different writers, no shared resource. Two agents on different files can still collide on one terminal. This is consistent with the orchestrator-worker and routing patterns in [Anthropic's guidance](https://www.anthropic.com/research/building-effective-agents) and with [OpenAI's multi-agent documentation](https://developers.openai.com/api/docs/guides/agents-api/multi-agent). The specific route policy is my own.
+Parallel work is worth it when dependencies and resource conflicts are controlled. Two agents on different files can still collide on a shared shell, cache, port or connection. Isolated processes may run concurrently after qualification; shared mutable resources need serialization or a proven concurrency protocol. Keep one accountable writer per artifact. This is consistent with the orchestrator-worker and routing patterns in [Anthropic's guidance](https://www.anthropic.com/research/building-effective-agents) and with [OpenAI's multi-agent documentation](https://developers.openai.com/api/docs/guides/agents-api/multi-agent). The specific route policy is my own.
 
 Skill: [adaptive-orchestration](general-skills/adaptive-orchestration/SKILL.md)
 
@@ -153,9 +153,11 @@ What a dispatched agent knows differs from one harness to the next, and even bet
 So I design for the narrowest case and assume nothing else: the child has its own definition and the dispatch message, and the parent gets one result back. A protocol that works under that assumption keeps working when a harness is more generous. Two fixed blocks carry it.
 
 - A **work order** carries the goal, the exact artifact and its owner, constraints, acceptance criteria, approvals already granted and the facts already established.
-- A **work result** carries one status, what changed, what was validated, the evidence, and a precise request when something is missing.
+- A **work result** carries one task status, per-operation effect states, what changed, what was validated, the evidence, and a precise request when something is missing.
 
 Nine statuses cover what I have needed: done, done with risks, needs approval, needs input, needs architect, blocked, escalate, out of scope, failed. Each has one defined reaction, so a coordinator never has to interpret prose.
+
+The receiver separately records message delivery (received, missing or invalid) and each operation effect (NOT STARTED, CONFIRMED SUCCESS, CONFIRMED FAILURE, OUTCOME UNKNOWN). A missing response does not establish that a mutation did not run. Reconcile the original operation and exact target before considering any retry.
 
 Two details pay for themselves quickly. A check that could not run is reported as *not run*, never as a pass. And a reviewer's verdict travels upward word for word, because summaries are where "rejected" becomes "minor comments".
 
@@ -165,11 +167,11 @@ Skill: [inter-agent-communication](general-skills/inter-agent-communication/SKIL
 
 A good specialist does not need to know everything. It needs the right knowledge at the right moment and exactly the tools for its job.
 
-**Context** is finite, and a model's attention thins as it fills. [Anthropic calls this context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents): find the smallest set of high-signal tokens. In practice that means tiers. A short contract that is always present. Skills that load when a task matches. References that load only when a skill points to them. And a work order that passes down what is already known, so nobody rediscovers it.
+**Context** is finite, and a model's attention thins as it fills. [Anthropic calls this context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents): find the smallest set of high-signal tokens. In practice that means tiers. A short contract that is always present. Skills that load when a task matches. References that load only when a skill points to them. And a work order that passes down what is already known, so nobody rediscovers it. Read once per relevant revision, not once forever: changes to files, dependencies, candidate, session, evidence or time-sensitive state invalidate the corresponding context.
 
 **External skill libraries** are a gift and a dependency. Reference them where they are instead of copying them, pin what you rely on, hold your version when upstream removes something, and never let an agent swap in a similarly named skill. And one rule above all: skills inform, they never authorize.
 
-**Tools** are where talk becomes action. I give roles named capability profiles rather than hand-written lists, grant exact tools rather than whole servers, and treat the ability to run commands as write access, because it is. I also keep "installed", "configured", "callable" and "authorized" as separate words. Most "the tool doesn't work" reports are a confusion between two of them.
+**Tools** are where talk becomes action. I give roles named capability profiles rather than hand-written lists, grant exact tools rather than whole servers, and treat the ability to run commands as potential write access until effective restrictions are qualified. I also keep "installed", "configured", "callable" and "authorized" as separate words. Most "the tool doesn't work" reports are a confusion between two of them. A verified missing native dispatch grant qualifies that dispatch mechanism in that runtime, not every possible execution capability.
 
 Skills: [context-engineering](general-skills/context-engineering/SKILL.md) · [capability-and-tool-design](general-skills/capability-and-tool-design/SKILL.md)
 
@@ -193,7 +195,7 @@ Three layers stop an agent from doing the wrong thing, and they give very differ
 2. **Runtime controls** (tool grants, hooks, scripts) stop what they recognize, when they run.
 3. **Security boundaries** (service permissions, sandbox, file system) hold regardless of the agent.
 
-Use all three, and be honest about which one a rule sits on. Asking an agent not to write is not the same as giving it no write tool, and neither is the same as a credential that cannot write. An agent with no edit tool that can still run commands can still write. As the [VS Code documentation](https://code.visualstudio.com/docs/agent-customization/custom-agents) puts it, an instruction alone is not a permission boundary.
+Use all three, and be honest about which one a rule sits on. Asking an agent not to write is not the same as giving it no write tool, and neither is the same as a credential that cannot write. An agent with no edit tool may still have write authority through command execution or a permitted delegated route. Verify actual restrictions. As the [VS Code documentation](https://code.visualstudio.com/docs/agent-customization/custom-agents) puts it, an instruction alone is not a permission boundary.
 
 For human approval I use a small protocol. Agents do not ask permission to use tools they were given. For anything destructive, irreversible, security-sensitive or in production, the agent stops, the coordinator carries on with everything else, and at the end you get one consolidated request. You approve by id, for **one action on one target**. "Yes, go ahead" approves nothing. This approval covers the organization's own gate and nothing more: a tool's consent prompt, a service permission and the runtime's own authorization stay separate, and none of them is replaced or bypassed by it.
 
@@ -214,7 +216,7 @@ Define acceptance before the work starts. Use scripts for anything objectively d
 | High | Independent QA, negative and integration tests |
 | Critical or release | Independent QA, a rollback path and a human decision |
 
-There is a second kind of quality: the organization itself. Do the routes, grants and approvals behave as designed, in the runtime you actually use? A definition file that looks right proves little. I qualify an organization on a ladder, from static lint through negative fixtures to real sessions and a clean install, and I distinguish documented mechanisms, observations, simulations and illustrative examples.
+There is a second kind of quality: the organization itself. Do the routes, grants and approvals behave as designed, in the runtime you actually use? A definition file that looks right proves little. I qualify an organization on a ladder, from static lint through negative fixtures to real sessions and a clean install. Qualify the evidence collector too: missing, stale or misattributed evidence must not turn an unknown result into a product pass or failure. The [public evidence register](evidence/REGISTER.md) distinguishes documented claims, historical reports, executed synthetic examples, independent reproduction, illustrations, hypotheses and unknowns.
 
 Skills: [adaptive-quality-assurance](general-skills/adaptive-quality-assurance/SKILL.md) · [organization-validation](general-skills/organization-validation/SKILL.md)
 
@@ -226,14 +228,14 @@ Treat the organization like a product. Take a baseline, design the change, build
 
 Day to day, a few habits carry most of the weight:
 
-- **One readiness check per session**, then work. What is on disk is not always what is loaded.
+- **Check readiness at the relevant session revision**, then work. What is on disk is not always what is loaded. Recheck on material session, configuration, dependency or candidate changes.
 - **A working-files home** for agent artifacts, either an ignored workspace directory or a dedicated local directory outside the repository. Each request gets a marked task folder; durable evidence and reusable tools are kept separately from scratch files.
 - **Clean up after every work order.** Each agent closes the processes and disposable resources it created, removes only explicitly authorized temporary files, preserves evidence and handoff material, and reports what remains. The coordinator reconciles and closes the task; an assigned maintenance owner handles preview, quarantine, restore and approved purge of old files. See [shared workspace hygiene](general-skills/shared-workspace-hygiene/SKILL.md).
 - **A ledger** kept by the coordinator: what was asked, who did what, on which model, with which evidence and approvals.
 - **Honest incidents.** If a file changed unexpectedly, an agent stops, checks its own actions first, and reports the cause only when the evidence shows it.
-- **One shared terminal is a shared resource.** Many collisions between agents happen there.
+- **Coordinate shared resources, not just files.** Serialize a genuinely shared shell; qualify isolated processes and handle cache, ports, connections and service concurrency explicitly.
 
-The same architecture can move to another harness, but every mechanism underneath has to be rebuilt and re-tested. Microsoft's [move from the Local to the Copilot harness](https://code.visualstudio.com/docs/agents/run/move-to-copilot) is the example I went through: the roles and the protocol carried over unchanged, while delegation, tool names, configuration files and hooks all changed.
+A migration can preserve the intent of the old architecture, but only after checking architectural equivalence: ownership, authorization, isolation, identity, routes, preventive controls, effective capabilities and evidence provenance. Redesign and requalify where the new runtime cannot provide required properties. Microsoft's [move from the Local to the Copilot harness](https://code.visualstudio.com/docs/agents/run/move-to-copilot) is an example of a migration that changes implementation mechanisms.
 
 Skills: [organization-lifecycle](general-skills/organization-lifecycle/SKILL.md) · [observability-and-incident-handling](general-skills/observability-and-incident-handling/SKILL.md) · [shared-workspace-hygiene](general-skills/shared-workspace-hygiene/SKILL.md) · [Local to Copilot migration](harness-specific-skills/github-copilot/copilot-harness-migration/SKILL.md)
 

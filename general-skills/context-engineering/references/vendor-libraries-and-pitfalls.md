@@ -14,6 +14,21 @@ A conversation is poor storage. Keep durable state where a fresh context can fin
 
 When a context is about to be compacted or a session resumed, the agent should be able to rebuild its position from these, not from memory. Stamp generated status with the time it was produced, and treat a stale block as stale.
 
+## Revision and freshness
+
+Record the source identity (path and revision or content hash), relevant dependencies, session/configuration identity and observation time alongside facts that drive a decision. A path or previously returned text alone is not proof of freshness.
+
+| Trigger | Action |
+| --- | --- |
+| File content or candidate changes | Verify identity and reload the affected sections. |
+| Dependency or contract changes | Re-evaluate the facts that depend on it, even when the file itself is unchanged. |
+| Session, model, tools or effective grants change | Refresh facts that depend on that session. |
+| New evidence contradicts an earlier fact | Reconcile provenance and update the decision; do not silently overwrite the previous observation. |
+| Work resumes after an interruption | Reconcile candidate, ledger, pending effects and freshness before acting. |
+| A time-sensitive fact is beyond its stated validity | Obtain a current observation, or report it as unknown if freshness cannot be established. |
+
+This is a scoped invalidation policy, not a requirement to reread the entire library. A pinned immutable document can be reused; a mutable target or authorization may need verification immediately before an effect.
+
 ## External skill libraries
 
 Third-party skill collections are valuable and move without notice. Treat them as dependencies.
@@ -32,6 +47,6 @@ Third-party skill collections are valuable and move without notice. Treat them a
 - **A very large always-on file.** One workspace carried tens of kilobytes of always-on instructions because nothing was trusted to load on demand. Most of it belonged in skills.
 - **Rules duplicated across files** drifted apart. Author once, generate copies.
 - **Skills registered through editor settings** worked in one window and not in another opened differently. Prefer the harness's native skill folders.
-- **Stale file reads.** A cached reader served old content of a fast-changing file. Read such output with a fresh command and use single-use file names.
+- **Stale file reads.** A cached reader can return old content of a fast-changing file. Check the source identity, refresh through a supported read and bind the result to the intended candidate.
 - **Upstream skills that say "write this to your memory file"** or "install this tool". Skipped by rule, reported in the result.
 

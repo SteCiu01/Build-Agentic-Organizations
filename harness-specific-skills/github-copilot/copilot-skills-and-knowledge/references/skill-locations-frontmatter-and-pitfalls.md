@@ -24,7 +24,7 @@ A skill is its whole folder: `SKILL.md` plus any `scripts/`, `references/` and `
 | `argument-hint` | Hint shown when invoked as a slash command |
 | `context: fork` | Experimental. Runs the skill in a dedicated subagent and returns only its result. Needs `github.copilot.chat.skillTool.enabled`. |
 
-Keep the body under roughly 500 lines and move detail into `references/`, linked with relative paths, one level deep.
+Keep the body under roughly 500 lines and move detail into `references/`, linked with relative paths, one level deep. Resolve references at the relevant revision; when installing an individual skill, inspect any cross-folder dependency and obtain it from the same authoritative revision, not a divergent copied skill.
 
 ## Pitfalls seen in practice
 

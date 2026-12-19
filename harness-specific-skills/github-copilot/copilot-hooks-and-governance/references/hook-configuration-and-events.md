@@ -60,7 +60,7 @@ Hooks that fire inside a subagent carry `agentId`, `agentType` and `parentAgentI
 | --- | --- |
 | `observe` | Log decisions only. Never block. Start here. |
 | `warn` | Visible warning on prompts through `additionalContext`. Tool-time warnings are log-only. |
-| `enforce` | Deny tools on failed checks; block prompts where the runtime honors it |
+| `enforce` | Deny recognized calls on failed checks when the hook is bound and returns a timely decision; block prompts only where the runtime honors it |
 
 - The owner switches mode or removes the hook from a terminal with an installer script. Agents other than maintenance are denied that script.
 - An **engineering window** (hours, expiring) permits sessions with no custom agent, for work on the organization itself. An **engineering session** exempts one session id.

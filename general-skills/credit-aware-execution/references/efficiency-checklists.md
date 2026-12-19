@@ -6,7 +6,7 @@
 | --- | --- |
 | **A dispatch nobody needed** | Answer informational requests directly. Use the fast path for one-owner work. See [adaptive-orchestration](../../adaptive-orchestration/SKILL.md). |
 | **Rediscovery** | Pass established facts down in `context`. A child that re-derives the branch, the ids and the file layout pays for them again. |
-| **Duplicated reading** | Read each reference once per task. Give roles a short curated knowledge list. |
+| **Duplicated reading** | Read each reference once per relevant revision. Refresh stale facts when identity, dependencies, session or validity changes. Give roles a short curated knowledge list. |
 | **Oversized always-on context** | Every agent pays for the embedded contract on every task. Keep it to binding rules; move procedures into on-demand skills. |
 | **Premium models on routine work** | Set the model explicitly at dispatch. See [dynamic-model-routing](../../dynamic-model-routing/SKILL.md). |
 | **A model call for an objective check** | Use a script. |

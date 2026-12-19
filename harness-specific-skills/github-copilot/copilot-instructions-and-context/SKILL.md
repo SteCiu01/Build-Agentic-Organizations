@@ -39,7 +39,7 @@ Keep them consistent. If you maintain both, generate or review them together.
 ## Keeping the root's context small
 
 - **One status call at startup**, then work. No menu, no probing of integrations.
-- **Reference documents by need.** The coordinator reads the starting flow once. Leads read the protocol reference. Workers read neither.
+- **Reference documents by need.** The coordinator reads the starting flow once per relevant revision. Leads read the protocol reference when needed; workers need only their scoped inputs. Invalidate retained context when files, dependencies, candidate, session state, new evidence or freshness changes, including on resumption.
 - **A generated tool inventory** instead of prose about what is installed. Agents read `<tool>.found` and the recorded path.
 - **Do not paste the roster twice.** The generated delegation map in the coordinator's body is the routing source.
 - **Mind the tool budget.** Each enabled tool consumes context. Sessions have a practical ceiling on the number of tools; switch off unrelated groups before live work. *(observed)*

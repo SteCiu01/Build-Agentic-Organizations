@@ -8,7 +8,7 @@
 </head>
 <body>
 <header class="band"><div class="eyebrow">Communication</div><div class="btitle">Work order and work result</div><div class="fig"></div></header>
-<p class="lede">Write the order as if it were all the child will see. Trust only a result block with evidence.</p>
+<p class="lede">Write the order as if it were all the child will see. A task status, message delivery and operation effect are distinct.</p>
 
 <div style="display:grid; grid-template-columns: 1fr 150px 1fr; gap: 0; align-items: stretch;">
   <div class="card" style="--c:var(--blue); padding:16px 18px 16px">
@@ -30,7 +30,7 @@
   <div class="card" style="--c:var(--teal); padding:16px 18px 16px">
     <div style="display:flex; align-items:center; gap:12px"><div class="tile sm"><svg class="ic"><use href="#i-check"/></svg></div><div class="t">WORK RESULT</div><span class="tag" style="margin-left:auto">child to parent</span></div>
     <ul class="list">
-      <li>Same id and one status from the list below</li>
+      <li>Same id, task status and per-operation effect</li>
       <li>What changed: files or live objects, or none</li>
       <li>Validation actually run, with its outcome</li>
       <li>Evidence: paths, hashes, outputs, ids</li>
@@ -47,10 +47,12 @@
   <div class="card row compact" style="--c:var(--purple)"><div class="tile sm"><svg class="ic"><use href="#i-layers"/></svg></div><div><div class="t">NEEDS ARCHITECT</div><div class="s">Get the design decision, then continue</div></div></div>
   <div class="card row compact" style="--c:var(--blue)"><div class="tile sm"><svg class="ic"><use href="#i-cycle"/></svg></div><div><div class="t">ESCALATE</div><div class="s">Keep the finished part, re-route only the remainder</div></div></div>
   <div class="card row compact" style="--c:var(--slate)"><div class="tile sm"><svg class="ic"><use href="#i-plug"/></svg></div><div><div class="t">BLOCKED · OUT OF SCOPE</div><div class="s">Report the missing capability, or route to the named owner</div></div></div>
-  <div class="card row compact" style="--c:var(--rose)"><div class="tile sm"><svg class="ic"><use href="#i-eye"/></svg></div><div><div class="t">FAILED · no result block</div><div class="s">Inspect the current state, then one corrective dispatch</div></div></div>
+  <div class="card row compact" style="--c:var(--rose)"><div class="tile sm"><svg class="ic"><use href="#i-eye"/></svg></div><div><div class="t">MISSING RESULT</div><div class="s">Task may fail; reconcile effects before retry</div></div></div>
 </div>
 
-<div class="note"><svg class="ic"><use href="#i-info"/></svg>A result is a claim until its evidence is checked. A rejected review is never reported as accepted work.</div>
+<div class="panel"><div class="sec" style="margin-top:0"><b>Independent state dimensions</b><span>Receiver reconciles the exact target</span></div>
+<div class="grid g2"><div class="card cell" style="--c:var(--blue)"><b>Communication</b><span>RECEIVED · MISSING · INVALID</span></div><div class="card cell" style="--c:var(--teal)"><b>Operation effect</b><span>NOT STARTED · CONFIRMED SUCCESS · CONFIRMED FAILURE · OUTCOME UNKNOWN</span></div></div></div>
+<div class="note"><svg class="ic"><use href="#i-info"/></svg>A missing result is not proof of no effect. Reconcile operation identity, target and authorization before any mutation retry.</div>
 <script src="diagram.js"></script>
 </body>
 </html>

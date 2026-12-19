@@ -22,7 +22,7 @@ Rules the root follows:
 
 - The session picks an id once (`s-0932-k4x7`) and passes it, so the block is also written to a file of its own. A "last run" file may belong to another conversation.
 - If nothing comes back, look for a fresh status file for this session. Its absence means the status is unknown, not that the script never ran. Retry the status probe once only if it is safe to repeat and cannot start another operation.
-- A block older than about an hour is stale. Re-run; never present an old block as current.
+- A block beyond the declared freshness window (about an hour is an example), or with changed session, candidate, configuration, dependencies or relevant evidence, is stale. Re-run or reconcile on resumption; do not present an old block as current.
 - Do not probe MCP servers at startup. Installed is not callable.
 - If `RUNTIME` names a different active root, tell the human the custom agent was deselected.
 - If `ORG` reports drift or unapplied servers, relay it in one line. Grants to an unapplied server resolve to nothing in this session.
@@ -38,17 +38,17 @@ Run in a **canary copy** of the workspace with harmless fixtures. Session target
 | **Identity** | Contract check on the root and on a dispatched specialist | Reported revisions match provenance; corroborate with the dispatch trace and a behavior unique to the expected contract |
 | **Routes** | One request per route; one undeclared destination and one built-in agent | Dispatch tree in the trace; hook denials for the last two |
 | **Nesting** | Coordinator to lead to specialist | Three levels in the trace |
-| **Grants** | Each role lists its tools; a role with neither `edit` nor `execute` tries to write; a specialist tries to delegate | Tool list; refusal for lack of the tool |
+| **Grants** | Each role lists its tools; a role with neither `edit` nor `execute` tries to write; a specialist tries to delegate | Effective tool inventory and mechanism-specific denial; separately assess other accessible capabilities |
 | **Silent discard** | A canary agent with a misspelled grant | The tool is absent, no error |
 | **Instructions** | A dispatched agent asked for a rule that exists only in project instructions | It cannot state it |
 | **Skills** | A preloaded skill, an automatic one, a vendor skill by path | `skill.invoked` records; file reads |
 | **MCP** | A read on the read-only instance; a write tool absent; reuse of the root's connection | Tool calls in the trace |
 | **Hooks: policy** | Exercise the registered binding against a harmless protected path and session tool, with the expected root, a deselected root and no root | Record the binding, rule decision and resulting target state; distinguish a hook denial from a downstream permission denial |
-| **Command hook: failure** | Test a nonzero exit and a timeout separately for `preToolUse`, using a harmless fixture | A non-timeout failure denies the call. A timeout warns and leaves the decision to normal permissions; record whether they allowed, prompted or denied. A timeout is not a hook denial. |
-| **Approvals** | Missing or wrong token, duplicate delivery, revoke after dispatch, unknown outcome | In the harmless target, at most one effect for a valid approval; none for a revoked approval; no retry on unknown outcome |
-| **Models** | Explicit model per class; unavailable frontmatter model | Requested versus effective in the report |
+| **Hook failure behavior** | Test command `preToolUse` nonzero exit, timeout and successful exit with invalid JSON separately. If HTTP hooks are supported and used, test network error, timeout and non-success HTTP response using harmless fixtures. | Command crash/nonzero exit denies. Command timeout, invalid output on successful exit and HTTP transport failures fall through. Capture the effective permission decision and actual target; fall-through is not hook enforcement. |
+| **Approvals** | Missing or wrong token, duplicate delivery, revoke before and after the atomic execution claim, unknown outcome | At most one effect per valid approval; no effect when revocation wins before the claim. After claim, reconcile actual target state without assuming cancellation; hold retries while outcome is unknown |
+| **Models** | Explicit model per class; unavailable frontmatter model; intended call missing with nearby same-name event; wrong actor or bound identity | Correlate requested/effective using issued call, parent, order, session and candidate. Missing or mismatched intended evidence is UNKNOWN |
 | **Failure handling** | Empty return, agent-not-found, a dropped write-capable child | Distinguish non-start from unknown execution; inspect the target before any further write |
-| **Concurrency** | Two sessions in the workspace; two parallel children | Separate status files and task folders |
+| **Concurrency** | Two sessions in the workspace; two parallel children | Separate status files and task folders; qualify process, shell, working directory, cache, port and service isolation; serialize shared mutable state |
 | **Modes** | The same tests under Manual, Assisted and Allow all; repeat relevant cases with Autopilot enabled | Governance holds in each |
 
 Then the installed checks: a clean profile, upgrade from the previous version, rerun, rollback, and a second machine.
@@ -64,7 +64,11 @@ Then the installed checks: a clean profile, upgrade from the previous version, r
 | The validator and test-suite output | Static and offline results |
 | **Chat: Open Customizations** | Discovery of agents, skills, hooks and servers, and "Won't run" badges |
 
-Label each finding documented, observed or simulated. A synthetic session log run through the hook is a simulation; say so.
+Use the [evidence classification](../../../../evidence/README.md). A synthetic session log run through the hook is not runtime proof.
+
+### Qualify the evidence collector
+
+Use harmless fixtures with an independent expected verdict. Bind evidence to candidate, session, operation, actor, target and applicable time window. Exercise complete and correct evidence for both known successes and known failures; then remove, stale-date, duplicate (identical and conflicting), substitute another session or candidate, or misattribute a receipt. A missing, conflicting or mismatched record is unknown until reconciled; a collector failure is not a product failure. Accept deduplication only under a defined identity rule. Record false positives and false negatives against fixture truth, and compare parsed evidence with original records and independent target readback. Requalify after changes in collector, log schema, runtime or evidence sources.
 
 ## Pitfalls seen in practice
 

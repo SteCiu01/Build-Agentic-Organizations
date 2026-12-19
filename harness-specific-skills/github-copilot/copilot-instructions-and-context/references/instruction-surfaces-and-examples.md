@@ -20,7 +20,7 @@ When a custom agent is selected, its body is added after the custom instructions
 | Organization contract, class contract | Every agent body, verbatim |
 | Role scope, playbook, validation | That agent's body |
 | The roster and how to start | `AGENTS.md` and `copilot-instructions.md` |
-| Startup procedure for the root | A reference document the coordinator reads once per session |
+| Startup procedure for the root | A reference document the coordinator reads at the first relevant revision and re-checks on material change or resumption |
 | Long protocol explanations, templates | A reference document read by coordinators and leads only |
 | Tool availability on this machine | A generated inventory file, read when a tool is needed |
 | File-type coding conventions | Targeted instruction files |

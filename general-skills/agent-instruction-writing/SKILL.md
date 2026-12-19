@@ -16,9 +16,9 @@ Include a description (what the role does and when to use it), exact ownership a
 - **Say what to do and why.** "Never run the release script, because it publishes immediately" teaches more than "NEVER RUN THE RELEASE SCRIPT".
 - **Write at the right altitude.** Brittle if-then logic breaks on the first case you did not foresee. Vague guidance gives the model nothing to act on. Aim for clear rules plus the reason behind them.
 - **Give the hard decisions the space.** Spend words where a capable newcomer would go wrong: the ambiguous boundary, the tempting shortcut, the check that looks optional.
-- **Match tools to the text.** A role told not to edit should not hold an edit tool. An instruction is not a permission boundary.
+- **Match tools to the text.** A role told not to edit should not be granted edit authority. Verify effective capabilities for the mechanism and version; omitting one tool does not prove absence of all write paths. An instruction is not a permission boundary.
 - **Describe both entry modes.** "If the human selected you, you may ask questions. If you were dispatched, your work order is your brief and you return questions in your result."
-- **Define the last message.** A dispatched agent's final message is its result block. A turn that ends on "I will now..." has failed.
+- **Define the last message.** A dispatched agent's final message is its result block. A turn ending on "I will now..." has failed to communicate a complete result; the underlying effects may still be unknown. Report them separately and reconcile before retrying a mutation.
 - **Calm, plain language.** Capitals and repeated warnings make current models over-apply a rule. State it once.
 - **Keep it short enough to be read.** Every line competes for attention with the task itself.
 

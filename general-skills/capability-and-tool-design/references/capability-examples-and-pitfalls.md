@@ -13,7 +13,7 @@ Do not hand-write a tool list per agent. Define named **capability profiles** an
 | `<service>.read` | The read tools of one integration | Reviewers, planners |
 | `<service>.author.<area>` | The write tools for one area | The owner of that area |
 
-The generator resolves profiles to exact tool names. An unknown profile or tool stops generation.
+The generator resolves profiles to exact tool names. An unknown profile or tool stops generation. The profile is a declaration, not evidence that dispatch is impossible: qualify native grant enforcement, effective capabilities and applicable security boundaries in a fresh session. Record version and test scope; leave broader guarantees unknown unless demonstrated.
 
 ## Pitfalls seen in practice
 

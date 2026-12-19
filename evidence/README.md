@@ -8,6 +8,8 @@ For a small exercise that you can reproduce yourself, start with the [Quickstart
 
 The methodology draws on controlled engineering exercises, not a production benchmark.
 
+The [public evidence register](REGISTER.md) sets out the evidence categories, scoped claims, methods, denominators, limitations and reproduction steps. Historical observations, executed synthetic reconstructions and new public experiments are separate evidence classes. A documented provider capability is not necessarily a runtime observation.
+
 ### Qualification evidence
 
 Historical qualification reports describe configurations of more than 50 agent definitions, controlled execution across more than ten distinct roles and several dozen dispatches including nested delegation, approximately 500 deterministic organization checks, and a separate regression suite with more than 1,000 passing cases, no reported failures and an environment-dependent skip. These are separate scopes, not cumulative measurements. Configured roles are not the same as roles exercised or agents running simultaneously.
@@ -73,13 +75,13 @@ Related: [adaptive orchestration](../general-skills/adaptive-orchestration/SKILL
 
 ### 2. Check the permissions the agent actually has
 
-Qualification exposed differences between declared grants and what could actually be invoked. A configuration that looks restrictive cannot by itself prove a security boundary. Test allowed and denied operations in the actual runtime.
+Qualification exposed differences between declared grants and what could actually be invoked. The intended capability could be absent or actual access broader than expected. A configuration that looks restrictive cannot by itself prove a security boundary. The appropriate correction is to bind explicit grants to the intended role and target, then test both permitted and denied operations in the actual runtime. Recheck after changes to the runtime or configuration, and keep the result scoped to the mechanism exercised.
 
 Related: [governance and authorization](../general-skills/governance-and-authorization/SKILL.md) and [organization validation](../general-skills/organization-validation/SKILL.md).
 
 ### 3. Check what context reached the session
 
-A dispatched role did not consistently receive the intended context, and previously opened sessions could retain stale definitions. Generate binding instructions from one source, verify the revision actually loaded, and use fresh sessions where necessary.
+A dispatched role did not consistently receive the intended context, and previously opened sessions could retain stale definitions. The same instruction source on disk did not guarantee the same effective context. Generate binding instructions from one source, verify the revision actually loaded, and use fresh sessions where necessary. A passing context-marker check establishes that specific marker reached that session, not that every surrounding instruction was followed. Read once per relevant revision, not once irrespective of subsequent changes.
 
 Related: [context engineering](../general-skills/context-engineering/SKILL.md) and [agent instruction writing](../general-skills/agent-instruction-writing/SKILL.md).
 
@@ -128,15 +130,63 @@ Related: [shared workspace hygiene](../general-skills/shared-workspace-hygiene/S
 
 ### 5. Treat cleanup as part of acceptance
 
-A correctly produced deliverable failed independent QA because a temporary file remained. A separate shared-resource approach returned an equivalent artifact but missed a cleanup gate. Scoped ownership, explicit resource identity and clean closeout are part of the result, not optional housekeeping. Keep any later maintenance reversible and authorized.
+A correctly produced deliverable failed independent QA because a temporary file remained. A separate shared-resource approach returned an equivalent artifact but missed a cleanup gate. Scoped ownership, explicit resource identity and clean closeout are part of the result, not optional housekeeping. An appropriate correction is to inventory task-owned resources before closing the order and verify that the expected final resources remain, the authorized temporary resources are gone, and unrelated resources have not been touched. Keep any later maintenance reversible and authorized.
 
 Related: [shared workspace hygiene](../general-skills/shared-workspace-hygiene/SKILL.md) and [adaptive quality assurance](../general-skills/adaptive-quality-assurance/SKILL.md).
 
 ### 6. Challenge the evidence as well as the implementation
 
-Independent review identified additional defects after initial fixes; an evidence collector also produced misleading results. Keep rejected outcomes, verify positive and negative cases, and inspect how the evidence itself was collected. An independent reviewer is not a guarantee of correctness.
+Independent review identified additional defects after initial fixes; an evidence collector also produced misleading results. Keep rejected outcomes, verify positive and negative cases, and inspect how the evidence itself was collected. An independent reviewer is not a guarantee of correctness. A receipt can contain the right verdict but belong to the wrong candidate or session. A missing receipt is an evidence deficiency, not proof that the underlying product failed. First qualify the collector against a known oracle, then distinguish a valid negative result from an unknown result whose evidence cannot support a verdict.
 
 Related: [adaptive quality assurance](../general-skills/adaptive-quality-assurance/SKILL.md) and [organization validation](../general-skills/organization-validation/SKILL.md).
+
+## New public synthetic exercises
+
+The [executable fixture](fixtures.py) is a small Python 3 standard-library example, with no external service, file mutations or real runtime integration. It uses only an in-memory counter and fabricated receipts. From the repository root:
+
+```bash
+python -B evidence/fixtures.py
+```
+
+### Lost response, unknown effect
+
+The baseline is a counter at zero; a simulated increment commits but its reply is lost. A naive caller repeats the mutation and gets a counter of two, despite intending a single increment. A corrected caller looks up the original operation identity before deciding how to proceed. If the receipt cannot be read, it does not retry blindly.
+
+Observed:
+
+```text
+MUTATION: naive value=2 (duplicate); reconciled value=1; unreadable effect=UNKNOWN
+```
+
+This establishes the distinction between response failure and effect failure in the toy model. Real systems need an authoritative effect oracle (or proven idempotency) and appropriate authorization before any retry. The fixture does not establish that a real service implements such a receipt or prevents duplicate writes.
+
+Related: [inter-agent communication](../general-skills/inter-agent-communication/SKILL.md) and [governance and authorization](../general-skills/governance-and-authorization/SKILL.md).
+
+### Evidence collector qualification
+
+The baseline collector assigns a product verdict merely from whether any receipt says PASS. That misclassifies missing, wrong-session and other invalid evidence. The corrected collector first checks the candidate, session, expected check, reviewer, revision, receipt count and verdict. Invalid evidence returns UNKNOWN. A valid negative receipt still produces FAIL; a valid positive receipt produces PASS.
+
+Observed:
+
+```text
+COLLECTOR: complete positive: PASS
+COLLECTOR: complete negative: FAIL
+COLLECTOR: missing: UNKNOWN
+COLLECTOR: obsolete: UNKNOWN
+COLLECTOR: duplicate: UNKNOWN
+COLLECTOR: ambiguous: UNKNOWN
+COLLECTOR: wrong writer: UNKNOWN
+COLLECTOR: wrong session: UNKNOWN
+COLLECTOR: wrong candidate: UNKNOWN
+COLLECTOR: wrong check: UNKNOWN
+COLLECTOR: unrecognized verdict: UNKNOWN
+COLLECTOR: qualified=11/11; naive misclassifications=9
+COLLECTOR: wrong-session PASS and missing-receipt FAIL are not product verdicts
+```
+
+The expected result is fixed in advance for every condition. In the toy ground-truth examples, an unrelated positive receipt cannot establish that the current product passed, and a lost receipt cannot establish that a successful check failed. This fixture conservatively rejects even identical duplicates; implementations with a verified deduplication rule can make another choice, but must qualify it. Strings in fabricated receipts do not prove genuine runtime identity or provenance.
+
+Related: [organization validation](../general-skills/organization-validation/SKILL.md) and [observability and incident handling](../general-skills/observability-and-incident-handling/SKILL.md).
 
 ## How to measure your own results
 
@@ -147,3 +197,7 @@ For a defined task population:
 `Cost per accepted result = attributable cost of all attempts / independently accepted results`
 
 Include failed and repeated attempts, verification and rework in the numerator. If cost attribution or the acceptance denominator is missing, report the measure as unavailable. Historical case-specific observations are not evidence of fleet-wide utilization, monetary ROI, or a general productivity improvement.
+
+## Compare routes on a public task
+
+The [bounded route pilot](../quickstart/BENCHMARK.md) compares a single implementer, self-review and two independent review routes on the same synthetic interval task. All four passed the common acceptance oracle. Reported outcomes and limitations belong to that specific exercise, not a population-wide efficiency claim.

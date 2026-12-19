@@ -29,7 +29,7 @@ Start with one agent and representative tasks. Add roles only for distinct tools
 
 4. **Decide the entry points.** Which roles can a human start a conversation with? Usually the coordinator, the leads and the two reviewers. Specialists are dispatched, not selected. Any role a human can select must behave correctly both as the *root* of a conversation and as a *dispatched* child, so write both cases into its contract.
 5. **Write the roster as data.** One machine-readable file with, for each role: id, class, team, parent, owned artifacts, capability profiles, model class, skills, and whether it may be reached by fast path or cross-team request. See the [case study manifest](../../case-study/organization.json).
-6. **Define what the organization may not do.** Prohibited routes are as important as allowed ones: specialists never dispatch, a lead never dispatches another lead, and a coordinator never writes an artifact that has another owner.
+6. **Define what the organization may not do.** Prohibited routes are as important as allowed ones: specialists must not dispatch, a lead must not dispatch another lead, and a coordinator must not write an artifact that has another owner. These are policy rules; document which can be enforced technically and qualify them in the effective runtime.
 7. **Get the design approved, then build it.** Deliver the roster, the ownership map, the route table, the capability matrix and the risk policy together. Continue with [organization-contracts](../organization-contracts/SKILL.md).
 
 ## Design rules that survived contact with real work
@@ -41,7 +41,7 @@ Keep selectable entry points small and use stable role names. With dedicated own
 - Every recurring task has exactly one owning role, and every role owns something or coordinates something.
 - No two roles are allowed to write the same artifact.
 - Every privilege on the capability matrix has a reason.
-- You can walk four requests through the design on paper: a question that changes nothing, a one-owner change, a cross-domain change and a request that must be refused.
+- You can walk four requests through the design on paper (illustrative, not runtime qualification): a question that changes nothing, a one-owner change, a cross-domain change and a request that must be refused.
 
 ## Sources
 

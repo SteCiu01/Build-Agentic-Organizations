@@ -48,15 +48,6 @@ This is a reading list, not an endorsement. Observations from real sessions are 
 
 ## Field experience
 
-The "pitfalls seen in practice" and every statement marked **observed** come from building, running and migrating real agent organizations, from a handful of agents to more than fifty, on the VS Code Local harness and then on the Copilot harness (Copilot runtime 1.0.x, late 2026).
+The pitfalls and historical observations come from engineering practice. Runtime-specific examples are scoped to the mechanism and version described in the corresponding skill. The public material is generalized; the original historical records are not included. Verify the behavior in your own runtime rather than treating a report or provider document as a guarantee.
 
-Observed behavior is specific to the versions it was seen on and is offered as something to verify, not as a guarantee. Each Copilot skill ends with the checks that reproduce it.
-
-Four kinds of statement appear in this repository, and they are kept apart:
-
-| Kind | Meaning |
-| --- | --- |
-| **Documented** | Stated by a provider in the references above |
-| **Observed** | Seen in real sessions on the versions named above; verify it on yours |
-| **Simulated** | Exercised with synthetic input outside a live session, for example a hook fed recorded events |
-| **Illustrative** | A reference configuration or example to adapt, such as the case study and the code skeletons. Not a tested implementation. |
+The [public evidence register](evidence/REGISTER.md#evidence-classification) defines seven evidence categories: documented, historical author-reported, synthetic executed, independently reproduced, illustrative, hypothesis and unknown. Older labels such as "observed" describe historical author-reported behavior unless a specific public reproduction is identified; "simulated" is synthetic executed only when an actual execution is reported. The design-only Web App Studio examples are illustrative. Provider documentation is not proof of effective behavior in a particular session.

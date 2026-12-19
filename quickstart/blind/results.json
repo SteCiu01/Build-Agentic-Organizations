@@ -1,0 +1,108 @@
+{
+  "classification": "Synthetic executed",
+  "scope": "one fresh fixture per route, same bounded task",
+  "order": [
+    "C",
+    "B",
+    "D",
+    "A"
+  ],
+  "requestedModel": "GPT-6.2 Sol",
+  "requestedEffort": "medium",
+  "effectiveModelIndependentReadback": "unknown",
+  "attributableTokens": null,
+  "attributableCredits": null,
+  "comparableElapsedTime": null,
+  "costPerAcceptedResult": null,
+  "baselineSmokePassed": 3,
+  "baselineSmokeTotal": 4,
+  "baselineOraclePassed": 56,
+  "baselineOracleTotal": 137,
+  "runs": [
+    {
+      "route": "A",
+      "approach": "Single implementer",
+      "attempted": 1,
+      "accepted": 1,
+      "smokePassed": 4,
+      "smokeTotal": 4,
+      "oraclePassed": 137,
+      "oracleTotal": 137,
+      "detectedRemainingDefects": 0,
+      "dispatchesFromRunnerAndRoute": 1,
+      "agentTurns": 1,
+      "correctiveRedispatches": 0,
+      "review": "Not requested",
+      "changedFiles": [
+        "windowing.py"
+      ],
+      "candidateSha256": "ed7c9df7072f936c3bd00771ea92d0f8dc331958c6d5eeb6c2c2b251a58439ef",
+      "candidate": "\"\"\"Normalize half-open integer time windows.\"\"\"\n\ndef merge_windows(windows):\n    result = []\n    for start, end in sorted(windows, key=lambda window: window[0]):\n        if start > end:\n            raise ValueError(f\"Window start {start} is greater than end {end}\")\n        if start == end:\n            continue\n        if result and start <= result[-1][1]:\n            previous_start, previous_end = result[-1]\n            result[-1] = (previous_start, max(previous_end, end))\n        else:\n            result.append((start, end))\n    return result\n"
+    },
+    {
+      "route": "B",
+      "approach": "Single implementer + self-review",
+      "attempted": 1,
+      "accepted": 1,
+      "smokePassed": 4,
+      "smokeTotal": 4,
+      "oraclePassed": 137,
+      "oracleTotal": 137,
+      "detectedRemainingDefects": 0,
+      "dispatchesFromRunnerAndRoute": 1,
+      "agentTurns": 2,
+      "correctiveRedispatches": 0,
+      "review": "Self-review accepted",
+      "changedFiles": [
+        "windowing.py"
+      ],
+      "candidateSha256": "bc61dc0902d44f8335d34df66ab12ee55d5c4c48382034524215a06a48d0efd8",
+      "candidate": "\"\"\"Normalization of half-open integer time windows.\"\"\"\n\n\ndef merge_windows(windows):\n    \"\"\"Return the sorted union of valid, nonempty windows.\"\"\"\n    result = []\n    for start, end in sorted(windows, key=lambda pair: pair[0]):\n        if start > end:\n            raise ValueError(f\"window start {start} exceeds end {end}\")\n        if start == end:\n            continue\n        if result and start <= result[-1][1]:\n            previous_start, previous_end = result[-1]\n            result[-1] = (previous_start, max(previous_end, end))\n        else:\n            result.append((start, end))\n    return result\n"
+    },
+    {
+      "route": "C",
+      "approach": "Implementer + separate QA",
+      "attempted": 1,
+      "accepted": 1,
+      "smokePassed": 4,
+      "smokeTotal": 4,
+      "oraclePassed": 137,
+      "oracleTotal": 137,
+      "detectedRemainingDefects": 0,
+      "dispatchesFromRunnerAndRoute": 2,
+      "agentTurns": 2,
+      "correctiveRedispatches": 0,
+      "review": "QA accepted",
+      "changedFiles": [
+        "windowing.py"
+      ],
+      "candidateSha256": "7fa1aeab3ff2a577b0e8cd854d7ce8e40d144d3efbaca477a33244b18e6a17eb",
+      "candidate": "\"\"\"Normalize half-open integer time windows.\"\"\"\n\n\ndef merge_windows(windows):\n    \"\"\"Return the sorted union of overlapping or touching nonempty windows.\"\"\"\n    nonempty = []\n    for start, end in windows:\n        if start > end:\n            raise ValueError(f\"window start {start} is greater than end {end}\")\n        if start < end:\n            nonempty.append((start, end))\n\n    result = []\n    for start, end in sorted(nonempty):\n        if result and start <= result[-1][1]:\n            previous_start, previous_end = result[-1]\n            result[-1] = (previous_start, max(previous_end, end))\n        else:\n            result.append((start, end))\n    return result\n"
+    },
+    {
+      "route": "D",
+      "approach": "Coordinator + implementer + separate QA",
+      "attempted": 1,
+      "accepted": 1,
+      "smokePassed": 4,
+      "smokeTotal": 4,
+      "oraclePassed": 137,
+      "oracleTotal": 137,
+      "detectedRemainingDefects": 0,
+      "dispatchesFromRunnerAndRoute": 3,
+      "agentTurns": 3,
+      "correctiveRedispatches": 0,
+      "review": "QA accepted",
+      "changedFiles": [
+        "windowing.py"
+      ],
+      "candidateSha256": "2c71bd4805ea9b6ed6ac8152623f880cfe523388047a30801a127be602a7c9e8",
+      "candidate": "\"\"\"Normalize half-open integer intervals into their sorted union.\"\"\"\n\n\ndef merge_windows(windows):\n    intervals = []\n    for start, end in windows:\n        if start > end:\n            raise ValueError(\"Interval start must not exceed its end\")\n        if start < end:\n            intervals.append((start, end))\n\n    result = []\n    for start, end in sorted(intervals):\n        if result and start <= result[-1][1]:\n            previous_start, previous_end = result[-1]\n            result[-1] = (previous_start, max(previous_end, end))\n        else:\n            result.append((start, end))\n    return result\n"
+    }
+  ],
+  "preRunProtocolSha256": "b0e188f9b3026dceb906c0b267935d19d21f4331743a0abb62ae17b1e0dc3cff",
+  "preRunOracleSha256": "981734aca59b9af5814e7e6c1ce331047e80219578a63b1c89c83fca67ba4831",
+  "baselineSha256": "663db7298e52197df61ad166b5b7a70c57673751f43438581ac607bf2967e898",
+  "contractSha256": "64b801e61e9d410ad63e80ee64dbd92bfa7c0dae1d3e644db3249f48aa4cda34",
+  "smokeTestSha256": "8d8c9776d2d5f7ca99df222e59ff44fe60bd1695d363fbf735db9fd8bb7f486a"
+}

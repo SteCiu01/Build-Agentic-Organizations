@@ -5,7 +5,7 @@ description: Understand what the GitHub Copilot harness in VS Code is and what a
 
 # Copilot harness foundations
 
-Every other skill in this folder assumes the facts on this page. Statements marked **documented** come from the VS Code or GitHub documentation linked at the end. Statements marked **observed** come from qualifying a large organization (more than fifty agents) on Copilot runtime 1.0.x in VS Code in late 2026. Verify them on your version.
+Every other skill in this folder assumes the facts on this page. Statements marked **documented** come from the VS Code or GitHub documentation linked at the end. Statements marked **observed** describe historical author-reported qualification exercises on Copilot runtime 1.0.x in VS Code, not new independent runtime tests. Verify them on your version. All illustrative examples remain illustrative unless an execution is explicitly recorded. See the [evidence classification](../../../evidence/README.md).
 
 ## What the harness is
 
@@ -30,10 +30,10 @@ Use native workspace and user locations across the CLI and app. `COPILOT_HOME` r
 
 | Mechanism | Strength |
 | --- | --- |
-| `tools` list in an agent file | **Enforced** tool visibility. An agent without the `agent` tool cannot delegate. *(observed)* |
+| `tools` list in an agent file | Native tool availability is runtime-controlled. Withholding the effective `agent` grant prevents dispatch through native `task` in the qualified configuration. This does not establish that all other execution mechanisms are unavailable. *(historical observation; requalify)* |
 | No `edit` while `execute` is granted | **Not a write restriction.** The edit tools are absent; a shell can still write. Behavioral, plus whatever a hook recognizes. |
-| `tools` list of a server in `.mcp.json` | **Enforced**: only listed tools exist for the session *(documented)* |
-| A server started in read-only mode | **Enforced** by the server, independent of the agent |
+| `tools` list of a server in `.mcp.json` | Tool restrictions for the configured server *(documented)*; verify its effective surface in the session, not the absence of all equivalent capabilities |
+| A server started in read-only mode | A server-side boundary only when the implementation and effective permission scope are verified |
 | Permission level, sandbox, administrator policy | **Enforced** by the runtime and the operating system *(documented)* |
 | `preToolUse` hook | **Defense in depth.** A command hook error denies the call; a timeout lets it through to normal permissions. *(documented)* |
 | Agent body, embedded contract, instructions files | **Behavioral.** Holds while the model follows it. |

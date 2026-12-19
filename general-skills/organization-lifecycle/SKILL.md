@@ -23,7 +23,7 @@ Requalify the affected behavior whenever the runtime, a policy or the candidate 
 ## Every session: startup
 
 1. **One status call.** A script reports harness and version, isolation mode, the selected root, the loaded configuration revision, governance state, tool inventory and identity. See [observability-and-incident-handling](../observability-and-incident-handling/SKILL.md).
-2. **Only the root runs it, once.** A dispatched agent skips startup: its work order is its brief.
+2. **Only the root runs it at startup.** A dispatched agent skips the broad startup survey: its work order is its brief. Refresh affected status and context after a relevant revision or session-state change, interruption or stale evidence.
 3. **Then work.** No menus, no questions unless something is actually wrong. Informational lines stay informational.
 4. **What is on disk is not what is loaded.** Many harnesses read agent definitions, hooks and tool configuration when a session starts. After changing the organization, open a new session. Say so in the generated files and in the status output.
 
@@ -37,7 +37,7 @@ After an interruption, reconcile before continuing:
 - Which approvals are pending, granted or closed
 - Whether any write may have partly happened
 
-Resume only valid outstanding work. For a possibly partial write: inspect the current state first and do not repeat what is already done. Do not delete files you do not own, and do not discard unsaved user work.
+Resume only valid outstanding work. For a possibly partial write, retain the original operation identity and `OUTCOME UNKNOWN` until reconciled. Inspect authoritative state first; do not repeat what is already done or infer nonexecution from lost communication. Do not delete files you do not own, and do not discard unsaved user work.
 
 ## Who owns which file
 
@@ -61,12 +61,12 @@ Also assign ownership of the working-files home, retention policy, reviewed shar
 
 ## Migrating between harnesses
 
-The architecture travels. The implementation does not. Tool names, delegation mechanics, hook contracts, configuration locations and what is actually enforced all change.
+Preserve architectural requirements, not necessarily the original architecture. Tool names, delegation mechanics, hook contracts, configuration locations and effective enforcement can change.
 
 1. Inventory every customization in use, including personal ones and settings.
 2. Map each item: keep, convert, replace, retire, or unknown.
-3. Rebuild in a canary and compare old and new on the same fixtures.
-4. Record what the new harness cannot do, explicitly.
+3. Rebuild in a canary and compare old and new on the same fixtures. Gate on architectural equivalence: ownership, authorization, isolation, identity, routing, preventive controls, effective capabilities and evidence provenance, not only output.
+4. Record each supported, non-equivalent or unknown property, its evidence and decision. Revise architecture if an essential property cannot be maintained; qualify the revised design. Do not claim equivalence or accept an unresolved mandatory property.
 5. Keep the original until the new one is qualified, and never leave both active.
 
 Use the [migration checklist](references/migration-checklist.md). For a concrete case, see the harness-specific migration skills.
@@ -81,7 +81,7 @@ Investigate the actual installation state before reinstalling, isolate operation
 - Upgrading keeps user-owned and merged content and removes files no longer shipped.
 - Running the installer twice changes nothing the second time.
 - Rollback restores the previous working state.
-- An interrupted task resumes without repeating a write.
+- An interrupted task resumes without repeating a write. Migration acceptance includes the [architectural equivalence gate](references/migration-checklist.md#architectural-equivalence-gate).
 
 ## Sources
 

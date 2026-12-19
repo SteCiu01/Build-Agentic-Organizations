@@ -17,7 +17,7 @@ Maintain authored sources separately from generated agents: roster, organization
 
 1. **Read** the authored sources and the machine-local environment record. Detect the environment when the record is missing: MCP server namespaces come from what is installed, never from a constant.
 2. **Resolve** every capability profile to exact grants: built-in aliases and `server/tool` names. Reject an unknown profile, tool or model class, a missing grant declaration, or a profile that unexpectedly resolves to zero tools. A role explicitly assigned no optional tools is a valid, distinct policy choice.
-3. **Derive routes.** Each role's destinations come from the route policy's from/to selectors. Refuse a policy that would let a specialist or QA dispatch, or a lead dispatch a lead.
+3. **Derive routes.** Each role's destinations come from the route policy's from/to selectors. For this illustrative route policy, refuse declarations letting a specialist or QA dispatch, or a lead dispatch a lead. Treat rejected generation as a static policy check; qualify the effective restrictions in the destination harness.
 4. **Render** each agent:
    - frontmatter: `name`, `description`, `user-invocable`, `disable-model-invocation`, `model` (dispatched roles only), `skills`, `tools`;
    - a "GENERATED, do not edit" comment naming the sources;
@@ -26,11 +26,11 @@ Maintain authored sources separately from generated agents: roster, organization
 5. **Write** only after every agent rendered, then record provenance.
 6. **`-Check`** regenerates in memory and exits non-zero on any difference from disk. This is the reproducibility gate.
 
-Print a reminder at the end: open a new Copilot session, because a running one keeps the old definitions.
+Print a reminder at the end: open a new Copilot session and verify its effective configuration identity. A running session retained old definitions in the observed setup; never assume regeneration refreshed it.
 
 ## Rendering rules specific to Copilot
 
-- **Single-line, canonical frontmatter.** Plain `key: value` lines, values in single quotes, lists as one-line flow lists. No quoted keys, no space before the colon, no inline comments. The reason is defensive: content the runtime does not recognize is ignored rather than reported, and an agent whose `tools` field is not read gets the documented default, which is all tools.
+- **Single-line, canonical frontmatter.** Plain `key: value` lines, values in single quotes, lists as one-line flow lists. No quoted keys, no space before the colon, no inline comments. The reason is defensive: content the runtime does not recognize is ignored rather than reported, and an agent whose `tools` field is not read gets the documented default request for all available tools. Verify effective grants rather than assuming either successful loading or an empty effective grant.
 - **Always emit `tools`.** Render an explicitly authorized no-optional-tool profile as `tools: []`; do not omit the field or add a tool just to satisfy lint. Qualify the effective tools in a fresh session before relying on the restriction.
 - **Exact grants only.** No `*`, no `server/*`, no bare server name.
 - **No `handoffs`, no agent-level `mcp-servers`.** See [copilot-custom-agents](../copilot-custom-agents/SKILL.md).

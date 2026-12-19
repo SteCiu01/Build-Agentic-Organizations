@@ -18,7 +18,7 @@
   <div class="card row" style="--c:var(--blue)">
     <div class="tile"><svg class="ic"><use href="#i-person"/></svg></div><div class="bar"></div>
     <div style="flex:1"><div class="t">Roles</div><div class="s"><code>.github/agents/*.agent.md</code> · user: <code>~/.copilot/agents</code></div></div><div class="bar"></div>
-    <div class="kv" style="width:330px"><i>Enforced</i><b>The <code>tools</code> list. No <code>agent</code> tool means no delegation.</b></div>
+    <div class="kv" style="width:330px"><i>Scoped native grant</i><b>Qualify the effective <code>agent</code> grant. Missing native dispatch access is not a security boundary.</b></div>
   </div>
   <div class="card row" style="--c:var(--purple)">
     <div class="tile"><svg class="ic"><use href="#i-doc"/></svg></div><div class="bar"></div>
@@ -33,17 +33,17 @@
   <div class="card row" style="--c:var(--teal)">
     <div class="tile"><svg class="ic"><use href="#i-plug"/></svg></div><div class="bar"></div>
     <div style="flex:1"><div class="t">MCP servers</div><div class="s"><code>.mcp.json</code> at the workspace root · user: <code>~/.copilot/mcp-config.json</code></div></div><div class="bar"></div>
-    <div class="kv" style="width:330px"><i>Enforced</i><b>The per-server <code>tools</code> list and any server-side read-only mode.</b></div>
+    <div class="kv" style="width:330px"><i>Scoped controls</i><b>Verify effective per-server grants and separately qualify server-side permissions.</b></div>
   </div>
   <div class="card row" style="--c:var(--rose)">
     <div class="tile"><svg class="ic"><use href="#i-hook"/></svg></div><div class="bar"></div>
     <div style="flex:1"><div class="t">Hooks</div><div class="s"><code>.github/hooks/*.json</code> · user: <code>~/.copilot/hooks</code></div></div><div class="bar"></div>
-    <div class="kv" style="width:330px"><i>Defense in depth</i><b>Can deny a tool call. A timeout falls through to normal permissions.</b></div>
+    <div class="kv" style="width:330px"><i>Defense in depth</i><b>Can deny a recognized tool call when invoked and timely. A timeout is not proof of hook enforcement.</b></div>
   </div>
   <div class="card row" style="--c:var(--slate)">
     <div class="tile"><svg class="ic"><use href="#i-shield"/></svg></div><div class="bar"></div>
     <div style="flex:1"><div class="t">Permissions and sandbox</div><div class="s">Permission level per session · sandbox and policy from settings or the administrator</div></div><div class="bar"></div>
-    <div class="kv" style="width:330px"><i>Enforced</i><b>By the runtime and the operating system, not by the model.</b></div>
+    <div class="kv" style="width:330px"><i>Boundary when qualified</i><b>Verify what the runtime and operating system actually enforce.</b></div>
   </div>
 </div>
 

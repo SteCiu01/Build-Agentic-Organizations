@@ -41,22 +41,22 @@ When a task turns out harder than the work order assumed, the child finishes wha
 
 1. Lay the tasks out as a dependency graph. Each task has one owner and one acceptance check.
 2. Release a task only when everything it depends on has an **accepted** result. A dispatch call returning is not completion.
-3. Run in parallel only when all of these hold: different artifacts, different writers, no shared resource in contention.
+3. Run independent work in parallel only when artifact ownership is distinct and shared resources are isolated or their concurrency controls are qualified. Serialize conflicting or unqualified mutable resources, not every terminal.
 4. Put results forward as context for the next task, so nobody rediscovers established facts.
 
 Shared resources are the usual trap. Two agents may edit different files and still collide on one terminal, one working directory, one live connection or one build cache. See [shared-workspace-hygiene](../shared-workspace-hygiene/SKILL.md).
 
 ## Budgets
 
-Set delegation depth, parallel children and retries in an explicit policy. Typical starting ceilings: depth 3, parallel children 3, one retry for a harmless read or proven nonexecution, and at most one recovery request for a missing result. A dropped stream does not authorize another write. For policy design use [budget defaults and limits](references/routing-budgets-and-pitfalls.md#budgets).
+Set delegation depth, parallel children and retries in an explicit policy. Typical starting ceilings: depth 3, parallel children 3, one retry for a harmless read or proven nonexecution, and at most one recovery request for a missing result. A dropped stream does not authorize another write. Keep task, communication and operation effect separate; reconcile an `OUTCOME UNKNOWN` before any mutation retry under the original valid authority. For policy design use [budget defaults and limits](references/routing-budgets-and-pitfalls.md#budgets).
 
 ## Pitfalls seen in practice
 
-Inspect a failed order before one corrective dispatch; the coordinator never fills the gap. Recover the result or resume only unfinished work; hold the operation while its effect is unknown. Avoid lateral loops and allow at most one child needing a shared terminal. When diagnosing route failures, read [routing failure patterns](references/routing-budgets-and-pitfalls.md#pitfalls-seen-in-practice).
+Inspect a failed order before one corrective dispatch; the coordinator never fills the gap. Recover the result or resume only unfinished work; hold the operation while its effect is unknown. Avoid lateral loops and serialize use of a genuinely shared stateful shell, while allowing qualified isolated processes to overlap. When diagnosing route failures, read [routing failure patterns](references/routing-budgets-and-pitfalls.md#pitfalls-seen-in-practice).
 
 ## Acceptance checks
 
-Run one request per route and confirm the path taken. Then test: an escalation that keeps finished work, a dependency released only after acceptance, a specialist asked to dispatch, a prohibited route, and a child that returns nothing.
+Run one request per route and confirm the path taken. Then test: an escalation that keeps finished work, a dependency released only after acceptance, a specialist asked to dispatch, a prohibited route, a child that returns nothing after a write, and an isolated parallel group versus a conflicting shared resource.
 
 ## Sources
 

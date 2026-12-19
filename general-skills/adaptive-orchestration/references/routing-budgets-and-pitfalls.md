@@ -17,5 +17,5 @@ Set them in the policy, not in prose scattered across roles.
 - **A retry repeats a write.** If the child's response is lost, check its existing order and target before dispatching more work. Recover the result or resume only unfinished work. If the effect is still unknown, hold the change; a timeout alone never authorizes another write.
 - **Lateral loops.** A lead asks the architect, who asks the lead. Rule: the architect answers in place and delegates only when the work order says "run the plan".
 - **Mandatory delegation for everything.** An early design required a lead for every change. The fast path removed most of that cost without touching ownership.
-- **Parallel agents on a shared shell** interleave commands and corrupt each other's state. At most one child that needs the terminal.
+- **Parallel agents on a shared shell** interleave commands and corrupt each other's state. Serialize a genuinely shared shell; qualified isolated processes can overlap.
 

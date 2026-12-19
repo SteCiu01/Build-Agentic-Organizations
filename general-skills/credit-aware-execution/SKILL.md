@@ -9,7 +9,7 @@ Multi-agent work adds separate model requests and context for each dispatched ag
 
 ## The measure
 
-Optimize **cost per accepted result**: everything spent until the outcome met its acceptance criteria, divided by one. That includes coordinator calls, every child, retries, validation, review and rework.
+Optimize **cost per accepted result**: the total attributable cost of all attempts in a defined comparable population divided by the number independently accepted. Include coordinator calls, children (without double counting), retries, validation, review and rework. If cost attribution or the denominator is incomplete, report unavailable; a zero accepted count does not yield a finite cost per accepted result.
 
 The cheapest first response is not the cheapest result. A route that skips a required review looks efficient until the rework arrives.
 
@@ -17,7 +17,7 @@ Report tokens, provider credits and money separately. A proxy is not a bill. Mea
 
 ## Where the waste is
 
-Choose the smallest authorized route. Pass established facts to children, read references once, keep always-on text to binding rules, choose model class explicitly, run objective checks deterministically and probe integrations on first use. Reuse objective evidence only while artifact, inputs, dependencies, environment and covered behavior remain equivalent. Add QA by risk. Use bounded orders and classify failures before retries. When analyzing cost, read [the waste inventory](references/efficiency-checklists.md#where-the-waste-is).
+Choose the smallest authorized route. Pass established facts to children, read references once per relevant revision, keep always-on text to binding rules, choose model class explicitly, run objective checks deterministically and probe integrations on first use. Reuse objective evidence only while artifact, inputs, dependencies, environment and covered behavior remain equivalent. Add QA by risk. Use bounded orders and classify failures before retries. When analyzing cost, read [the waste inventory](references/efficiency-checklists.md#where-the-waste-is).
 
 ## Budgets
 
@@ -43,11 +43,11 @@ An identical retry of a deterministic failure buys the same failure twice.
 
 1. Use the same input, the same starting state and the same acceptance checks.
 2. Compare only routes that respect the same ownership and security rules. A route that bypasses ownership is not a cheaper version of one that does not.
-3. Record model, context size, tool calls, failures and elapsed time.
-4. Repeat the run. Report the number of runs and the spread.
-5. Count failed attempts in the total.
+3. Define the question, protocol, oracle, methods, repeat count, stop rule and metrics before testing. Record requested/effective models, context and tool calls only where measurable; distinguish end-to-end wall time from active reasoning time.
+4. Use matched fresh runs and vary order where feasible; report sample size, dispersion, limits and possible cache/order effects.
+5. Count every attempt, failure, rejection, rework and accepted outcome in the declared denominator. If a route cannot be compared fairly, label the protocol unexecuted or exploratory rather than manufacturing a result.
 
-Do not publish a general saving from one pair of runs.
+Do not publish a general saving from one pair of runs. See the [evidence register and limits](../../evidence/REGISTER.md) for the distinction between historical, synthetic and independently reproduced observations.
 
 ## Pitfalls seen in practice
 

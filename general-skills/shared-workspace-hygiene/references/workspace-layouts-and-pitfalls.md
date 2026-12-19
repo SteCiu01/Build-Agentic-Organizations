@@ -29,6 +29,19 @@ A small organization can use one root, with short, unique task paths. Larger one
 
 This is a pattern, not a required directory name or an installed tool. Product deliverables belong with their artifact owner, not in this tree. Durable QA and security evidence may instead live in a separate, access-controlled local report store, with a pointer in the task ledger. Keep secrets out of all of these paths.
 
+## Resource decisions (illustrative)
+
+| Resource | Condition for safe overlap | When to serialize |
+| --- | --- | --- |
+| Stateful shell | Separate independent shells | One shared interactive shell |
+| Processes and working directories | Distinct directories, process IDs and owned outputs | Shared mutable state with unqualified synchronization |
+| Files and artifacts | Distinct owners and paths; immutable shared reads | Same mutable artifact; explicit ownership transfer |
+| Cache and temporary files | Read-only or qualified concurrency controls | Mutable shared cache without those controls |
+| Local ports and connections | Unique allocated ports and named lifecycle owners | Conflicting bindings or shared mutable connection state |
+| External service | Qualified transaction, version, quota and isolation behavior | Unknown or conflicting effects; hold if authorization or state is uncertain |
+
+These are design examples, not evidence that a specific harness provides isolation. Verify effective scope with disposable positive and collision fixtures.
+
 ## Pitfalls seen in practice
 
 - **A root scripts folder as a dumping ground.** One-off generators, compiled helpers and empty logs mixed with the managed scripts until nobody knew which were safe to delete.

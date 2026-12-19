@@ -61,8 +61,8 @@ An empty list does not prove that the agent has no capabilities. The runtime can
 
 Two consequences worth stating in your own documentation:
 
-- **`execute` is write access.** A shell can write files and call APIs. Never describe an agent holding it as read-only.
-- **`agent` is the delegation switch.** Without it an agent cannot dispatch at all. This is the one routing limit the runtime enforces.
+- **Treat `execute` as potentially write-capable.** A shell may modify files or reach services. Do not describe the role as technically read-only unless actual runtime, filesystem and service restrictions are qualified for the relevant target and execution mechanism.
+- **`agent` grants native dispatch.** When the effective grant is absent, the native `task` route is unavailable in the qualified Copilot configuration. Do not equate this with the absence of all execution capabilities. Inventory effective grants and qualify security restrictions on actual services and resources.
 
 
 ## Lint list

@@ -6,7 +6,7 @@ Start with one agent and a representative set of tasks. Add a role only when at 
 
 | Reason to split | What it buys you |
 | --- | --- |
-| **Different tools or permissions** | A reviewer that cannot write, a deployer that is the only one holding release tools. |
+| **Different tools or permissions** | A reviewer confined by verified read-only permissions, a deployer holding the sole qualified release authority. |
 | **Context that would not fit or would distract** | A specialist loads its own knowledge and returns a short result. |
 | **Independent judgment** | The agent that accepts work is not the one that wrote it. |
 | **Genuinely parallel work** | Independent tasks with different artifacts run at the same time. |

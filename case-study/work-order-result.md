@@ -28,6 +28,7 @@ During implementation it finds that the contract does not define the response wh
 WORK RESULT
 id: WEB-02
 status: NEEDS INPUT
+effects: WEB-02-draft | apps/web/invitations.tsx | CONFIRMED SUCCESS (reported) | draft inspection
 changed: apps/web/invitations.tsx (draft: dialog, validation, success and generic failure states)
 validation: type check PASS; browser tests NOT RUN (the pending-invitation state is undefined)
 evidence: .agent-work/invitations/tasks/2026-12-16-invite-a41c/frontend-typecheck.out.txt
@@ -78,6 +79,7 @@ context: resume WEB-02. Completed: dialog, validation, success and generic failu
 WORK RESULT
 id: WEB-02
 status: DONE
+effects: WEB-02-completion | apps/web/invitations.tsx and tests/web/invitations.test.ts | CONFIRMED SUCCESS (reported) | candidate diff and browser suite
 changed: apps/web/invitations.tsx, tests/web/invitations.test.ts
 validation: browser tests PASS (14 of 14), type check PASS
 evidence: .agent-work/invitations/tasks/2026-12-16-invite-a41c/frontend-tests.out.txt
@@ -86,7 +88,7 @@ housekeeping: browser and type-check evidence kept at the named path; owned test
 request: none
 ```
 
-The lead checks that the evidence file exists and matches, then releases WEB-03.
+The lead records communication RECEIVED, verifies the evidence against the exact candidate and target, then releases WEB-03. If the result were missing after a mutation might have started, the receiver would separately record communication MISSING and effect OUTCOME UNKNOWN; it would inspect the original operation and target before considering a retry.
 
 ## 5. The reviewer's verdict
 
@@ -94,7 +96,8 @@ The lead checks that the evidence file exists and matches, then releases WEB-03.
 WORK RESULT
 id: WEB-04
 status: DONE
-changed: none (report written to the task folder)
+effects: WEB-04-report | task folder qa-report.md | CONFIRMED SUCCESS (reported) | written review report
+changed: task folder qa-report.md (no product mutation)
 validation: reviewed WEB-01 to WEB-03 evidence; re-ran server and browser suites on build 1.4.0+9c4e1b7 in a separate checkout; ran the expiry and duplicate-invitation scenarios
 evidence: .agent-work/invitations/tasks/2026-12-16-invite-a41c/qa-report.md
 risks: invitation emails are not rate-limited
@@ -109,4 +112,4 @@ payload:
   remaining approvals: deployment
 ```
 
-The coordinator relays the verdict to the owner unchanged, finding included. "Accept with risks" is not permission to deploy. That decision is the owner's, requested as `REQ-001` for exactly this build in [section 9 of the case study](README.md#9-approval-and-release). Approving it would not close the finding: it stays open with its owner.
+The coordinator verifies the reported effect and report identity, records communication RECEIVED, and relays the verdict to the owner unchanged, finding included. "Accept with risks" is not permission to deploy. That decision is the owner's, requested as `REQ-001` for exactly this build in [section 9 of the case study](README.md#9-approval-and-release). Approving it would not close the finding: it stays open with its owner.

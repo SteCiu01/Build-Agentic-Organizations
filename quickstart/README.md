@@ -113,6 +113,16 @@ contract-derived checks pass, QA accepts, and the implementation is the only
 changed file. A successful dispatch alone is
 not completion.
 
+## 6. Try a blind review
+
+The Decimal walkthrough deliberately reveals the training fault. For a separate
+exercise, use the [interval-normalization fixture and blind review protocol](BENCHMARK.md).
+It keeps the candidate, acceptance contract, supplied tests and review role in a
+separate four-file packet, without the reference oracle or implementation
+report. A fresh reviewer derives contract cases independently. The observed
+pilot describes which boundaries were checked by file inventory and hash and
+which still relied on instructions rather than technical isolation.
+
 The downloaded starter contains everything needed for this exercise. Links to the broader case study and skills require the complete repository or the online guide.
 
 See the [actual exercise results](EVIDENCE.md) and then explore the

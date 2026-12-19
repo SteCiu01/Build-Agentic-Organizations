@@ -7,7 +7,7 @@ description: Build runtime governance for an organization on the Copilot harness
 
 General practice is in [governance-and-authorization](../../../general-skills/governance-and-authorization/SKILL.md). This skill is the Copilot implementation of its second layer.
 
-A hook is a command the runtime runs at a lifecycle event, without the model asking for it. It is the only place in the Copilot harness where your own code sees every tool call before it runs.
+A hook is a command the runtime runs at a lifecycle event, without the model asking for it. A registered, supported `preToolUse` hook can inspect the tool calls delivered to it before the call proceeds; qualify the binding and coverage before relying on its decisions.
 
 ## Configuration
 
@@ -38,7 +38,7 @@ For `preToolUse`, write a top-level decision:
 | **Timeout** | The call **proceeds** through normal permissions, with a warning |
 | Output that is not valid JSON | Treated as no output |
 
-So a hook that is slow is a hook that is off. Keep a decision budget well inside the timeout, measure every decision, and say in your documentation that the hook is defense in depth and not a security boundary. For a real boundary use the sandbox, service permissions and file-system permissions.
+A timed-out hook is not a denial: ordinary runtime permissions still apply. Keep a decision budget well inside the timeout, measure every decision, and say in your documentation that the hook is defense in depth and not a security boundary. For a real boundary use the sandbox, service permissions and file-system permissions.
 
 ## A governance hook: what to check
 
@@ -56,7 +56,7 @@ One script handles all three events and reads its policy from a JSON file, so be
 **2. Guard.**
 
 - **Protected paths.** Agent files, the organization's sources, hooks, instructions, skills, `AGENTS.md`, `.mcp.json`, `.vscode/mcp.json`, `.github/copilot/`, `.claude/` and the tool inventory are writable only by the maintenance team. Repository settings files are on the list because their hook entries take effect without a trust check. This guard sees file tools. Shell writes to these paths are recognized only if you add patterns for them, and then only in the forms the patterns cover, so pair it with file permissions or review of changes to those paths where it matters.
-- **Route guard.** On a `task` call, read the destination from the arguments (`agent_type` on runtime 1.0.73) and deny it unless it is in the caller's generated route record. This includes the runtime's built-in agents, such as `explore`, which run without the organization's contract. Deny a dispatch whose destination cannot be read. This is the runtime check that replaces Local's `agents:` list; the delegation map in the body stays as the instruction. In a fresh session the guard allowed a declared route and denied both an undeclared custom agent and `explore`. *(observed)*
+- **Route guard.** On a `task` call, read the destination from the arguments (`agent_type` on runtime 1.0.73) and deny it unless it is in the caller's generated route record. This includes the runtime's built-in agents, such as `explore`, which run without the organization's contract. Deny a dispatch whose destination cannot be read. This is a defense-in-depth route check for the qualified native mechanism, not the same guarantee as Local's `agents:` list; the delegation map in the body stays as the instruction. In a fresh session the guard allowed a declared route and denied both an undeclared custom agent and `explore`. *(observed)*
 - **Session orchestration.** Deny tools that create sessions or send cross-session messages from governed agents.
 - **Coordinator write guard.** A lead, selected or dispatched, may write with file tools only into an open task folder, and recognizable shell writes to product artifacts are denied. Unrecognized shell writes are not: for a coordinator or lead that holds `execute`, "does not write product files" remains a behavioral rule with this guard as a net under it.
 - **Runtime state.** Deny writes to the runtime's user configuration and commands that set allow-all or trust options. Protect both the effective `COPILOT_HOME` and the default `~/.copilot`: a runtime started with the other value reads the other one.
@@ -80,7 +80,7 @@ Write these next to the hook, in the policy file itself. All observed.
 - **Shell inspection is best effort.** A command built at run time, held in a variable, run from a script file, sent through another interpreter, or nested more than one wrapper deep is not recognized. Encoded commands can be denied outright.
 - **Prompt blocking is undocumented** for command hooks, as noted above.
 - A dispatched agent's identity came from the session event log, whose format is undocumented.
-- The ledger and the session log are not cryptographic. An agent with a shell could forge them.
+- The ledger and session log are mutable and not cryptographic. Treat them as corroborating evidence, not proof of identity or authorization; qualify the collector and bind receipts to the actual verified effect.
 - A worktree session lacks ignored files, including a machine-local hook registration.
 - `warn` has no visible channel at tool time.
 

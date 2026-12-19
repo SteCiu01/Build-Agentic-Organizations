@@ -10,6 +10,23 @@ Useful negatives for agent definitions: missing tool list, an unintentionally em
 
 Change one thing in the authored sources inside a sandbox and confirm the validator notices: give a specialist the dispatch tool, add a lead-to-lead route, remove a contract rule, point a role at a missing skill. A validator that never fails proves nothing.
 
+## Collector qualification
+
+Bind each expected receipt to the candidate revision/hash, task, run/session, check ID and applicable validity interval. Preserve raw receipts separately from derived verdicts. Compare the collector output against a known expected outcome that does not depend on the collector itself.
+
+| Fixture | Expected collector behavior |
+| --- | --- |
+| Complete, unique, current, correctly attributed PASS or FAIL | Preserve the observed verdict and supporting identity. |
+| Missing receipt | UNKNOWN; do not infer product failure or success. |
+| Stale receipt or changed candidate | UNKNOWN until evidence for the active candidate is established. |
+| Exact duplicate | Count the logical check once; retain diagnostic provenance. |
+| Conflicting duplicates or ambiguous match | UNKNOWN; surface the conflict. |
+| Wrong attribution or another session | Exclude it and report UNKNOWN if no valid receipt remains. |
+| Known-good fixture misclassified as FAIL | Collector false negative; diagnose collector, not product. |
+| Known-bad fixture misclassified as PASS | Collector false positive; block acceptance and fix attribution/classification. |
+
+Here, a positive classification means the collector marks the check as passing. Test the positive and negative controls independently, including parser and correlation failures. Record both collector qualification and the product check result; they are separate statuses. A collector revision, schema or runtime update invalidates affected qualification evidence.
+
 ## Pitfalls seen in practice
 
 - **Structure checked, enforcement assumed.** A self-test confirmed that no specialist held the dispatch tool and was read as proof of runtime behavior. Its own header said it validated structure only.

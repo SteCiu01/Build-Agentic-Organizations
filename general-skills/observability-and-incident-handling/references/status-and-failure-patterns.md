@@ -10,6 +10,10 @@ One script, one call, at the start of a session. It prints a compact block and w
 - Report graded states (installed, configured, callable), not "available".
 - Never block the human behind it. If the script fails, say so and carry on with the cheapest fallback check.
 
+## Evidence interpretation
+
+A task record and an operation receipt serve different purposes. Record which session, candidate, target and operation produced each event; verify compatibility of the collector with the relevant event schema. A message being delivered is not proof of a mutation. Reconcile against a supported read of the intended target and record partial or unknown effects separately. If attribution is ambiguous, preserve evidence and mark the effect OUTCOME UNKNOWN until it can be established. A collector failure must not be reclassified as a product defect without product evidence.
+
 ## Pitfalls seen in practice
 
 - **Evidence kept inside the repository.** A reports folder excluded from version control still traveled with every copy of the checkout. Keep sensitive evidence in a per-user store outside it, with the path resolved by a tool.

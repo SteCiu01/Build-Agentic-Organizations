@@ -13,10 +13,10 @@ Use workspace-root `.mcp.json` with top-level `mcpServers` for organization-mana
 
 ## Two layers of tool restriction
 
-1. **The server's `tools` list in `.mcp.json`** decides which tools exist in the session at all.
+1. **The server's `tools` list in `.mcp.json`** restricts the configured server instance's offered tools.
 2. **Each agent's `tools` list** decides which of those the agent holds, as `<server name>/<tool>`.
 
-Use both. The first protects against a server update adding tools. The second gives each role its subset. The automatic migration writes `tools: ["*"]`; replace it.
+Use both, verify the resulting effective tool inventory and requalify after changes. Neither list defines a universal execution boundary. For sensitive effects, verify independent resource and service permissions. The automatic migration writes `tools: ["*"]`; replace it.
 
 The grant uses the **server name as the session knows it**. For a server in `.mcp.json` that is its key. For a server contributed by a VS Code extension it is the name the extension registers, which can contain spaces and can change between versions. Detect it on the machine; do not hard-code it. A grant under a former name resolves to nothing. *(observed)*
 
@@ -49,11 +49,11 @@ The Copilot runtime keeps permanently trusted folders in the `trustedFolders` ar
 
 ## Sign-in and connections
 
-Dispatched agents cannot answer a sign-in. So:
+Dispatched agents could not answer a sign-in in the historical qualified configuration; verify the current version and supported consent flow. For that setup:
 
 1. The **root** opens the connection in the main chat, before dispatching, where a prompt can be answered.
 2. It puts the connection name in every work order: `context: mcp connection: <name>`, or `mcp connection: none - reason: <error> - use the documented fallback`.
-3. Dispatched agents pass that name on every call and never open or close connections.
+3. Dispatched agents pass that name on every call. Keep connection lifecycle with its assigned owner; separate connections may operate concurrently if target identity, session lifetime and isolation are actually qualified.
 4. The root closes by name at the end and confirms nothing is left open.
 
 Do not probe servers at startup. Make one cheap read on first use. An empty connection list on a fresh session is normal.

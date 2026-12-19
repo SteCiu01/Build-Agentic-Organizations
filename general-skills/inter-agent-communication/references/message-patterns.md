@@ -24,6 +24,10 @@ security: <ok | findings>
 remaining approvals: <or none>
 ```
 
+## Effect reconciliation example (illustrative)
+
+A worker receives a bounded update for a disposable item. The response is lost. The parent ledger records task status `FAILED`, communication `MISSING`, effect `OUTCOME UNKNOWN`, operation id and exact target. A readback of that operation and the target verifies the desired change: effect becomes `CONFIRMED SUCCESS` while the missing communication remains on record. Recover the work result or independent evidence; do not submit the update again. If authoritative state is unavailable, keep the effect unknown.
+
 ## Pitfalls seen in practice
 
 - **Empty returns.** A missing work result is not proof of nonexecution. Check the original order and target, then ask for missing evidence or resume only unfinished work. Do not repeat an unresolved write. Record who produced the evidence.

@@ -128,10 +128,10 @@ Notes:
 
 - `user-invocable: false` keeps it out of the picker. `disable-model-invocation: false` keeps it dispatchable.
 - `model` sets the default for dispatches that do not name a model.
-- No `agent`: it cannot delegate, whatever it is asked.
-- Only read tools of the issue tracker. Even so, `execute` means it is not technically read-only toward anything a command line can reach.
+- No `agent`: native dispatch is unavailable if the effective tool grant is absent. The contract forbids delegation through any mechanism; verify actual runtime controls separately.
+- Only read tools of the issue tracker are granted through that server. Treat `execute` as potentially mutating until effective filesystem, sandbox and service permissions are verified.
 - "Change only `apps/server/**` and `tests/server/**`" is a playbook line. Nothing in this file confines `edit` or `execute` to those paths.
 
-The same reasoning applies to the two roles not rendered here. A lead with `agent` and read tools only cannot write through its tools; add `execute` and that changes. Independent QA that runs test suites needs `execute`, so "QA cannot edit" then means "QA holds no edit tool and is told not to write": run its suites against a separate checkout or in a sandbox if the review must be unable to alter what it reviews.
+The same reasoning applies to the two roles not rendered here. A lead with effective read and native dispatch grants only has no direct edit tool; an authorized dispatched child may still hold write authority. Qualify effective grants and the actual write paths, and treat any added `execute` grant as potentially mutating. Independent QA that runs test suites may need `execute`. Without qualified restrictions, "QA must not edit the candidate" is a behavioral rule. A separate checkout reduces accidental overlap but is not a security boundary. If the review must be technically unable to change the reviewed candidate, qualify read-only filesystem or sandbox restrictions and relevant service permissions; use isolated disposable areas for required test writes.
 
 These two files are illustrative renderings of a design. They were not taken from a qualified installation.
