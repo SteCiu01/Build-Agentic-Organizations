@@ -181,8 +181,8 @@
       "sha256": "5b76834423728a9fbf5c7954cefa2f24d4a0323e35bf3e2c8a054616f89a70c0"
     },
     "assets/site-tour.gif": {
-      "bytes": 2252034,
-      "sha256": "4df7c2bd1b35fd4d7b9652bbaed02dc15ff1cfe6d8725b33789278c70879e349"
+      "bytes": 3128222,
+      "sha256": "1adae9d5421d8d557c518418d67df0c2a102226ad670c3ad6897a29a341ee164"
     },
     "case-study/README.md": {
       "bytes": 28006,
@@ -333,5 +333,5 @@
       "sha256": "0ced3357b7e260021887f9592fa98cb32415894f672df18234c8af4dbe0673fb"
     }
   },
-  "revision": "475b6d6e1818a5fac7399392c562b4798002200897974c84c43bbd04fd4e9f7a"
+  "revision": "c8be9dee1c641218afd7066cd5baae40b54e2ff22c09c995cb1857f85b22db91"
 }

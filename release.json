@@ -1,9 +1,9 @@
 {
   "artifact_hashes": {
-    "app.c7983d54b378ab90.js": "c7983d54b378ab904438599c5f16c778c7dbf9124696117b474d6d9ee075e80f",
+    "app.a2b85d47edf37538.js": "a2b85d47edf37538130318b3f82f23d9892304433fc7cb69325c40318197f349",
     "brand.00d3d994a975597e.svg": "00d3d994a975597e8a163370c6950abb3bb2346c8cd8a883f8e1204163cfccc3",
-    "coverage.json": "d8d824f8f99cbda97bbd532ac7fe65867732fab138c598aab003f5f7c30a4f23",
-    "data.b9f8f344157c6f55.json": "b9f8f344157c6f55e39d8c4c6d852a3b68136a80480d7bd5032a457aa44e07b8",
+    "coverage.json": "e4087e2cf8844dc4f50e8851bdf80c90b91738461d40125ffa34a8a54948aaa7",
+    "data.bf75ee6f56710634.json": "bf75ee6f567106349f091656a0dc5b369ec7740f6078931c497847f98f8771ef",
     "downloads/all-skills.zip": "d318e5dc1d7b02ca513807ff8bda8669cdecda05dbd73109c6505ef41c778082",
     "downloads/general-skills.zip": "cc592b72c86dbc75384c79b9a06d19ef5eae62738eb6fa6e4e4cdc3780bf7731",
     "downloads/harness-specific-skills--github-copilot.zip": "9cde5052382cca8e80ae98a11674ec897ca36418851e217c93c954efc3530757",
@@ -61,8 +61,8 @@
     "downloads/skill-harness-specific-skills--github-copilot--copilot-organization-as-code.zip": "2cb85b0ce22cc9940605e294d80a8a6664e488506c590b4b06a7be9873510ecb",
     "downloads/skill-harness-specific-skills--github-copilot--copilot-session-qualification.zip": "748f92a16719f0d7def8992b4495ffe8ab61e0806dae62a4d02b5528a85aa0ac",
     "downloads/skill-harness-specific-skills--github-copilot--copilot-skills-and-knowledge.zip": "c64efe30bd2ef9c616318fc217e4db6bd2e3cc784364e458c86c565a34d36abd",
-    "index.fdd9abb76a2abfe3.html": "fdd9abb76a2abfe3952a449a13eb22e7c4b5e15a0ba2124c4b5b354c11c96373",
-    "index.html": "fdd9abb76a2abfe3952a449a13eb22e7c4b5e15a0ba2124c4b5b354c11c96373",
+    "index.61d9465d4a3dd061.html": "61d9465d4a3dd061df295e97ad03a2a05deb484dcf0609bc86b23d81a8b04ded",
+    "index.html": "61d9465d4a3dd061df295e97ad03a2a05deb484dcf0609bc86b23d81a8b04ded",
     "learning.877d0b5a7ce0276e.css": "877d0b5a7ce0276e905a0922e3e2cbb4f89564600b110ea1b0186d091df60579",
     "learning.8fa55ee9cf88147b.js": "8fa55ee9cf88147b75ac2a36ed143622aa12719566cd5e748b99ea65645472a2",
     "media/assets/case-study-overview.png": "b9345e29b825926bbc85d00698fb8a914ca5f514c1a898bc9e88851fcdfba104",
@@ -89,6 +89,6 @@
     "skills-experience.a81dcce3e8b394da.js": "a81dcce3e8b394dadcd759d4b3524e5cdbd6c7034be3539c3a164ab00a23e3eb",
     "style.8979e327a902a483.css": "8979e327a902a483a989d21d326bb0e232ed5b2f5f000dc14184ad8c81c613c8"
   },
-  "build_id": "bc6c11398a199d83c54e3ba5ecb54d01c6846070e6a03bcf9c317848666b9977",
-  "source_revision": "475b6d6e1818a5fac7399392c562b4798002200897974c84c43bbd04fd4e9f7a"
+  "build_id": "acd48f5333543b9c59697a8219171af68d43cc230c11d8819a2256a4ce4e5aae",
+  "source_revision": "c8be9dee1c641218afd7066cd5baae40b54e2ff22c09c995cb1857f85b22db91"
 }
