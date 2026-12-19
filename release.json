@@ -1,12 +1,12 @@
 {
   "artifact_hashes": {
-    "app.f38e9cffe28677fb.js": "f38e9cffe28677fb1ca88b20637ac9c229efb491288a5edd12832f1fff19a005",
+    "app.b335364402744c06.js": "b335364402744c0695300dd3f6a88e269e76699e2ceb49eb6c1831e3288257f3",
     "brand.00d3d994a975597e.svg": "00d3d994a975597e8a163370c6950abb3bb2346c8cd8a883f8e1204163cfccc3",
-    "coverage.json": "5bded3547ac963915e3454bff62aeed56e022a766989eb699a0df109bfa25d7e",
-    "data.6ed28e0e8c646427.json": "6ed28e0e8c646427d6281b87625377a9bf048eb517ef3479138adff80f3b917f",
+    "coverage.json": "55aa13912c301803325ff362cdd1f78794aed2c9718b13d72d4302a7b5628cc6",
+    "data.56262fd7036e1884.json": "56262fd7036e1884f03304da3e319a25c0700fdb34ed6cec5dfb5600ac21f4f5",
     "downloads/all-skills.zip": "39fc42ea84476abe4ab27f154fd8c4c5ac8a205ef7a404a444167eeadb5bd9b5",
-    "downloads/complete-handbook.zip": "490b236afd4a349405dc6a8ed31c2c9042687602ad8e38a2108cd18e12870980",
-    "downloads/first-organization-quickstart.zip": "2c0ee8d8d9549c634e257d6df52123046a9cb2244eeb71eb5dafdd43bce77bde",
+    "downloads/complete-handbook.zip": "82654f8e6c7bff71ed60aa16777193c720c086e09034cfdc30e742c3cb30840b",
+    "downloads/first-organization-quickstart.zip": "1507a6110a5e3a9511a4a4e13b22c66e0ddef7d6198ae9f6062e63db8d9cd5aa",
     "downloads/general-skills.zip": "6247693c31937f40077c767e7176f81107c63497cb43bb59f7b1b3240451317a",
     "downloads/harness-specific-skills--github-copilot.zip": "b8c332549e7de1dc931c64beab00ba773a2e0b93b2048100d38297a99815c334",
     "downloads/raw/general-skills/adaptive-orchestration/SKILL.md": "5244c1e1cd1d5ae2885b492c9ca411d3a3f25497be5b8f0b06bf5d08d971d06c",
@@ -63,8 +63,8 @@
     "downloads/skill-harness-specific-skills--github-copilot--copilot-organization-as-code.zip": "18f6afc3d30385af3eafa842059ca446cc568583a09339f5821508e739c0e3d6",
     "downloads/skill-harness-specific-skills--github-copilot--copilot-session-qualification.zip": "e50384afda4407785fdfbcf48c8604eb53ca8fc65790f7b21a982261384d124a",
     "downloads/skill-harness-specific-skills--github-copilot--copilot-skills-and-knowledge.zip": "60bc74fd76232e34e09ee36b9d132214f3fa694c72aa8d08fccdb1611b960af8",
-    "index.9657c1747b32446a.html": "9657c1747b32446a86f4381a9609879b234f98c0f0f78e68b0d5e5abcaecfe1d",
-    "index.html": "9657c1747b32446a86f4381a9609879b234f98c0f0f78e68b0d5e5abcaecfe1d",
+    "index.98f3cbb540c40b9f.html": "98f3cbb540c40b9fdd249a559fc2614cce6d79be17329698b84a1c38965a1863",
+    "index.html": "98f3cbb540c40b9fdd249a559fc2614cce6d79be17329698b84a1c38965a1863",
     "learning.12115626d2079ac0.js": "12115626d2079ac0677fe4f8c4bb2232efa4e71fc02d6aceffcf38c1306251ee",
     "learning.877d0b5a7ce0276e.css": "877d0b5a7ce0276e905a0922e3e2cbb4f89564600b110ea1b0186d091df60579",
     "media/assets/case-study-overview.png": "b9345e29b825926bbc85d00698fb8a914ca5f514c1a898bc9e88851fcdfba104",
@@ -91,6 +91,6 @@
     "skills-experience.a81dcce3e8b394da.js": "a81dcce3e8b394dadcd759d4b3524e5cdbd6c7034be3539c3a164ab00a23e3eb",
     "style.e52206a816805033.css": "e52206a816805033f36d17f980d84975353b9c53e5a706eb379a97376054dfc2"
   },
-  "build_id": "ff16e010c69a782c2fa7f9d7097bf7ed41b8875e8785d1c782effc06595e3f8e",
-  "source_revision": "7b20d2705ee38577859b32d60a2ecf8675003bbfb67bdba4fdc845810b9d43d1"
+  "build_id": "9677d031789b34ab5e3feff3e66b8d84cf7851d41413b5e7e222a3bd89cbc313",
+  "source_revision": "32d70bfbce335315831810af92acf1d5456f77b15eaa580741087d2ef22c01ac"
 }

@@ -532,7 +532,7 @@
       "downloads/complete-handbook.zip"
     ],
     "path": "assets/site-tour.gif",
-    "section": "https://github.com/SteCiu01/Build-Agentic-Organizations/blob/7b20d2705ee38577859b32d60a2ecf8675003bbfb67bdba4fdc845810b9d43d1/assets/site-tour.gif",
+    "section": "https://github.com/SteCiu01/Build-Agentic-Organizations/blob/32d70bfbce335315831810af92acf1d5456f77b15eaa580741087d2ef22c01ac/assets/site-tour.gif",
     "sha256": "d6cc19b32b7eb7dc91e1a3068231f3b94be115804cebf475b688c744e44e49cf",
     "validation": "repository-only demo linked at exact source revision"
   },
@@ -1470,7 +1470,7 @@
     ],
     "path": "quickstart/BENCHMARK.md",
     "section": "#doc/quickstart%2FBENCHMARK.md",
-    "sha256": "cbe9c048e20e7c692794219c5ebe982c03972dec6d6534afee851298822204bf",
+    "sha256": "c12eea0fd4084fbd999d22d581a9247cf1bfd6beec0ae3fa6bb5aa332b66bca7",
     "validation": "complete source represented"
   },
   {
@@ -1554,7 +1554,7 @@
     ],
     "path": "quickstart/blind/results.json",
     "section": "#doc/quickstart%2Fblind%2Fresults.json",
-    "sha256": "1b7c8fc00353c430d406b62a277812f52c0c6fa37c23d102c2fbe5a71fc94370",
+    "sha256": "cc0feb490160a7158e3d8283424e165e6d29cf6330ebb16eeb99d2fa42667d21",
     "validation": "complete source represented"
   },
   {

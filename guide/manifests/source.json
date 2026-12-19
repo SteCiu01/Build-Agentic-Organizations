@@ -457,8 +457,8 @@
       "sha256": "c93ad83d47349b0b4e1b346de128b0e83ee27aaad90c5b3a665bbef6acfe6285"
     },
     "quickstart/BENCHMARK.md": {
-      "bytes": 7344,
-      "sha256": "cbe9c048e20e7c692794219c5ebe982c03972dec6d6534afee851298822204bf"
+      "bytes": 9124,
+      "sha256": "c12eea0fd4084fbd999d22d581a9247cf1bfd6beec0ae3fa6bb5aa332b66bca7"
     },
     "quickstart/EVIDENCE.md": {
       "bytes": 4339,
@@ -485,8 +485,8 @@
       "sha256": "865d609b6c72ccc070a6ed0090ee7549169d65195bf0004369da93b2ade7795e"
     },
     "quickstart/blind/results.json": {
-      "bytes": 5804,
-      "sha256": "1b7c8fc00353c430d406b62a277812f52c0c6fa37c23d102c2fbe5a71fc94370"
+      "bytes": 10050,
+      "sha256": "cc0feb490160a7158e3d8283424e165e6d29cf6330ebb16eeb99d2fa42667d21"
     },
     "quickstart/blind/test_windowing.py": {
       "bytes": 514,
@@ -521,5 +521,5 @@
       "sha256": "edac28eb8b1b567cc9f66a26fc966155a691b62cbc24aef6282b61ed32395caf"
     }
   },
-  "revision": "7b20d2705ee38577859b32d60a2ecf8675003bbfb67bdba4fdc845810b9d43d1"
+  "revision": "32d70bfbce335315831810af92acf1d5456f77b15eaa580741087d2ef22c01ac"
 }
