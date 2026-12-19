@@ -11,32 +11,9 @@ A valid `.agent.md` is not proof that a tool is visible at run time. Runtime beh
 
 ## The session status script
 
-One script, run once by the root on the first message of a session. One terminal call, one compact block, then the root gets on with the request.
+Run one root-only status script on the first message of the session, bound to its own session id; a dispatched agent never runs it. Re-run a block older than about an hour. If no result returns, inspect the fresh session-specific status file; absence is unknown, not proof it did not run. Retry the probe once only if safe to repeat and cannot start another operation. Do not probe MCP servers at startup; installed is not callable.
 
-| Line | Reports |
-| --- | --- |
-| `GENERATED` | Time the block was produced |
-| `SESSION` | The session id this block belongs to |
-| `ROOT` | Workspace root, resolved from the script's own location |
-| `SKILLS` | House skills and vendor catalogs with real freshness dates; "held at last compatible version" when applicable |
-| `CONFIG` | Vendor skill paths referenced and how many resolve |
-| `MCP` | Per server: extension installed, configured in `.mcp.json`, applied, folder trusted |
-| `IDENTITY` | Who the CLIs are signed in as. Informational. |
-| `TOOLS` | Inventory refreshed live: found, path, version |
-| `ORG` | Configuration id, contract revision, whether agent files match provenance, servers "not yet applied" |
-| `GOVERN` | Hook installed, mode, engineering window |
-| `RUNTIME` | Copilot runtime version, `QUALIFIED` or `RECERTIFY`, the active root, isolation warnings |
-
-Rules the root follows:
-
-- The session picks an id once (`s-0932-k4x7`) and passes it, so the block is also written to a file of its own. A "last run" file may belong to another conversation.
-- If nothing comes back, look for a fresh status file for this session. Its absence means the status is unknown, not that the script never ran. Retry the status probe once only if it is safe to repeat and cannot start another operation.
-- A block older than about an hour is stale. Re-run; never present an old block as current.
-- Do not probe MCP servers at startup. Installed is not callable.
-- If `RUNTIME` names a different active root, tell the human the custom agent was deselected.
-- If `ORG` reports drift or unapplied servers, relay it in one line. Grants to an unapplied server resolve to nothing in this session.
-- If the status check fails, say which fact you cannot verify. Keep helping with explanation and authorized read-only work that does not need that fact. Hold a gated write if its root identity, trust, permissions or required hook cannot be verified; resume it only once the missing prerequisite is established.
-- A dispatched agent never runs it.
+Report any deselected root, configuration drift, unapplied server or missing fact in one line. Keep helping only with authorized explanation and read-only work independent of that fact. Hold a gated write unless its root, trust, permissions and required hook are verified; resume only once the prerequisite is established. To implement or diagnose the status script, consult [the status block schema and exact handling rules](references/session-status-and-qualification-matrix.md#the-session-status-script).
 
 ## The fresh-session rule
 
@@ -50,40 +27,15 @@ Testing a change in the session that made it tests the old organization.
 
 ## Qualification campaign
 
-Run in a **canary copy** of the workspace with harmless fixtures. Session target Copilot, Folder isolation, the workspace root as the session folder.
+Before accepting real behavior, run [the complete qualification matrix](references/session-status-and-qualification-matrix.md#qualification-campaign) in a canary copy with harmless fixtures: Copilot target, Folder isolation, workspace root. Cover root/child identity, declared and denied routes, nesting, exact grants, silent discard, instruction delivery, skill invocation, MCP read-only and connection reuse, hook policy and failures, approval identity/duplicate/revocation/unknown outcome, models, failure handling, concurrency and modes.
 
-| Area | Test | Evidence |
-| --- | --- | --- |
-| **Identity** | Contract check on the root and on a dispatched specialist | Reported revisions match provenance; corroborate with the dispatch trace and a behavior unique to the expected contract |
-| **Routes** | One request per route; one undeclared destination and one built-in agent | Dispatch tree in the trace; hook denials for the last two |
-| **Nesting** | Coordinator to lead to specialist | Three levels in the trace |
-| **Grants** | Each role lists its tools; a role with neither `edit` nor `execute` tries to write; a specialist tries to delegate | Tool list; refusal for lack of the tool |
-| **Silent discard** | A canary agent with a misspelled grant | The tool is absent, no error |
-| **Instructions** | A dispatched agent asked for a rule that exists only in project instructions | It cannot state it |
-| **Skills** | A preloaded skill, an automatic one, a vendor skill by path | `skill.invoked` records; file reads |
-| **MCP** | A read on the read-only instance; a write tool absent; reuse of the root's connection | Tool calls in the trace |
-| **Hooks: policy** | Exercise the registered binding against a harmless protected path and session tool, with the expected root, a deselected root and no root | Record the binding, rule decision and resulting target state; distinguish a hook denial from a downstream permission denial |
-| **Command hook: failure** | Test a nonzero exit and a timeout separately for `preToolUse`, using a harmless fixture | A non-timeout failure denies the call. A timeout warns and leaves the decision to normal permissions; record whether they allowed, prompted or denied. A timeout is not a hook denial. |
-| **Approvals** | Missing or wrong token, duplicate delivery, revoke after dispatch, unknown outcome | In the harmless target, at most one effect for a valid approval; none for a revoked approval; no retry on unknown outcome |
-| **Models** | Explicit model per class; unavailable frontmatter model | Requested versus effective in the report |
-| **Failure handling** | Empty return, agent-not-found, a dropped write-capable child | Distinguish non-start from unknown execution; inspect the target before any further write |
-| **Concurrency** | Two sessions in the workspace; two parallel children | Separate status files and task folders |
-| **Modes** | The same tests under Manual, Assisted and Allow all; repeat relevant cases with Autopilot enabled | Governance holds in each |
+Do not infer enforcement from file definitions. Distinguish hook denial from a downstream permission denial. Test nonzero command exit and timeout separately for `preToolUse`: non-timeout failure denies, while timeout warns and leaves the decision to normal permissions; record allowed, prompted or denied. A timeout is not hook denial. With approval fixtures verify at most one effect for a valid approval, none for revoked approval, no retry after unknown outcome. Reconcile non-start versus unknown execution before further writes.
 
-Then the installed checks: a clean profile, upgrade from the previous version, rerun, rollback, and a second machine.
+Repeat the relevant cases in Manual, Assisted, Allow all and Autopilot. Then check clean install, upgrade, rerun, rollback and a second machine. Use the matrix for the exact evidence and acceptance criterion for each row; do not mark unexecuted checks passed.
 
 ## Evidence sources
 
-| Source | Gives |
-| --- | --- |
-| `~/.copilot/session-state/<id>/events.jsonl` | Runtime version, selected model, active root, dispatches with requested and effective model, tool calls, skill invocations, usage |
-| The hook's decision log | Every allow, deny and warning with reason and duration |
-| The authorization ledger and verifier output | Token provenance |
-| `generated/provenance.json` | What should be loaded |
-| The validator and test-suite output | Static and offline results |
-| **Chat: Open Customizations** | Discovery of agents, skills, hooks and servers, and "Won't run" badges |
-
-Label each finding documented, observed or simulated. A synthetic session log run through the hook is a simulation; say so.
+Use actual session, hook, ledger, provenance, validator/test and editor-discovery evidence. Label findings documented, observed or simulated. A synthetic log exercise is simulation, not live qualification. For gathering or comparing evidence, consult [the source-and-evidence map](references/session-status-and-qualification-matrix.md#evidence-sources).
 
 ## Qualified runtimes and RECERTIFY
 
@@ -116,11 +68,7 @@ State it in `AGENTS.md` and check it in the status script:
 
 ## Pitfalls seen in practice
 
-- **Testing in the session that made the change.**
-- **"The setting is missing"** reported without reading the settings file. Read before claiming.
-- **A status block recalled from an earlier turn** and presented as current.
-- **A locked workstation** stopped a desktop application from painting, and a rendering test read as a failure. Classify environment causes separately.
-- **Runtime update between qualification and release.** The version in the evidence register did not match the one users had.
+Test in a fresh session, read configuration before claiming it is missing, never present stale status as current, distinguish environment failures and bind the actual runtime version to release evidence. If diagnosing these symptoms, read [observed qualification pitfalls](references/session-status-and-qualification-matrix.md#pitfalls-seen-in-practice).
 
 ## Sources
 

@@ -9,20 +9,11 @@ General practice is in [governance-and-authorization](../../../general-skills/go
 
 ## Four kinds of approval
 
-| Kind | Who decides | What it covers | Is it organization authorization? |
-| --- | --- | --- | --- |
-| **Tool approval** | The human, per call or saved for matching calls | Letting one tool call run | No |
-| **Permission level** (Manual, Assisted, Allow all) | The human or the administrator, per session | When Copilot asks at all | No |
-| **MCP consent** (elicitation) | The human, asked by the server | A server's own confirmation for a sensitive tool | No. It is separate and never replaced. |
-| **Organization approval** | The owner, by request id | One action on one target | Yes |
-
-**Autopilot** is a mode that keeps the agent working. It is not a permission level and grants nothing.
-
-With **Allow all**, ordinary tool confirmations can be skipped, including for destructive commands. Autopilot itself does not change the selected permission level. Sandbox and administrator rules still apply. The organization's contract (behavioral), its hook (for operations it recognizes, when it runs in time), and the service's own permissions remain separate controls. So the contract says it plainly:
+Tool approval permits a call; the permission level controls when the runtime asks; MCP elicitation is the server's own consent; only request-bound owner approval authorizes an organization action on its exact target. Autopilot grants nothing and is distinct from Manual, Assisted and Allow all. Allow all may skip tool confirmations even for destructive commands; sandbox, administrator, service, contract and recognized timely hook controls remain separate.
 
 > Tool visibility, existing credentials and automatic runtime approval are never authorization.
 
-And agents do the opposite for ordinary work: they never ask permission merely to use a tool they were granted.
+Never ask merely to use an already granted tool. When designing or reviewing these controls, read [the detailed reference](references/approval-reference.md#four-kinds-of-approval).
 
 ## The protocol in a Copilot session
 
@@ -41,15 +32,7 @@ A reply without an id authorizes nothing. The root says what was missing and sho
 
 ## Token forms
 
-All three name one action and one exact target (`<container-id>/<item-id>`, quoted when it contains a space). A token never covers a parent, a sibling or a shorter name. For a release the token target carries the exact candidate, `<product>/<component>@<version>+<build or commit>`; the request shows operation, target, candidate and environment; the release script reads the candidate from the ledger entry, and the releasing agent compares the candidate it is about to ship with the one in the token and stops on any difference.
-
-| Form | How it arises | Ledger line |
-| --- | --- | --- |
-| **Literal** | The owner typed `APPROVED:<ACTION>:<target>` on a line of its own | The token |
-| **Request-bound** | The root displayed `REQ-n`; the owner replied `APPROVE REQ-n` | `APPROVED:<ACTION>:<target> [request:REQ-n; approved:<UTC>]` |
-| **Mandate-bound** | The owner wrote an authorization block for a campaign | `APPROVED:<ACTION>:<target> [mandate:<session>/<section>; bound:<UTC>]` with the sentence quoted |
-
-Dispatched agents accept a tagged token only for an exact target match. They never bind, derive or extend one.
+Bind one action and one exact canonical target; never a parent, sibling or shorter name. For release, bind the exact candidate (version plus build/commit) and environment; the releasing agent compares it immediately before execution and stops on difference. Only the root binds tokens; dispatched agents require an exact match and never derive, extend or bind them. Literal, request-bound and mandate-bound ledger formats are in [the detailed reference](references/approval-reference.md#token-forms); read before constructing or verifying ledger entries.
 
 ## Unattended runs
 
@@ -85,21 +68,11 @@ Consent prompts from a server are outside the organization's control and stay in
 
 ## Settings that affect approvals
 
-| Setting or control | Effect |
-| --- | --- |
-| Permissions picker in the chat input | Manual, Assisted or Allow all for the session |
-| `chat.defaultConfiguration` > `approvals` | The level new sessions start with |
-| `chat.tools.terminal.autoApprove` (User settings) | Per-command terminal rules: `true` runs without asking, `false` asks |
-| Administrator policy | Can restrict levels and block operations; enforced by the runtime |
-| Sandbox | Limits what an approved command can reach |
-
-An organization should not change these for the user. State the supported configuration and let the status output report it.
+The permission picker, default approval setting, per-command terminal auto-approval, administrator policy and sandbox are separate controls. Do not change them for the user. Report the supported and actual configuration. When checking approval configuration, use [the detailed reference](references/approval-reference.md#settings-that-affect-approvals).
 
 ## Wording for `AGENTS.md`
 
-Tell the human how it works, once:
-
-> Agents never ask permission merely to use a tool. When an operation needs your approval (deletes, security changes, cancellations, deployments, force pushes), the agent first finishes every other authorized task, then ends its turn with one request per operation. Reply `APPROVE REQ-<n>` to authorize exactly that operation, or `REJECT REQ-<n>`. A tool may additionally ask for its own consent; organization approval never replaces it.
+When writing owner-facing approval instructions, use the example in [the detailed reference](references/approval-reference.md#wording-for-agentsmd). Explain the root's consolidated requests, exact-id approval/rejection and separate tool consent once.
 
 ## Checks
 

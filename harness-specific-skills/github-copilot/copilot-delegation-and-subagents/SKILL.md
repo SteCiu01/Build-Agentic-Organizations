@@ -62,19 +62,9 @@ The runtime can run subagents concurrently. Whether you should is a separate que
 
 ## Failure modes and the rule for each
 
-These symptoms were observed. Choose the recovery by what you know about execution, not just by the error text: a missing message does not establish that the work never started.
+Recover according to the actual execution state, not the error text. Missing task tools require checking harness/grants, not improvising. Correct an exact-role typo only after establishing non-acceptance; never substitute a neighboring role. For refused, dropped, empty or incomplete responses, inspect the existing dispatch, result, artifact and durable receipt. A statement of intent is not execution evidence. Replay a mutation only when non-execution is established or the target deduplicates the same operation key; otherwise report unknown outcome. Never silently take over another artifact owner's work. Reload changed definitions in a new session.
 
-| Symptom | Rule |
-| --- | --- |
-| The `task` tool is missing | The session is not on the Copilot harness, or the agent lacks `agent`. Quote the status output. Do not improvise the work. |
-| `Requested agent '<name>' not found` | Check the exact name and the current catalog. Correct a typo or re-dispatch only after confirming the prior request was not accepted and the role is available. Do not pick a neighboring role. |
-| Dropped or refused stream at dispatch | A refusal before acceptance is different from a lost acknowledgement. Check the original dispatch or result before issuing another order. |
-| The child returns empty, or without a result block | Ask for the existing result and receipts, not for the task to be performed again. Read the resulting artifact if available. |
-| A write-capable child dropped mid-turn | Check whether it is still running, then reconcile the target and any durable receipt. Repeat a mutation only if non-execution is established or the target guarantees deduplication for the same operation key; otherwise report the unknown outcome. |
-| The child ends on a statement of intent | No verified result. Request evidence or inspect the target; a statement of intent alone proves neither execution nor non-execution. |
-| The organization changed during the session | Agent definitions do not reload. Ask the human to open a new session. |
-
-A coordinator that fills a gap by doing work that belongs to another owner hides the failure. Record who produced each piece of evidence. (An organization may be designed with a coordinator that implements artifacts it owns; this rule is about silently taking over someone else's.)
+When recovering a dispatch, use the symptom-specific rules in [the detailed reference](references/delegation-recovery-and-observability.md#failure-modes-and-the-rule-for-each).
 
 ## Do not orchestrate through sessions
 
@@ -88,10 +78,7 @@ For an organization, a route to a maintenance or review lead through `task` is u
 
 ## Observing delegation
 
-- The parent chat shows a subagent indicator; **Open Subagent** opens the delegated conversation.
-- `chat.subagents.showCreditUsage` shows credit use per subagent.
-- `subagentStart` and `subagentStop` hooks receive the agent name; `subagentStop` receives the full final response.
-- The session event log records each dispatch with the requested and effective model.
+Inspect the subagent conversation, lifecycle hooks and session event log to attribute activity, effective model and outcome. When collecting traces or credit evidence, use [the detailed reference](references/delegation-recovery-and-observability.md#observing-delegation).
 
 ## Checks
 

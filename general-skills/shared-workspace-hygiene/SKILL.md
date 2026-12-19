@@ -9,32 +9,7 @@ Agents may have separate contexts, but they usually share one working folder, on
 
 ## Design the working-files home
 
-Decide where every class of agent-created file belongs before generating the agents. Put the resolved working-files root, helper, ownership, retention and deletion authority in the organization's configuration and embed the binding rules in its contract. Two useful layouts are:
-
-| Layout | When to use it | Example (illustrative) |
-| --- | --- | --- |
-| Workspace-local | The work is bound to one workspace and its local files should travel together | `<workspace>/.agent-work/` or a dedicated `Team of Agents Local Files/` directory, excluded from version control |
-| External local | Several projects share an organization, or the workspace is versioned, synchronized or read-only | `<user-local-data>/<organization>/agent-work/`, e.g. a dedicated folder under the user's local profile rather than a hard-coded machine path |
-
-Resolve the path on the current machine. Keep working files off synchronized folders where possible, and never write them to the workspace root, product directories, unrelated repositories or a user's arbitrary folder. A workspace-local home is an explicit exception to the repository-tree rule: it is ignored, confined and not a deliverable location. Validate the root and ignore rules before starting. Ignore rules are not security controls.
-
-A small organization can use one root, with short, unique task paths. Larger ones can use a project-based structure:
-
-```text
-<agent-files>/
-  <project>/
-    tasks/<date>-<topic>-<session-task-id>/
-      .task.json                   # owner, session, task, status, timestamps
-      <agent-or-order-id>/scratch/ # one writer; disposable probes and logs
-      evidence/                    # retained, uniquely named handoff evidence
-    scripts/                       # reviewed reusable utilities, not scratch
-    reports/                       # durable findings and accepted reports
-    _archive/                      # retained closed-task records, where needed
-  _shared-tools/                   # maintained shared utilities
-  _housekeeping/                   # previews, quarantine, execution receipts
-```
-
-This is a pattern, not a required directory name or an installed tool. Product deliverables belong with their artifact owner, not in this tree. Durable QA and security evidence may instead live in a separate, access-controlled local report store, with a pointer in the task ledger. Keep secrets out of all of these paths.
+Resolve the working-files root on the current machine, and embed the root, helper, ownership, retention and deletion authority in the contract. Use an ignored, confined workspace-local root only when appropriate; otherwise prefer a per-user external local root, especially for versioned or synchronized workspaces. Never use product paths, workspace roots, unrelated repositories or arbitrary user folders, and validate the root and ignore rules before starting. Ignore rules are not security controls. Product deliverables belong with their owner, and durable evidence may live in a separate access-controlled store with a ledger pointer. Keep secrets out. When designing the tree or assigning storage, use the [layout choices and illustrative structure](references/workspace-layouts-and-pitfalls.md#design-the-working-files-home).
 
 ## Task folders and closeout
 
@@ -82,24 +57,9 @@ Two conversations in the same workspace will meet eventually.
 
 ## Cleanup
 
-Routine closeout prevents new clutter; maintenance deals with existing or aged files. Working files accumulate fast. One workspace reached thousands of files before anyone looked.
+Routine closeout is separate from aged-file maintenance. The maintenance owner proposes a retention policy for human approval. Age is only a candidate filter. Classify closed owned scratch with no evidence dependency as a disposable candidate; ambiguous files default to keep and require a separate exact owner decision; possible secrets are reported by path and kind, never value, with access restricted and rotation and disposition separately addressed. Tracked, user-owned, active, suspended, unknown, retained evidence, backup, archive, shared-tool, linked and unreadable content is protected.
 
-Use a deterministic helper for maintenance, preferably with a read-only preview and a distinct authorized execution step. The maintenance owner proposes a retention policy; the human approves it. An age threshold is a candidate filter, never proof that a file is disposable. Four useful classes are:
-
-| Class | Examples | Action |
-| --- | --- | --- |
-| Disposable candidate | Closed task scratch past the configured retention period, ownership verified, no evidence dependency | Preview, then quarantine only with the exact approval |
-| Ambiguous | Untracked legacy files, unknown ownership, uncertain value | Separate owner decision naming the plan, files, count and size; default keep |
-| Potential secret | File flagged by a credential pattern | Report path and type, never the value; restrict access, request rotation and separately authorize disposition |
-| Protected | Tracked files, user files, open/suspended/unknown task state, evidence under retention, backups, archives, reusable/shared tools, links or unreadable paths | Exclude; never swept by cleanup |
-
-- **Preview first.** Inventory only configured roots; do not follow links or traverse into unrelated repositories. Record canonical paths, identities, classification, sizes, timestamps or hashes, policy revision, plan id and expiry. If tracking or ownership cannot be checked, default to protected. Preview writes only its own report, not the candidates.
-- **Bind approval to the plan.** The root obtains the human's authorization for the exact target and plan; separate approval is needed for ambiguous items and secret-flagged files. A qualified helper must not trust a mutable plan or an agent's assertion as proof of approval. Treat the approval as separate from service/runtime permissions; see [governance and authorization](../governance-and-authorization/SKILL.md).
-- **Recheck at execution.** Reject stale or altered plans, unsafe paths (including traversal, links and junctions), new activity, changed files, collisions and protected content. Skip or stop with reasons rather than widen the scope. Move only the unchanged approved candidates to a plan-specific quarantine, preserving relative paths and recording what moved. A repeat is idempotent and reports already moved items.
-- **Restore before purge.** Restore without overwriting existing files, including on partial recovery; keep a journal. Permanently purge only the identified quarantine contents after the agreed retention and a distinct, explicit approval. Do not schedule automatic purge or silently delete on expiry.
-- **Separate decisions from effects.** Have a distinct preview/review and executor where the risk warrants it; for a small organization the human reviews and authorizes the helper. Never delete what you do not own. Keep the receipt and remaining exceptions.
-
-A useful acceptance fixture includes approved closed scratch, fresh scratch, open or unknown tasks, evidence, backups, tracked and user-owned files, a link escaping the root, and a file changed after preview. Run the helper against a disposable copy, not real user files.
+Use a read-only preview within configured roots, with no link traversal and canonical target identity, classification, sizes, timestamps or hashes, policy revision, plan identifier and expiry. The root binds explicit human approval to the exact target and plan, separately from runtime permissions. The qualified helper must not trust a mutable plan or an agent’s assertion as proof of approval. Recheck at execution: refuse stale or altered plans, traversal, links, junctions, new activity, changed files, collisions and protected content. Quarantine only unchanged approved candidates, preserving paths and recording outcomes; repeats are idempotent. Restore without overwriting and keep a journal. Permanently purge only exact identified quarantine content after retention and distinct explicit approval; no automatic purge. Separate review and execution where risk warrants it; never delete what you do not own. Keep the receipt and exceptions. Before proposing, executing or qualifying maintenance, read the [complete cleanup policy and fixture](references/cleanup-policy.md#cleanup).
 
 ## Version control
 
@@ -117,10 +77,7 @@ A useful acceptance fixture includes approved closed scratch, fresh scratch, ope
 
 ## Pitfalls seen in practice
 
-- **A root scripts folder as a dumping ground.** One-off generators, compiled helpers and empty logs mixed with the managed scripts until nobody knew which were safe to delete.
-- **Chat as the only state.** Without task folders or session ids, a second conversation could not tell what the first had done.
-- **A dispatched agent used the terminal against the rule.** Only the working directory changed, but nobody could say who did it. Fewer terminal holders, and a boundary check on writes afterwards.
-- **Windows path limits** broke file operations in deeply nested task folders. Keep names short.
+Separate reusable scripts from scratch; retain task and session identifiers; minimize shared-terminal holders and check write boundaries. Keep paths short. For workspace-collision examples, consult [failure patterns](references/workspace-layouts-and-pitfalls.md#pitfalls-seen-in-practice).
 
 ## Acceptance checks
 

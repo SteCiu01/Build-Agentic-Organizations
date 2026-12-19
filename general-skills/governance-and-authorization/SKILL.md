@@ -42,25 +42,11 @@ APPROVED:<ACTION>:<target>
 
 ## On-demand approval, step by step
 
-1. **Stop.** The agent that hits a gated action changes nothing and returns `NEEDS APPROVAL` with the action, exact target, environment, integration, impact and the proposed token.
-2. **Record.** The root gives the request an id (`REQ-001`) and notes what depends on it.
-3. **Continue.** Every independent operation whose authority already exists goes ahead. Operations that depend on the pending one are held.
-4. **Ask once.** When no authorized work remains, the root ends its turn with one consolidated request, one block per pending operation:
+Stop before a gated effect: return `NEEDS APPROVAL` with the action, target, environment, integration, impact and proposed token. The root assigns the request id and records dependencies. Continue independent authorized work only. When none remains, end the turn with one consolidated request; never wait, poll or loop.
 
-   ```
-   Request: REQ-001
-   Action: DELETE | Target: <exact id> | Environment: TEST | Integration: <tool>
-   Impact: removes the item and its schedule | Status: NOT EXECUTED
-   Reply APPROVE REQ-001 to authorize this operation only (REJECT REQ-001 to drop it).
-   ```
+Only named ids are approved. Record the owner's reply, request and session id, action, exact target, environment, candidate where applicable, time and expiry. Dispatch does not consume approval. Immediately before execution, verify binding, expiry and service permissions, then atomically change `APPROVED` to `CLAIMED` once for an operation id; revocation and claim compete for the same transition. If revocation wins, no call is made; after claim, cancellation is not promised. An editable ledger is not enforcement. Reconcile readback as success, confirmed failure or `OUTCOME UNKNOWN`. A lost response never reopens the token; hold dependents and investigate the existing operation, because fresh approval does not prove nonexecution. Close only with evidence, release dependents only on verified success.
 
-5. **Bind.** Only the named ids are approved. Record the owner's reply, request and session id, action, exact target, environment, candidate where applicable, time and expiry. `APPROVED` means eligible to run, not already executed. Sending a work order does not consume it.
-6. **Claim at execution.** Immediately before the effect, the executor checks the binding, expiry and independent service permissions. The trusted executor must atomically change `APPROVED` to `CLAIMED` for one operation id. Revocation competes for the same transition: if `REVOKED` wins, no call is made; if the claim wins, a later revocation cannot promise cancellation. A second worker cannot use the same approval. An editable task-folder ledger alone cannot enforce that rule.
-7. **Reconcile.** Read back the service's operation and target. Record success, confirmed failure or `OUTCOME UNKNOWN` against the claim. A lost response never reopens the token. If state is unknown, hold dependent work and investigate the existing operation; fresh approval is not proof that the old effect did not happen. Close the record with evidence, not merely a successful dispatch. Release dependent work only on verified success.
-
-The root never waits, polls or loops for an answer. It ends the turn.
-
-**Advance mandates.** For a long unattended run, the human can authorize a campaign up front, in their own words: each action named, the container identified exactly, and a rule for targets (for example, only items this run creates). The root binds tokens from it one at a time. A mandate never covers production, security or permission changes, hard deletion, release, or anything that existed before the run, and a later refusal revokes it.
+Before binding or executing an approval, read [the detailed authorization procedure](references/approval-and-runtime-details.md#on-demand-approval-step-by-step). Advance mandates require an owner-authored action list, exact container and target-selection rule; only the root binds one token at a time. Never extend them to production, security or permission changes, hard deletion, release or pre-existing targets. A later refusal revokes them.
 
 ## Provider consent is separate
 
@@ -78,14 +64,7 @@ Agent definitions, contracts, policies, hooks, skills, instruction files and too
 
 ## Runtime checks: design notes
 
-When the harness supports hooks or similar interception points:
-
-- **Modes.** Ship `observe` (log only), `warn` and `enforce`. Roll out in observe, read the log, then enforce.
-- **Identity.** Check that the active root is a legitimate entry-point role, and decide what an unselected or deselected session may do (often: read-only tools).
-- **Recognized operations only.** A check can match a delete command it knows. It cannot see a command built at run time, held in a variable, run from a script file or sent through another interpreter. Write that list of gaps down next to the check.
-- **Failure behavior.** Find out what happens on a timeout, an error and malformed output. Some runtimes fail open. Do not assume.
-- **A recovery path.** The owner can switch the check to observe or remove it from a terminal. A maintenance window is explicit, logged and expires.
-- **Not a boundary.** Anyone who can write the ledger or the session log can forge them. If you need a real boundary, use permissions on the service and the file system.
+Where supported, qualify hook modes, active identity, recognized operations, timeouts, errors and fail-open behavior. Roll out observe before enforcement. Document recognized-effect gaps, keep an owner-controlled logged recovery path that expires, and never treat hooks or ledgers as independent security boundaries. For implementation or modification, read [runtime check design notes](references/approval-and-runtime-details.md#runtime-checks-design-notes).
 
 ## Environments
 
@@ -96,7 +75,7 @@ When the harness supports hooks or similar interception points:
 
 ## Prefer a script to a paragraph
 
-The clearest trend across organizations that matured: prose rules were progressively replaced by deterministic gates with exit codes. A deployment script that refuses a mismatched environment, deletes a stale package before packing and verifies the result afterwards protects more than three paragraphs in every agent. Give each refusal its own exit code so the agent can report the cause.
+Prefer scripts and distinct failure codes for objective constraints. See [gate design examples](references/approval-and-runtime-details.md#prefer-a-script-to-a-paragraph) when implementing one.
 
 ## Acceptance checks
 

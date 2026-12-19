@@ -9,16 +9,7 @@ General practice is in [context-engineering](../../../general-skills/context-eng
 
 ## The instruction surfaces
 
-| Surface | Location | Loaded for | Use it for |
-| --- | --- | --- | --- |
-| **Project instructions** | `.github/copilot-instructions.md` or `AGENTS.md` | The conversation | What the workspace is, which agent to start with, where things live, conventions |
-| **Targeted instructions** | `.github/instructions/**/*.instructions.md` with `applyTo` globs, or nested `AGENTS.md` | Work on matching files | File-type conventions |
-| **User instructions** | `~/.copilot/copilot-instructions.md`, `~/.copilot/instructions/` | That user's sessions | Personal preferences. Not part of a shared organization. |
-| **Agent body** | The Markdown under an agent's frontmatter | That agent, selected or dispatched | Everything binding for the role |
-| **Skills** | `.github/skills/<name>/SKILL.md` | On demand, or preloaded with `skills:` | Procedures and domain knowledge |
-| **Reference documents** | Any path the agent is told to read | When read | Long flows, templates, maps |
-
-When a custom agent is selected, its body is added after the custom instructions and takes precedence on conflict. *(documented)*
+Use project instructions and targeted instructions for orientation and file-type conventions, user instructions only for that user's session, agent bodies for binding role rules, skills for procedures and references for longer material. When a custom agent is selected, its body is added after custom instructions and takes precedence on conflict. *(documented)* If deciding where to place or migrate an instruction file, read [instruction surfaces](references/instruction-surfaces-and-examples.md#the-instruction-surfaces) for the exact locations and loading scopes.
 
 ## The rule that shapes everything
 
@@ -34,18 +25,7 @@ There is also a documented alternative for shared context: a **`subagentStart` h
 
 ## What goes where
 
-| Content | Put it in |
-| --- | --- |
-| Organization contract, class contract | Every agent body, verbatim |
-| Role scope, playbook, validation | That agent's body |
-| The roster and how to start | `AGENTS.md` and `copilot-instructions.md` |
-| Startup procedure for the root | A reference document the coordinator reads once per session |
-| Long protocol explanations, templates | A reference document read by coordinators and leads only |
-| Tool availability on this machine | A generated inventory file, read when a tool is needed |
-| File-type coding conventions | Targeted instruction files |
-| Procedures | Skills |
-
-Specialists should not need the flow documents. Their work order is their brief.
+Embed the organization and class contracts verbatim, plus the role's scope, playbook and validation in its body. Keep startup and protocol references with the coordinator or leads, inventory local and file-type conventions targeted. Specialists should not need flow documents: their work order is their brief. When designing or auditing the files, consult [the complete placement map](references/instruction-surfaces-and-examples.md#what-goes-where).
 
 ## `AGENTS.md` and `copilot-instructions.md`
 
@@ -84,10 +64,7 @@ And have the status output name the active root, so a coordinator can tell the h
 
 ## Pitfalls seen in practice
 
-- **A rule added to `copilot-instructions.md` and assumed to bind dispatched workers.** It did not.
-- **Tens of kilobytes of always-on instructions** because nothing else was trusted to load.
-- **Upstream skills instructing the agent to write instruction or memory files.** Contract rule: skip the step and report it. Hook rule: instruction files are protected paths.
-- **Absolute paths baked into reference documents** broke on the next machine. Resolve from the workspace root.
+When binding instructions are missing, context grows unnecessarily, skills ask to alter instructions, or paths stop resolving, read [the observed failure patterns](references/instruction-surfaces-and-examples.md#pitfalls-seen-in-practice). Never assume workspace instructions bind dispatched workers, or let a skill edit protected instructions.
 
 ## Checks
 

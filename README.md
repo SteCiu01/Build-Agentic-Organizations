@@ -4,9 +4,9 @@
 
 A practical handbook, and a set of skills, for designing teams of AI agents that are easy to extend, maintain and govern.
 
-I've spent quite a bit of time building agentic setups, both at work and in my spare time. What fascinates me most is not what a single agent can do, but how several agents can work together without the whole thing becoming more complicated than the problem it solves.
+I've spent quite a bit of time building agentic setups across a variety of engineering exercises. What fascinates me most is not what a single agent can do, but how several agents can work together without the whole thing becoming more complicated than the problem it solves.
 
-I read and re-read the engineering guidance of the main agent providers, and a good part of this repository brings those foundations together. The rest comes from the field: organizations I built and ran, from a handful of agents to more than fifty, the patterns that held up, and the mistakes I would rather you didn't repeat.
+I read and re-read the engineering guidance of the main agent providers, and a good part of this repository brings those foundations together. The rest comes from the field: organizations I designed and qualified, from a handful of roles to configurations with more than fifty defined agents, the patterns that held up, and the mistakes I would rather you didn't repeat.
 
 I keep the fundamentals harness-neutral and add precise, technical guidance where a specific runtime needs it. I started with the one I know best, the GitHub Copilot harness in VS Code. If you know Claude Code, Codex, Cursor or another harness well, I would love your [contribution](CONTRIBUTING.md).
 
@@ -16,7 +16,17 @@ New here? Start with [the first studio request](case-study/README.md#4-six-reque
 
 [**Open the Interactive Guide →**](https://steciu01.github.io/Build-Agentic-Organizations/)
 
-![A 53-second walkthrough of the homepage, two case study scenarios and the learning experience](assets/site-tour.gif)
+![A one-minute walkthrough of the Quickstart, engineering evidence, interactive case studies, learning experience and downloads](assets/site-tour.gif)
+
+## Build your first organization
+
+Want to try the method before diving into the handbook? Run a [small harness-neutral Quickstart](quickstart/README.md): three roles, one intentionally broken calculation, four tests and independent acceptance. The exercise has been run on Dot; adapt the role setup to your own harness.
+
+[**Start the Quickstart**](quickstart/README.md) | [Observed execution](quickstart/EVIDENCE.md)
+
+## Evidence & field lessons
+
+What did the approach demonstrate, and where did it fail? The [evidence and field lessons](evidence/README.md) cover bounded engineering observations, their limitations, and the practical lessons that helped shape these skills.
 
 ## Index
 
@@ -46,7 +56,7 @@ New here? Start with [the first studio request](case-study/README.md#4-six-reque
 | See it all applied to one example | The **[case study](case-study/README.md)** |
 | Learn by exploring the handbook interactively | **[Interactive Guide](https://steciu01.github.io/Build-Agentic-Organizations/)**: explore the methodology, skills and Web App Studio case study in the web edition. |
 
-Every skill is a `SKILL.md` in the open [Agent Skills format](https://agentskills.io/specification). The [skill downloads](https://steciu01.github.io/Build-Agentic-Organizations/#downloads) contain the selected skill directories and their own reference files. For cross-skill links, diagrams and case-study examples, keep the full repository layout or read them in the online guide. Read them like chapters, or copy the folders you want into your harness's skill location and let your agents use them while they help you build. The examples illustrate the principles; design the roles and grants for your own organization rather than importing a sample roster.
+Every skill is a `SKILL.md` in the open [Agent Skills format](https://agentskills.io/specification). The [skill downloads](https://steciu01.github.io/Build-Agentic-Organizations/#downloads) contain the selected skill directories and their own reference files. For cross-skill links, diagrams and case-study examples, keep the full repository layout or read them in the online guide. Start with the SKILL.md, then open the linked references only when the task needs the detail. For installation, copy the complete skill folder into your harness's skill location, not the SKILL.md alone. The interactive guide makes both the operating core and the complete reference material searchable. The examples illustrate the principles; design the roles and grants for your own organization rather than importing a sample roster.
 
 The repository is the source of truth for the handbook, skills and examples. The Interactive Guide is its companion web edition; when there is a difference, use the repository version.
 
