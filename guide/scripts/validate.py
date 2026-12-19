@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Verify complete source, coverage, archive membership, release hash and referential integrity."""
-from build import ROOT,sha,allowed,REPOSITORY_TOUR,tour_url
+from build import ROOT,sha,allowed,REPOSITORY_TOUR,tour_url,QUICKSTART_FILES
 import json,zipfile,posixpath,re
 from pathlib import Path
 from lxml import html
@@ -29,7 +29,14 @@ def validate(out,source,manifest):
     assert actual==rel['artifact_hashes'] and sha(json.dumps(actual,sort_keys=True).encode())==rel['build_id']
     skills={d['path'] for d in data['docs'] if d['skill']}; assert len(skills)==data['counts']['skills']
     allfiles={p for s in skills for p in files if p.startswith(s.rsplit('/',1)[0]+'/')}|{'LICENSE'}
-    for d in data['downloads']:
+    quickstart_paths={p for p in files if p.startswith('quickstart/')}
+    quickstart=data.get('quickstart')
+    assert bool(quickstart_paths)==bool(quickstart), 'Quickstart archive missing or stale'
+    if quickstart:
+        assert quickstart_paths==QUICKSTART_FILES
+        assert quickstart['skills']==0 and quickstart['path']=='downloads/first-organization-quickstart.zip'
+        assert set(quickstart['members'])==quickstart_paths|{'LICENSE'}
+    for d in data['downloads']+([quickstart] if quickstart else []):
         zpath=out/d['path'];assert sha(zpath.read_bytes())==d['sha256'] and zpath.stat().st_size==d['bytes']
         with zipfile.ZipFile(zpath) as z:
             assert set(z.namelist())==set(d['members']) and len(z.namelist())==len(set(z.namelist()))
@@ -45,5 +52,5 @@ def validate(out,source,manifest):
         for e in node.xpath('.//*[@src]'):
             assert e.get('src').startswith('media/') and (out/e.get('src')).is_file()
     assert not any('/.git/' in p or p.startswith('.git/') for p in actual)
-    print(f'PASS: {len(files)} source identities, {len(skills)} complete skills, {len(data["downloads"])} extracted archives, {len(actual)} release assets.')
+    print(f'PASS: {len(files)} source identities, {len(skills)} complete skills, {len(data["downloads"])+int(quickstart is not None)} extracted archives, {len(actual)} release assets.')
 if __name__=='__main__':validate(ROOT/'dist',ROOT/'content/source',ROOT/'manifests/source.json')

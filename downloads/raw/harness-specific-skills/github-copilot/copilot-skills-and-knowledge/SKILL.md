@@ -9,29 +9,11 @@ General practice is in [context-engineering](../../../general-skills/context-eng
 
 ## Where skills live
 
-| Scope | Location |
-| --- | --- |
-| Project | `.github/skills/<name>/SKILL.md` (also `.agents/skills/`) |
-| Personal | `~/.copilot/skills/<name>/SKILL.md` (also `~/.agents/skills/`) |
-| Plugin | Inside the plugin, invoked as `/<plugin>:<skill>` |
-| MCP server | Provided by a server, behind `chat.agentHost.mcpSkills.enabled` and a per-server approval |
-
-A skill is its whole folder: `SKILL.md` plus any `scripts/`, `references/` and `assets/`. Copy the folder, not the file.
-
-`chat.agentSkillsLocations` is deprecated. VS Code forwards skills from those locations to a Copilot session, but the CLI and the app do not inherit the setting, and an organization that depended on it worked in one window and not in another. Use native folders. *(setting documented; the failure observed)*
+Use native skill folders: project `.github/skills/<name>/SKILL.md` (also `.agents/skills/`), personal `~/.copilot/skills/<name>/SKILL.md` (also `~/.agents/skills/`), plugins or approved MCP server skills. Copy the whole skill folder, not only SKILL.md. `chat.agentSkillsLocations` is deprecated and not inherited by CLI/app. For installing or migrating skills, read [native locations and discovery details](references/skill-locations-frontmatter-and-pitfalls.md#where-skills-live).
 
 ## `SKILL.md` frontmatter
 
-| Field | Rule |
-| --- | --- |
-| `name` | Required. Lowercase letters, digits and hyphens, at most 64 characters, **equal to the folder name**. No slashes, colons, dots or prefixes. An invalid name makes the skill fail to load without an error. |
-| `description` | Required, at most 1024 characters. What it does **and when to use it**. This is what the agent sees when deciding to load it. |
-| `user-invocable` | Default `true`: appears as a `/` command. `false` hides it from the menu but still lets the agent load it. |
-| `disable-model-invocation` | Default `false`. `true` means manual `/` invocation only. |
-| `argument-hint` | Hint shown when invoked as a slash command |
-| `context: fork` | Experimental. Runs the skill in a dedicated subagent and returns only its result. Needs `github.copilot.chat.skillTool.enabled`. |
-
-Keep the body under roughly 500 lines and move detail into `references/`, linked with relative paths, one level deep.
+Require a valid lowercase, hyphen/digit name equal to the folder name (max 64 characters) and a description specifying what and when (max 1024 characters). Distinguish user invocation from model invocation; keep the body under roughly 500 lines and use linked, one-level references. When editing frontmatter, read [the exact fields and invocation behavior](references/skill-locations-frontmatter-and-pitfalls.md#skillmd-frontmatter), including the experimental forked-context setting.
 
 ## Three ways a skill reaches an agent
 
@@ -84,10 +66,7 @@ Reading a vendor `SKILL.md` by path is a file read, not a native skill invocatio
 
 ## Pitfalls seen in practice
 
-- **A skill name with a prefix or a mismatched folder name** did not load, with no message.
-- **A description that says only what, not when.** The agent never chose it.
-- **Skill paths pointing into a versioned extension folder** broke at the next extension update.
-- **Converted prompt files.** Migration turns `*.prompt.md` into skills with `disable-model-invocation: true`, and drops the prompt's agent, model and tools settings. Review each one.
+If a skill is not used, check the name, description, paths and invocation settings. Converted prompt files require review: migration disables model invocation and drops the prompt agent/model/tool settings. See [specific failure patterns](references/skill-locations-frontmatter-and-pitfalls.md#pitfalls-seen-in-practice) when diagnosing them.
 
 ## Sources
 

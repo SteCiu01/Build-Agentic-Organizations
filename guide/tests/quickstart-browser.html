@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Quickstart browser acceptance</title>
+<style>body{font:14px system-ui}iframe{display:block;border:1px solid #999}pre{white-space:pre-wrap}</style>
+<pre id="result">Running…</pre><iframe title="Quickstart"></iframe>
+<script type="module">
+const frame=document.querySelector('iframe'),out=document.querySelector('#result'),pause=ms=>new Promise(r=>setTimeout(r,ms));let count=0;
+const d=()=>frame.contentDocument,w=()=>frame.contentWindow,$=s=>d().querySelector(s);
+const assert=(ok,label)=>{count++;if(!ok)throw Error(label)};
+async function waitFor(fn){for(let i=0;i<80;i++){if(fn())return;await pause(50)}throw Error('Timed out waiting for page')}
+async function route(hash){w().location.hash=hash;await waitFor(()=>w().location.hash===hash);await pause(120)}
+try{
+ for(const width of [390,1440]){
+  frame.width=width;frame.height=900;frame.src='index.html?quickstart='+width+'#home';
+  await waitFor(()=>$('.hero-note a[href="#quickstart"]'));
+  $('.hero-note a[href="#quickstart"]').click();await waitFor(()=>$('.doc-heading h1'));
+  assert($('.doc-heading h1').textContent==='Build your first agentic organization','source-derived title');
+  assert($('#nav a[data-nav=quickstart]').getAttribute('aria-current')==='page','active route');
+  assert(d().documentElement.scrollWidth<=w().innerWidth+1,'no page overflow');
+  const a=$('.doc-heading a[download]');assert(a?.getAttribute('href')==='downloads/first-organization-quickstart.zip','direct ZIP link');
+  const res=await fetch(new URL(a.getAttribute('href'),d().baseURI));assert(res.ok&&(await res.arrayBuffer()).byteLength>0,'ZIP reachable');
+  $('.doc-heading a[href^="#doc/"]').click();await waitFor(()=>$('.doc-heading h1')?.textContent==='Quickstart: observed execution');
+  assert($('.article').textContent.includes('4 of 4 passed'),'actual evidence present');
+  w().history.back();await waitFor(()=>$('.doc-heading h1')?.textContent==='Build your first agentic organization');
+  assert($('#nav a[data-nav=quickstart]').getAttribute('aria-current')==='page','back returns to quickstart');
+  out.textContent+='\nPASS '+width+'px';
+ }
+ out.textContent+='\nPASS '+count+' assertions';out.dataset.status='pass';
+}catch(e){out.textContent+='\nFAIL after '+count+' assertions: '+e.message;out.dataset.status='fail'}
+</script>

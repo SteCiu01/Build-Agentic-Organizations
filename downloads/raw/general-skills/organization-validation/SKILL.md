@@ -37,13 +37,11 @@ Climb in order. Each rung is cheaper than the next and catches what it can.
 
 ## Negative fixtures
 
-For every rule the validator enforces, keep a small file that breaks exactly that rule, plus one valid file. The suite passes when each negative is rejected for the right reason and the positive is accepted.
-
-Useful negatives for agent definitions: missing tool list, an unintentionally empty tool list (test an explicitly authorized empty grant separately against the effective runtime), a wildcard, a whole server instead of named tools, a misspelled tool, an unknown server, an obsolete name, a field the target harness ignores, a model set where the policy forbids it, a malformed metadata line.
+For every enforced rule, use one-rule negative fixtures and a valid control. Reject each negative for the right reason and accept the positive; qualify explicitly authorized empty grants separately against effective runtime. When building the suite, use the [full agent-definition fixture list](references/qualification-fixtures.md#negative-fixtures).
 
 ## Mutation tests
 
-Change one thing in the authored sources inside a sandbox and confirm the validator notices: give a specialist the dispatch tool, add a lead-to-lead route, remove a contract rule, point a role at a missing skill. A validator that never fails proves nothing.
+In a sandbox, deliberately mutate one authored input and verify the validator detects the mutation. Use the [concrete grant, route, contract and missing-skill mutations](references/qualification-fixtures.md#mutation-tests) when qualifying a validator.
 
 ## Session tests worth running
 
@@ -76,11 +74,7 @@ Some of what an organization depends on is undocumented behavior of the runtime:
 
 ## Pitfalls seen in practice
 
-- **Structure checked, enforcement assumed.** A self-test confirmed that no specialist held the dispatch tool and was read as proof of runtime behavior. Its own header said it validated structure only.
-- **A test harness bug counted as a product failure**, and the reverse. Classify each failure before fixing anything.
-- **Qualification on the developer's machine only.** Paths, installed tools and network rules differ. Run rung 5 somewhere clean.
-- **Suites sharing a temporary folder** raced each other. Do not run them concurrently.
-- **General claims from one run.** Report what was run, how many times and on what.
+Do not mistake structural validation for enforcement, a harness defect for a product defect, or a single run for a general claim. Test installation on a clean profile or machine and avoid concurrent suites sharing scratch. For qualification incidents, see [failure patterns](references/qualification-fixtures.md#pitfalls-seen-in-practice).
 
 ## Acceptance checks
 

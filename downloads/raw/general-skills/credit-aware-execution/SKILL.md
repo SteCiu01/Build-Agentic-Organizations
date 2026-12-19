@@ -17,19 +17,7 @@ Report tokens, provider credits and money separately. A proxy is not a bill. Mea
 
 ## Where the waste is
 
-| Waste | Fix |
-| --- | --- |
-| **A dispatch nobody needed** | Answer informational requests directly. Use the fast path for one-owner work. See [adaptive-orchestration](../adaptive-orchestration/SKILL.md). |
-| **Rediscovery** | Pass established facts down in `context`. A child that re-derives the branch, the ids and the file layout pays for them again. |
-| **Duplicated reading** | Read each reference once per task. Give roles a short curated knowledge list. |
-| **Oversized always-on context** | Every agent pays for the embedded contract on every task. Keep it to binding rules; move procedures into on-demand skills. |
-| **Premium models on routine work** | Set the model explicitly at dispatch. See [dynamic-model-routing](../dynamic-model-routing/SKILL.md). |
-| **A model call for an objective check** | Use a script. |
-| **Repeating a deterministic check** | Reuse evidence only while the artifact, relevant inputs, dependencies, environment and covered behavior remain equivalent. |
-| **Startup probing** | One status call at session start. Probe an integration on first use, not in advance. |
-| **Retry loops** | Classify the failure first. Retry only when something can reasonably have changed. |
-| **Review of trivial work** | Add independent QA by risk, not by habit. |
-| **Vague delegation** | A child given "look into X" explores widely. Give an objective, boundaries and an output format. |
+Choose the smallest authorized route. Pass established facts to children, read references once, keep always-on text to binding rules, choose model class explicitly, run objective checks deterministically and probe integrations on first use. Reuse objective evidence only while artifact, inputs, dependencies, environment and covered behavior remain equivalent. Add QA by risk. Use bounded orders and classify failures before retries. When analyzing cost, read [the waste inventory](references/efficiency-checklists.md#where-the-waste-is).
 
 ## Budgets
 
@@ -63,10 +51,7 @@ Do not publish a general saving from one pair of runs.
 
 ## Pitfalls seen in practice
 
-- **Delegation required for everything.** A rule that every change go through a lead doubled the cost of small work until a fast path was added.
-- **A coordinator on a premium model with default children.** The children inherited it. Nobody noticed until usage was read from the session record.
-- **Full regression re-runs.** Reusing an earlier campaign was accepted only with proof that every tested file was byte-identical. Without that proof, re-run.
-- **Tool lists near the session limit.** Unrelated tool groups left on pushed needed tools out and caused retries.
+Check for unnecessary routing hops, inherited expensive models, unwarranted regression repeats and excessive tool lists. When diagnosing cost or tool limit problems, read [observed cost pitfalls](references/efficiency-checklists.md#pitfalls-seen-in-practice).
 
 ## Acceptance checks
 

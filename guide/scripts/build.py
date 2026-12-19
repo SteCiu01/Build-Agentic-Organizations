@@ -13,8 +13,9 @@ REPOSITORY='https://github.com/SteCiu01/Build-Agentic-Organizations'
 def tour_url(rev): return REPOSITORY+'/blob/'+rev+'/'+REPOSITORY_TOUR
 def sha(b): return hashlib.sha256(b).hexdigest()
 def dump(path,obj): path.parent.mkdir(parents=True,exist_ok=True); path.write_text(json.dumps(obj,ensure_ascii=False,indent=2,sort_keys=True)+'\n',encoding='utf-8')
+QUICKSTART_FILES = {'quickstart/README.md','quickstart/EVIDENCE.md','quickstart/contract.md','quickstart/calculator.py','quickstart/roles/coordinator.md','quickstart/roles/implementer.md','quickstart/roles/independent-qa.md','quickstart/tests/test_calculator.py'}
 def allowed(p):
-    return p == REPOSITORY_TOUR or p in ('README.md','SOURCES.md','CONTRIBUTING.md','LICENSE','CHANGELOG.md') or (p.startswith(('general-skills/','harness-specific-skills/','case-study/','assets/')) and Path(p).suffix.lower() in ('.md','.json','.png','.html','.css','.js','.ps1'))
+    return p == 'evidence/README.md' or p in QUICKSTART_FILES or p == REPOSITORY_TOUR or p in ('README.md','SOURCES.md','CONTRIBUTING.md','LICENSE','CHANGELOG.md') or (p.startswith(('general-skills/','harness-specific-skills/','case-study/','assets/')) and Path(p).suffix.lower() in ('.md','.json','.png','.html','.css','.js','.ps1'))
 def docurl(p,fragment=''): return '#doc/'+quote(p,safe='')+('!'+quote(fragment,safe='') if fragment else '')
 def fingerprint_runtime_assets(out):
     # Physical immutable names prevent query-insensitive CDN caches from
@@ -59,7 +60,7 @@ def build(source,manifest,out):
                 dest=temp/'media'/p;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source/p,dest)
         docs=[];coverage=[];broken=[]
         for p in sorted(files):
-            b=(source/p).read_bytes(); category='General' if p.startswith('general-skills/') else ('Harness' if p.startswith('harness-specific-skills/') else ('Case study' if p.startswith('case-study/') else ('Illustrations' if p.startswith('assets/') else 'Handbook')))
+            b=(source/p).read_bytes(); category='General' if p.startswith('general-skills/') else ('Harness' if p.startswith('harness-specific-skills/') else ('Case study' if p.startswith('case-study/') else ('Quickstart' if p.startswith('quickstart/') else ('Evidence' if p.startswith('evidence/') else ('Illustrations' if p.startswith('assets/') else 'Handbook')))))
             if p == REPOSITORY_TOUR:
                 coverage.append(dict(path=p,category=category,sha256=sha(b),section=tour_url(rev),complete=True,validation='repository-only demo linked at exact source revision'));continue
             if p.endswith('.png'):
@@ -121,9 +122,15 @@ def build(source,manifest,out):
         for prefix in sorted({s['path'].split('/')[1] for s in skills if s['path'].startswith('harness-specific-skills/') and not s['path'].startswith('harness-specific-skills/github-copilot/')}):
             pre='harness-specific-skills/'+prefix+'/';archive(prefix.replace('-',' ').title()+' skills','Complete harness category',[p for p in allpaths if p.startswith(pre)],sum(s['path'].startswith(pre) for s in skills),'harness-'+prefix)
         archive('All Skills','Every engineering skill and reference',allpaths,len(skills),'all-skills')
+        quickstart_paths=sorted(p for p in files if p.startswith('quickstart/'))
+        quickstart=None
+        if quickstart_paths:
+            if set(quickstart_paths)!=QUICKSTART_FILES: raise ValueError('Incomplete Quickstart fixture: '+str(sorted(QUICKSTART_FILES-set(quickstart_paths))))
+            archive('First organization Quickstart','Harness-neutral synthetic project and tested exercise',quickstart_paths,0,'first-organization-quickstart')
+            quickstart=downloads.pop()  # a learning fixture, not a 28th skill or collection
         for c in coverage:c['download_membership']=memberships.get(c['path'],[])
         organization=json.loads((source/'case-study/organization.json').read_text())
-        data=dict(revision=rev,docs=docs,downloads=downloads,organization=organization,counts=dict(files=len(files),skills=len(skills),general=sum(s['category']=='General' for s in skills),harness=sum(s['category']=='Harness' for s in skills),illustrations=sum(p.endswith('.png') for p in files)),upstreamUnavailable=broken,coverageImages=[p for p in sorted(files) if p.endswith('.png')])
+        data=dict(revision=rev,docs=docs,downloads=downloads,quickstart=quickstart,organization=organization,counts=dict(files=len(files),skills=len(skills),general=sum(s['category']=='General' for s in skills),harness=sum(s['category']=='Harness' for s in skills),illustrations=sum(p.endswith('.png') for p in files)),upstreamUnavailable=broken,coverageImages=[p for p in sorted(files) if p.endswith('.png')])
         dump(temp/'data.json',data)
         dump(temp/'coverage.json',coverage)
         for p in (ROOT/'src').iterdir():
@@ -136,7 +143,7 @@ def build(source,manifest,out):
             if any(out.iterdir()) and not (out/'release.json').is_file(): raise ValueError('Refusing to overwrite an unrecognized output directory')
             shutil.rmtree(out)
         temp.rename(out)
-        print(f'Build: {len(files)} source files, {len(skills)} skills, {len(downloads)} verified ZIPs, {len(broken)} source references unavailable')
+        print(f'Build: {len(files)} source files, {len(skills)} skills, {len(downloads)+int(quickstart is not None)} verified ZIPs, {len(broken)} source references unavailable')
     finally:
         if temp.exists():shutil.rmtree(temp)
 if __name__=='__main__':
