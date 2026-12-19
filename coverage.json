@@ -18,7 +18,7 @@
     ],
     "path": "CONTRIBUTING.md",
     "section": "#doc/CONTRIBUTING.md",
-    "sha256": "20ef53c11d02dec1f82534b3a63aeca2fe7bdcc8ace11728b0c02e0fe62870e2",
+    "sha256": "1a64eb3c174fd4a3190f8db89ffa2ea3f8f2566cc8fca69ee9fa430b0be6c4fa",
     "validation": "complete source represented"
   },
   {
@@ -71,7 +71,7 @@
     ],
     "path": "README.md",
     "section": "#doc/README.md",
-    "sha256": "67397eb912e8b73328f0d422383bb13bf5624f31efdf5cfcfb8bacda651292bf",
+    "sha256": "b68bd143f66374450e15e478471de81704371a592b0f177426918eb8064d6a7c",
     "validation": "complete source represented"
   },
   {
@@ -82,7 +82,7 @@
     ],
     "path": "SOURCES.md",
     "section": "#doc/SOURCES.md",
-    "sha256": "58efaeba346ed5f7048ed65514e77b1a6685e4d91f4c276bf463b3fe59cdb0bd",
+    "sha256": "8b84f2138d34baf9bc4a87d98bde55793878068bacf8b9f8cb3b356dec61fbad",
     "validation": "complete source represented"
   },
   {
@@ -532,7 +532,7 @@
       "downloads/complete-handbook.zip"
     ],
     "path": "assets/site-tour.gif",
-    "section": "https://github.com/SteCiu01/Build-Agentic-Organizations/blob/32d70bfbce335315831810af92acf1d5456f77b15eaa580741087d2ef22c01ac/assets/site-tour.gif",
+    "section": "https://github.com/SteCiu01/Build-Agentic-Organizations/blob/e2a1a9428f4c4ca0c628fd38256f2cf8408cfdbbb3d0b68cb8a75c4f6dcc45e4/assets/site-tour.gif",
     "sha256": "d6cc19b32b7eb7dc91e1a3068231f3b94be115804cebf475b688c744e44e49cf",
     "validation": "repository-only demo linked at exact source revision"
   },
@@ -1494,7 +1494,7 @@
     ],
     "path": "quickstart/README.md",
     "section": "#doc/quickstart%2FREADME.md",
-    "sha256": "7dffc22533e85ee495c7516d1729a12903ef7f17e259c9620f8d7385b1ab9dae",
+    "sha256": "132e36d58c4505fdb1c9ab90246f8dacca51d01ecadd32fd8af021a98e3e293d",
     "validation": "complete source represented"
   },
   {
@@ -1602,7 +1602,7 @@
     ],
     "path": "quickstart/contract.md",
     "section": "#doc/quickstart%2Fcontract.md",
-    "sha256": "e07513b9c868754124fd27e248f43ef7b6d952b73fab8ed013ccaa2c6d9461b4",
+    "sha256": "9d3ea98f6427e9c99a36311885c8040d304349ef2d15aa80cbb3142926979ae5",
     "validation": "complete source represented"
   },
   {

@@ -346,7 +346,10 @@ body.quick-search-open{position:fixed;inset-inline:0;top:var(--quick-lock-offset
 .evidence-decisions{margin:1rem 0 1.8rem;padding:clamp(1rem,3vw,1.5rem);border:1px solid #c9ded8;border-radius:1rem;background:#f2f7f5}
 .evidence-decisions h4{font-family:Georgia,serif;font-size:clamp(1.35rem,2.4vw,1.7rem);font-weight:500;line-height:1.2;color:var(--navy);margin:0 0 .55rem}
 .evidence-decision-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:1rem}
-.evidence-decision{min-width:0;margin:0;padding:1rem;border:1px solid var(--line);border-radius:.7rem;background:#fff}.evidence-decision legend{font-weight:700;color:var(--navy);padding:0 .25rem;font-size:.95rem}.evidence-decision>p{font-size:.92rem;margin:0 0 .65rem}
+.evidence-decision{min-width:0;margin:0;padding:1rem;border:1px solid var(--line);border-radius:.7rem;background:#fff}.evidence-decision legend{font-weight:700;color:var(--navy);font-size:.95rem}.evidence-decision>p{font-size:.92rem;margin:0 0 .65rem}
+/* Keep native legend names while laying the titles out inside the question cards. */
+.evidence-decision > legend,.ig-quiz > legend{float:left;inline-size:100%;margin:0 0 .45rem;padding:0;overflow-wrap:anywhere}
+.evidence-decision > legend + *,.ig-quiz > legend + *{clear:left}
 .evidence-choice{display:flex;align-items:flex-start;gap:.45rem;padding:.55rem;border-radius:.45rem;border:1px solid var(--line);margin:.35rem 0;cursor:pointer;min-height:44px;font-size:.88rem}.evidence-choice input{flex-shrink:0;margin:.24rem .12rem}.evidence-choice:focus-within{outline:2px solid var(--teal);outline-offset:2px}
 .evidence-decision .evidence-feedback{margin:.8rem 0 .5rem;font-size:.88rem}.evidence-feedback[data-correct=true]{color:#245a3a}.evidence-feedback[data-correct=false]{color:#842e35}
 @media(max-width:750px){.handbook-download{grid-template-columns:1fr}}

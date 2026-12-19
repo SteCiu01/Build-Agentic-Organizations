@@ -56,7 +56,7 @@ function home(){
  <section class="home-section"><div class="section-intro"><div><p class="eyebrow">Reference &amp; implementation</p><h2>Find the material you need.</h2></div><p>Read the authoritative handbook, inspect the diagrams or download exact skill files.</p></div><div class="tiles journey-grid">${[['Knowledge center','Search complete source chapters, skills, references and diagrams.','library'],['GitHub Copilot harness','Technical implementation for the Copilot harness in VS Code.','copilot'],['Diagram gallery','Original methodology and case-study illustrations in full resolution.','illustrations'],['Skill downloads','Download actual skills and their references for your own harness.','downloads']].map(([t,d,k],i)=>`<a class="journey-card" href="#${k}"><span class="card-top"><span class="icon">${icon(k==='copilot'?'organization':k==='illustrations'?'foundations':k)}</span></span><h3>${t}</h3><p>${d}</p><span class="card-action">Open ${k==='library'?'library':k==='copilot'?'guide':k==='illustrations'?'gallery':'downloads'}</span></a>`).join('')}</div></section>
  <section class="methodology-band"><div><p class="eyebrow">One authoritative methodology</p><h2>Principles that hold across harnesses.</h2><p>A model reasons; the harness runs it and provides tools and permissions. An organization is the architecture you design on top. Explore the fictional Studio as a design example, then derive your own roles, grants and working-file rules from your requirements.</p><a class="secondary" href="#doc/README.md">Read the original handbook</a> ${data.docs.some(d=>d.path==='evidence/README.md')?'<a class="secondary" href="#evidence">Evidence &amp; field lessons</a>':''}</div><img src="media/assets/foundations.png" alt="Six agent building blocks and eight engineering disciplines"></section>${contributionCard()}`;
 }
-function contributionCard(){return `<section class="contribution-card" aria-label="Contribute on GitHub"><div><p class="eyebrow">Help extend the methodology</p><h2>Contribute on GitHub</h2><p>The website is the learning edition. The authoritative repository is where contributions are reviewed. Visit the source repository to propose a change.</p><ol class="contribution-steps"><li><strong>Choose a contribution.</strong> Fix a skill, add a reference example or propose another harness.</li><li><strong>Follow the contribution guide.</strong> Keep examples neutral; identify documented, observed or inferred behavior and cite sources.</li><li><strong>Open a small pull request.</strong> Propose the change in the source repository and describe what you checked.</li></ol></div><div class="contribution-actions"><a class="primary" href="${sourceRepo}" target="_blank" rel="noopener">Open source repository</a><a class="secondary" href="${link('CONTRIBUTING.md')}">Read contribution guidance</a></div></section>`}
+function contributionCard(){return `<section class="contribution-card" aria-label="Contribute on GitHub"><div><p class="eyebrow">Help extend the methodology</p><h2>Contribute on GitHub</h2><p>Open a pull request against the handbook’s main branch. The maintainer reviews and approves contributions there; accepted changes are then integrated into the guide separately.</p><ol class="contribution-steps"><li><strong>Choose a contribution.</strong> Fix a skill, add a reference example or propose another harness.</li><li><strong>Follow the contribution guide.</strong> Keep examples neutral; identify documented, observed or inferred behavior and cite sources.</li><li><strong>Open a small pull request.</strong> Describe what you changed and how the maintainer can verify it.</li></ol></div><div class="contribution-actions"><a class="primary" href="${sourceRepo}" target="_blank" rel="noopener">Open source repository</a><a class="secondary" href="${link('CONTRIBUTING.md')}">Read contribution guidance</a></div></section>`}
 const categoryLabels={General:'General engineering',Harness:'Harness-specific skills',Handbook:'Handbook & project guidance',Quickstart:'Hands-on Quickstart',Evidence:'Evidence & field lessons','Case study':'Case study',Illustrations:'Diagrams & source files'};
 const categoryName=c=>categoryLabels[c]||c;
 function rankDoc(d,q){
@@ -252,7 +252,7 @@ function downloads(){
  ['download-search','download-category'].forEach(id=>$('#'+id).addEventListener('input',update));update()
 }
 // A compact educational replay of the source Quickstart's review cycle.
-function mountQuickstartCycle(header){
+function mountQuickstartCycle(anchor){
  const stages=[
   {role:'Coordinator',title:'Establish the baseline',verdict:'Initial failure',tone:'neutral',detail:'Read the contract, run the supplied tests, and assign calculator.py to the Implementer.'},
   {role:'Implementer',title:'A plausible first candidate',verdict:'Supplied tests pass',tone:'neutral',detail:'The exercise deliberately seeds a multiplication fix that converts Decimal to float. This is a training defect, not an accidental implementation failure.'},
@@ -269,7 +269,7 @@ function mountQuickstartCycle(header){
  <ol class="quickstart-cycle-progress" aria-label="Review stages">${stages.map((s,i)=>`<li><span class="sr">Stage ${i+1}: ${esc(s.title)}</span><span aria-hidden="true">${i+1}</span></li>`).join('')}</ol>
  <div class="quickstart-cycle-card" aria-live="polite" aria-atomic="true"></div>
  <div class="quickstart-cycle-controls"><button type="button" class="secondary" data-cycle-back>Previous</button><button type="button" class="secondary" data-cycle-reset>Restart</button><button type="button" class="primary" data-cycle-next>Next stage</button></div>`;
- header.after(panel);
+ anchor.after(panel);
  const card=panel.querySelector('.quickstart-cycle-card'),back=panel.querySelector('[data-cycle-back]'),next=panel.querySelector('[data-cycle-next]'),reset=panel.querySelector('[data-cycle-reset]');
  let index=0;
  function render(){
@@ -312,7 +312,11 @@ function documentPage(raw,standaloneRoute=null){
  if(sourceTitle)header.prepend(sourceTitle);else header.insertAdjacentHTML('afterbegin','<h1>'+esc(d.title)+'</h1>');
  if(p==='quickstart/README.md'&&data.quickstart)header.insertAdjacentHTML('beforeend','<div class="actions"><a class="primary" download href="'+esc(data.quickstart.path)+'">Download Quickstart ZIP</a><a class="secondary" href="'+link('quickstart/EVIDENCE.md')+'">Observed execution</a></div>');
  if(p==='quickstart/README.md'&&data.quickstart){
-  mountQuickstartCycle(header);
+  const sections=[...article.querySelectorAll(':scope > h2')];
+  const optionalChecks=sections.find(h=>h.id==='run-the-python-checks-without-agents');
+  // Lead with the real exercise. Keep the optional replay (with spoilers) below the four prompts.
+  if(optionalChecks){const replayAnchor=optionalChecks.previousElementSibling;if(replayAnchor)mountQuickstartCycle(replayAnchor);}
+  else mountQuickstartCycle(article.lastElementChild||header);
   if(data.docs.some(d=>d.path==='quickstart/BENCHMARK.md'))header.querySelector('.actions').insertAdjacentHTML('beforeend','<a class="secondary" href="'+link('quickstart/BENCHMARK.md')+'">Blind review and route comparison</a>');
  }
  if(p==='evidence/README.md'){

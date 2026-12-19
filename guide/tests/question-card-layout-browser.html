@@ -1,0 +1,68 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Responsive question card acceptance</title>
+<style>body{margin:0;font:14px system-ui}iframe{display:block;border:0;height:900px}pre{white-space:pre-wrap}</style>
+<pre id="result">Running…</pre><iframe title="Responsive question cards"></iframe>
+<script type="module">
+const frame=document.querySelector('iframe');
+const out=document.querySelector('#result');
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const widths=[320,390,768,1024,1440];
+const routes={
+ evidence:'.evidence-decision',
+ foundations:'.ig-quiz',
+ organization:'.ig-quiz',
+ orchestration:'.ig-quiz',
+ contracts:'.ig-quiz',
+ governance:'.ig-quiz',
+ lifecycle:'.ig-quiz',
+ copilot:'.ig-quiz',
+};
+const results=[];
+const check=(condition,label)=>results.push({pass:!!condition,label});
+async function open(width,route,selector){
+ frame.width=width;
+ frame.src='index.html?question-card-layout='+width+'&route='+route+'#'+route;
+ for(let i=0;i<100;i++){
+  const d=frame.contentDocument,w=frame.contentWindow;
+  if(w?.location.hash==='#'+route&&d?.querySelector(selector)){
+   await d.fonts.ready;
+   await new Promise(resolve=>w.requestAnimationFrame(resolve));
+   return {d,w};
+  }
+  await wait(50);
+ }
+ throw Error('Timed out waiting for '+route+' at '+width+'px');
+}
+try{
+ for(const width of widths){
+  for(const [route,selector] of Object.entries(routes)){
+   const {d,w}=await open(width,route,selector);
+   const name=route+' at '+width+'px';
+   check(d.documentElement.scrollWidth<=w.innerWidth+1,name+' has no page overflow');
+   d.querySelectorAll('details.ig-study-advanced').forEach(section=>{section.open=true});
+   let index=0;
+   for(const box of d.querySelectorAll(selector)){
+    const label=name+' question '+(++index);
+    const legend=box.querySelector(':scope > legend');
+    const radio=box.querySelector('input[type=radio]');
+    check(box.tagName==='FIELDSET'&&!!legend?.textContent.trim()&&!!radio,label+' has a native group name and radios');
+    if(!legend||!radio)continue;
+    const rect=box.getBoundingClientRect(), title=legend.getBoundingClientRect();
+    const next=legend.nextElementSibling.getBoundingClientRect();
+    check(title.top>=rect.top+9&&title.left>=rect.left+9&&title.right<=rect.right-9,label+' title stays inside the card padding');
+    check(title.bottom<=next.top+1,label+' title wraps before the card body');
+    radio.focus();radio.click();
+    check(radio.checked&&d.activeElement===radio&&!!box.querySelector('[role=status]')?.textContent.trim(),label+' radio retains focus and produces feedback');
+    check(box.scrollWidth<=box.clientWidth+1,label+' selected card content does not overflow');
+   }
+  }
+ }
+ const failures=results.filter(item=>!item.pass);
+ out.textContent=JSON.stringify({passed:results.length-failures.length,total:results.length,failures},null,2);
+ out.dataset.status=failures.length?'fail':'pass';
+}catch(error){
+ out.textContent=String(error);
+ out.dataset.status='fail';
+}
+</script>

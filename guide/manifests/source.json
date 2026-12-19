@@ -5,20 +5,20 @@
       "sha256": "fdca8d414d3892dc97ba9298383da760df2c0aee6a41537c8d370fdc534dcac3"
     },
     "CONTRIBUTING.md": {
-      "bytes": 6348,
-      "sha256": "20ef53c11d02dec1f82534b3a63aeca2fe7bdcc8ace11728b0c02e0fe62870e2"
+      "bytes": 7315,
+      "sha256": "1a64eb3c174fd4a3190f8db89ffa2ea3f8f2566cc8fca69ee9fa430b0be6c4fa"
     },
     "LICENSE": {
       "bytes": 1072,
       "sha256": "0644e04cfac76e5fdbda6bba8567fcbaf17d661c65cb6a8a9e8bb433ff17568a"
     },
     "README.md": {
-      "bytes": 27877,
-      "sha256": "67397eb912e8b73328f0d422383bb13bf5624f31efdf5cfcfb8bacda651292bf"
+      "bytes": 27903,
+      "sha256": "b68bd143f66374450e15e478471de81704371a592b0f177426918eb8064d6a7c"
     },
     "SOURCES.md": {
-      "bytes": 6991,
-      "sha256": "58efaeba346ed5f7048ed65514e77b1a6685e4d91f4c276bf463b3fe59cdb0bd"
+      "bytes": 6905,
+      "sha256": "8b84f2138d34baf9bc4a87d98bde55793878068bacf8b9f8cb3b356dec61fbad"
     },
     "assets/case-study-overview.png": {
       "bytes": 185555,
@@ -465,8 +465,8 @@
       "sha256": "f9480304135d7d34e0ba1aad4f20c00b57a8936ff688c6453a7bfd1b72df66fa"
     },
     "quickstart/README.md": {
-      "bytes": 6238,
-      "sha256": "7dffc22533e85ee495c7516d1729a12903ef7f17e259c9620f8d7385b1ab9dae"
+      "bytes": 6303,
+      "sha256": "132e36d58c4505fdb1c9ab90246f8dacca51d01ecadd32fd8af021a98e3e293d"
     },
     "quickstart/blind/CONTRACT.md": {
       "bytes": 657,
@@ -501,8 +501,8 @@
       "sha256": "86d690bca48a58a40900313b21d18a198773e419c492f842f68b97deca0fa3fc"
     },
     "quickstart/contract.md": {
-      "bytes": 1077,
-      "sha256": "e07513b9c868754124fd27e248f43ef7b6d952b73fab8ed013ccaa2c6d9461b4"
+      "bytes": 1062,
+      "sha256": "9d3ea98f6427e9c99a36311885c8040d304349ef2d15aa80cbb3142926979ae5"
     },
     "quickstart/roles/coordinator.md": {
       "bytes": 420,
@@ -521,5 +521,5 @@
       "sha256": "edac28eb8b1b567cc9f66a26fc966155a691b62cbc24aef6282b61ed32395caf"
     }
   },
-  "revision": "32d70bfbce335315831810af92acf1d5456f77b15eaa580741087d2ef22c01ac"
+  "revision": "e2a1a9428f4c4ca0c628fd38256f2cf8408cfdbbb3d0b68cb8a75c4f6dcc45e4"
 }

@@ -1,12 +1,12 @@
 {
   "artifact_hashes": {
-    "app.b335364402744c06.js": "b335364402744c0695300dd3f6a88e269e76699e2ceb49eb6c1831e3288257f3",
+    "app.669c04ac84f74f4d.js": "669c04ac84f74f4d2c2c522f717ae7d5a971cecaf4d6b729fb82da33062484ec",
     "brand.00d3d994a975597e.svg": "00d3d994a975597e8a163370c6950abb3bb2346c8cd8a883f8e1204163cfccc3",
-    "coverage.json": "55aa13912c301803325ff362cdd1f78794aed2c9718b13d72d4302a7b5628cc6",
-    "data.56262fd7036e1884.json": "56262fd7036e1884f03304da3e319a25c0700fdb34ed6cec5dfb5600ac21f4f5",
+    "coverage.json": "5b63aaa0d63494bd4dc3ab333448bd784a73d4bc6fe3a014bb2c1ce38ce3b5f9",
+    "data.112975b97ed60731.json": "112975b97ed60731e715e27b16648ed1c1934fc695c7f8a0f5ff6ef42725302e",
     "downloads/all-skills.zip": "39fc42ea84476abe4ab27f154fd8c4c5ac8a205ef7a404a444167eeadb5bd9b5",
-    "downloads/complete-handbook.zip": "82654f8e6c7bff71ed60aa16777193c720c086e09034cfdc30e742c3cb30840b",
-    "downloads/first-organization-quickstart.zip": "1507a6110a5e3a9511a4a4e13b22c66e0ddef7d6198ae9f6062e63db8d9cd5aa",
+    "downloads/complete-handbook.zip": "945853c3ae03e1de5a8cdbae27b0c82249f0708c8b644e6d2019cc484be61d1f",
+    "downloads/first-organization-quickstart.zip": "8baf297226c36978942778a372c23b39d2990df574a4520c5f224c0a4f5623b5",
     "downloads/general-skills.zip": "6247693c31937f40077c767e7176f81107c63497cb43bb59f7b1b3240451317a",
     "downloads/harness-specific-skills--github-copilot.zip": "b8c332549e7de1dc931c64beab00ba773a2e0b93b2048100d38297a99815c334",
     "downloads/raw/general-skills/adaptive-orchestration/SKILL.md": "5244c1e1cd1d5ae2885b492c9ca411d3a3f25497be5b8f0b06bf5d08d971d06c",
@@ -63,10 +63,10 @@
     "downloads/skill-harness-specific-skills--github-copilot--copilot-organization-as-code.zip": "18f6afc3d30385af3eafa842059ca446cc568583a09339f5821508e739c0e3d6",
     "downloads/skill-harness-specific-skills--github-copilot--copilot-session-qualification.zip": "e50384afda4407785fdfbcf48c8604eb53ca8fc65790f7b21a982261384d124a",
     "downloads/skill-harness-specific-skills--github-copilot--copilot-skills-and-knowledge.zip": "60bc74fd76232e34e09ee36b9d132214f3fa694c72aa8d08fccdb1611b960af8",
-    "index.98f3cbb540c40b9f.html": "98f3cbb540c40b9fdd249a559fc2614cce6d79be17329698b84a1c38965a1863",
-    "index.html": "98f3cbb540c40b9fdd249a559fc2614cce6d79be17329698b84a1c38965a1863",
+    "index.43f2d375e3f49914.html": "43f2d375e3f4991466d3a85bcdab6d0d362bfc7f41ae0b2f9ed7a3a915df312d",
+    "index.html": "43f2d375e3f4991466d3a85bcdab6d0d362bfc7f41ae0b2f9ed7a3a915df312d",
     "learning.12115626d2079ac0.js": "12115626d2079ac0677fe4f8c4bb2232efa4e71fc02d6aceffcf38c1306251ee",
-    "learning.877d0b5a7ce0276e.css": "877d0b5a7ce0276e905a0922e3e2cbb4f89564600b110ea1b0186d091df60579",
+    "learning.e6d62c5196d8c40c.css": "e6d62c5196d8c40c3430e8076bd4c31df2b09d7a208e8e1a8ab15e36be1f05b2",
     "media/assets/case-study-overview.png": "b9345e29b825926bbc85d00698fb8a914ca5f514c1a898bc9e88851fcdfba104",
     "media/assets/case-study/approval-and-release.png": "877aa62d13a6dfe693c73f3dbcdc388f7fdd17db482bdbba4f006850e7bb0cb4",
     "media/assets/case-study/full-feature.png": "e811006c96892f3511d0dcb44e1455eb29173e4f6658453ea2e73fb70a990b02",
@@ -89,8 +89,8 @@
     "simulator.e8af00e32db97d6b.css": "e8af00e32db97d6b9c38ad848481700a8f2cfa75a883fda2be22eb8955e72232",
     "skills-experience.97ae5a212d9caa0b.css": "97ae5a212d9caa0b0a87a0ff80b59273a0a974e47ab2f07c8776bd040f5b5569",
     "skills-experience.a81dcce3e8b394da.js": "a81dcce3e8b394dadcd759d4b3524e5cdbd6c7034be3539c3a164ab00a23e3eb",
-    "style.e52206a816805033.css": "e52206a816805033f36d17f980d84975353b9c53e5a706eb379a97376054dfc2"
+    "style.38c8399ec7fd8dc6.css": "38c8399ec7fd8dc64c24e2b3bc836f8964f899cc5b0c8d28d6ea3bee2d08258e"
   },
-  "build_id": "9677d031789b34ab5e3feff3e66b8d84cf7851d41413b5e7e222a3bd89cbc313",
-  "source_revision": "32d70bfbce335315831810af92acf1d5456f77b15eaa580741087d2ef22c01ac"
+  "build_id": "ceb68cf82e71e6b3369d199921911cdbcffa670e023dd79effae3bd420347e45",
+  "source_revision": "e2a1a9428f4c4ca0c628fd38256f2cf8408cfdbbb3d0b68cb8a75c4f6dcc45e4"
 }
